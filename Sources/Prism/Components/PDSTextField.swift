@@ -88,7 +88,7 @@ public struct PDSTextField: View {
                 }
             }
             .padding(.horizontal, Spacing.sm)
-            .frame(height: 44)
+            .frame(minHeight: 44)
             .background(isDisabled ? Colors.backgroundSubtle : Colors.backgroundCard)
             .overlay(
                 RoundedRectangle(cornerRadius: CornerRadius.small)
@@ -184,7 +184,7 @@ public struct PDSPasswordField: View {
                 .accessibilityLabel(isSecure ? "Show password" : "Hide password")
             }
             .padding(.horizontal, Spacing.sm)
-            .frame(height: 44)
+            .frame(minHeight: 44)
             .background(Colors.backgroundCard)
             .overlay(
                 RoundedRectangle(cornerRadius: CornerRadius.small)
@@ -253,7 +253,7 @@ public struct PDSSearchField: View {
             }
         }
         .padding(.horizontal, Spacing.sm)
-        .frame(height: 40)
+        .frame(minHeight: 40)
         .background(Colors.textInputBarBackground)
         .clipShape(Capsule())
     }
@@ -273,7 +273,7 @@ public struct PDSTextFieldStyle: ViewModifier {
     public func body(content: Content) -> some View {
         content
             .padding(.horizontal, Spacing.sm)
-            .frame(height: 44)
+            .frame(minHeight: 44)
             .background(Colors.backgroundCard)
             .overlay(
                 RoundedRectangle(cornerRadius: CornerRadius.small)

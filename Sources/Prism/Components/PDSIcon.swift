@@ -338,6 +338,11 @@ public struct SymbolEffectModifier: ViewModifier {
     public var effect: PDSSymbolEffect
     public var isActive: Bool
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// Looping effects run only while active, and never with Reduce Motion on
+    private var loops: Bool { isActive && !reduceMotion }
+
     public init(
         effect: PDSSymbolEffect,
         isActive: Bool
@@ -354,9 +359,9 @@ public struct SymbolEffectModifier: ViewModifier {
             case .bounce:
                 content.symbolEffect(.bounce, value: isActive)
             case .pulse:
-                content.symbolEffect(.pulse, options: isActive ? .repeating : .nonRepeating)
+                content.symbolEffect(.pulse, options: loops ? .repeating : .nonRepeating)
             case .variableColor:
-                content.symbolEffect(.variableColor, options: isActive ? .repeating : .nonRepeating)
+                content.symbolEffect(.variableColor, options: loops ? .repeating : .nonRepeating)
             case .scale:
                 content.symbolEffect(.scale.up, isActive: isActive)
             case .wiggle:
@@ -367,7 +372,7 @@ public struct SymbolEffectModifier: ViewModifier {
                 }
             case .breathe:
                 if #available(iOS 18.0, *) {
-                    content.symbolEffect(.breathe, options: isActive ? .repeating : .nonRepeating)
+                    content.symbolEffect(.breathe, options: loops ? .repeating : .nonRepeating)
                 } else {
                     content
                 }

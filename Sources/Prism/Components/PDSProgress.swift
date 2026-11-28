@@ -11,6 +11,7 @@ public struct PDSProgressBar: View {
     public var isIndeterminate: Bool = false
     
     @State private var indeterminateOffset: CGFloat = 0.0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(
         progress: Double,
@@ -40,8 +41,10 @@ public struct PDSProgressBar: View {
                         Capsule()
                             .fill(variant.color)
                             .frame(width: geometry.size.width * 0.3, height: size.height)
-                            .offset(x: indeterminateOffset * geometry.size.width)
+                            // With Reduce Motion on, the segment rests in the middle of the track
+                            .offset(x: (reduceMotion ? 0.35 : indeterminateOffset) * geometry.size.width)
                             .onAppear {
+                                guard !reduceMotion else { return }
                                 withAnimation(.easeInOut(duration: Motion.loopDuration).repeatForever(autoreverses: true)) {
                                     indeterminateOffset = 0.7
                                 }

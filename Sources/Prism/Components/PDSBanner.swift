@@ -125,15 +125,18 @@ public struct PDSBanner: View {
         self.position = position
     }
     
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     // MARK: - Body
     
     public var body: some View {
         if isPresented {
             feedbackContent
-                .transition(.asymmetric(
-                    insertion: .move(edge: position == .top ? .top : .bottom).combined(with: .opacity),
-                    removal: .move(edge: position == .top ? .top : .bottom).combined(with: .opacity)
-                ))
+                .transition(
+                    reduceMotion
+                        ? .opacity
+                        : .move(edge: position == .top ? .top : .bottom).combined(with: .opacity)
+                )
                 .onAppear {
                     withAnimation(Motion.move) {
                         opacity = 1

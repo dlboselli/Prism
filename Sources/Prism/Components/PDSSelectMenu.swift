@@ -56,7 +56,7 @@ public struct PDSSelectMenu<Content: View>: View {
                         .accessibilityHidden(true)
                 }
                 .padding(.horizontal, Spacing.sm)
-                .frame(height: 44)
+                .frame(minHeight: 44)
                 .background(Colors.backgroundCard)
                 .overlay(
                     RoundedRectangle(cornerRadius: CornerRadius.small)

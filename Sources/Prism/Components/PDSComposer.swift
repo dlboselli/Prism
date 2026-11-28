@@ -245,7 +245,7 @@ public struct PDSMessageInput: View {
             }
             .padding(.leading, Spacing.sm)
             .padding(.trailing, Spacing.xs)
-            .frame(height: 36)
+            .frame(minHeight: 36)
             .background(Colors.textInputBarBackground)
             .clipShape(Capsule())
         }

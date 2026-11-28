@@ -344,6 +344,8 @@ public struct PDSSearchNavigationBar: View {
     
     @FocusState private var isSearchFocused: Bool
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     public init(
         searchText: Binding<String>,
         placeholder: String = "Search",
@@ -420,7 +422,7 @@ public struct PDSSearchNavigationBar: View {
                     }
                     .typography(Typography.button2)
                     .foregroundStyle(Colors.textAccent)
-                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                    .transition(reduceMotion ? .opacity : .move(edge: .trailing).combined(with: .opacity))
                 } else {
                     ForEach(trailingActions) { action in
                         NavBarIconButton(
