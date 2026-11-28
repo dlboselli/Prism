@@ -12,7 +12,7 @@
 //  ```swift
 //  // Reaction summary bar
 //  PDSReactionBar(
-//      reactions: [(.like, 12), (.love, 5)],
+//      summary: PDSReactionSummary(reactions: [.like: 12, .love: 5]),
 //      commentCount: 8,
 //      shareCount: 3,
 //      onReactionsTap: { },
@@ -153,7 +153,7 @@ public struct PDSReactionBar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(summary.totalCount) reactions")
+                .accessibilityLabel(summary.totalCount == 1 ? "1 reaction" : "\(summary.totalCount) reactions")
             }
             
             Spacer()
@@ -511,7 +511,7 @@ public struct PDSPostActions: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: Spacing.xxs + 2) {
+            HStack(spacing: Spacing.xxsPlus) {
                 Image(systemName: icon)
                     .font(.system(size: IconSize.cardAction))
                     .foregroundColor(isSelected ? Colors.iconPrimary : Colors.iconSecondary)

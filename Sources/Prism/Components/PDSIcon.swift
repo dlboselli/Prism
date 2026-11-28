@@ -306,7 +306,11 @@ extension PDSIcon {
         Image(systemName: systemName)
             .font(.system(size: size.pointSize, weight: size.weight))
             .symbolRenderingMode(.palette)
-            .foregroundStyle(colors[0], colors.count > 1 ? colors[1] : colors[0], colors.count > 2 ? colors[2] : colors[0])
+            .foregroundStyle(
+                colors.first ?? Colors.iconPrimary,
+                colors.count > 1 ? colors[1] : colors.first ?? Colors.iconPrimary,
+                colors.count > 2 ? colors[2] : colors.first ?? Colors.iconPrimary
+            )
     }
     
     /// Creates a hierarchical icon

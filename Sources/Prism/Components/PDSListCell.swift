@@ -737,7 +737,7 @@ public struct PDSBadgeCell: View {
             }
             .buttonStyle(PDSCellButtonStyle())
             .accessibilityLabel(title)
-            .accessibilityValue("\(count) items")
+            .accessibilityValue(count == 1 ? "1 item" : "\(count) items")
         } else {
             cellContent
                 .background(Colors.backgroundCard)

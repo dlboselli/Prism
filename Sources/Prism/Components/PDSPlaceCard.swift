@@ -4,7 +4,7 @@
 //
 //  Part of the Prism Design System (PDS)
 //
-//  A card for a map place: static map thumbnail (or image),
+//  A card for a map place: a small non-interactive map thumbnail,
 //  name, subtitle, and optional distance. Pairs with PDSMap.
 //
 //  Usage:

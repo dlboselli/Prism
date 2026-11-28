@@ -293,7 +293,7 @@ struct PDSPostHeaderPreview: View {
             PDSPostHeader(
                 authorName: "Prism Tech",
                 authorInitials: "PT",
-                timestamp: "Sponsored",
+                timestamp: "2h",
                 isVerified: true,
                 isSponsored: true,
                 onMoreTap: {},

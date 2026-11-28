@@ -314,17 +314,6 @@ extension View {
     ///   - message: The message to display
     ///   - type: The type of feedback (neutral, success, error, warning)
     ///   - icon: Optional custom icon name (overrides type icon)
-    ///   - actionText: Optional action button text
-    ///   - action: Optional action callback
-    ///   - isPresented: Binding to control visibility
-    ///   - autoDismissAfter: Duration before auto-dismiss (nil = no auto-dismiss)
-    ///   - position: Position on screen (top or bottom)
-    /// Displays a banner overlaid on the view
-    ///
-    /// - Parameters:
-    ///   - message: The message to display
-    ///   - type: The type of feedback (neutral, success, error, warning)
-    ///   - icon: Optional custom icon name (overrides type icon)
     ///   - avatarURL: Optional avatar URL for user-context messages
     ///   - avatarInitials: Optional avatar initials (used if no URL)
     ///   - actionText: Optional action button text

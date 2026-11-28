@@ -22,13 +22,13 @@
 //  Button("Add") { }
 //      .pdsActionChip(icon: "plus")
 //
-//  // Dismissible badge
+//  // Dismissible chip
 //  Button("Tag") { }
-//      .pdsActionChipBadge(onDismiss: { })
+//      .pdsDismissibleChip()
 //
 //  // Author chip with avatar
 //  Button("John Doe") { }
-//      .pdsAuthorChip(avatarInitials: "JD", name: "John Doe")
+//      .pdsAuthorChip(avatarInitials: "JD")
 //  ```
 //
 

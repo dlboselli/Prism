@@ -257,7 +257,15 @@ public struct PDSProgressSteps: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Progress steps")
-        .accessibilityValue("Step \(currentStep + 1) of \(steps.count): \(steps[currentStep])")
+        .accessibilityValue(stepDescription)
+    }
+
+    /// `currentStep` may sit one past the end to show every step complete
+    private var stepDescription: String {
+        if steps.isEmpty { return "" }
+        if currentStep >= steps.count { return "All \(steps.count) steps complete" }
+        if currentStep < 0 { return "Not started" }
+        return "Step \(currentStep + 1) of \(steps.count): \(steps[currentStep])"
     }
     
     private var horizontalLayout: some View {

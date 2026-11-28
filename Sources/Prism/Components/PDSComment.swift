@@ -23,9 +23,10 @@
 //
 //  // Threaded comments
 //  PDSCommentThread(
-//      comments: comments,
-//      onLike: { comment in },
-//      onReply: { comment in }
+//      comment: comment,
+//      replies: replies,
+//      showReplies: true,
+//      onToggleReplies: { }
 //  )
 //  ```
 //

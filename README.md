@@ -61,7 +61,9 @@ Select the PrismExample scheme and run. There is no configuration step: no API k
 
 ## Documentation
 
-The package includes a DocC catalog. In Xcode choose Product, Build Documentation. The Button page documents one component in full, covering its API, variants, and accessibility behavior, and is the model for the rest.
+Every component has a reference page covering its API, variants, states, accessibility behavior, and the tokens it uses. Known gaps are stated on the page.
+
+Read them at [dlboselli.github.io/Prism](https://dlboselli.github.io/Prism/documentation/prism/), or in Xcode by choosing Product, Build Documentation.
 
 ## Tests
 

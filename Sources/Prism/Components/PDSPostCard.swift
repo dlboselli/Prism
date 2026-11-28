@@ -111,7 +111,7 @@ public struct PDSPostCard: View {
                 onLike: { onLike?() },
                 onComment: { onComment?() },
                 onShare: { onShare?() },
-                onSave: { onSave?() }
+                onSave: onSave
             )
         }
         .background(Colors.backgroundCard)
@@ -139,7 +139,8 @@ struct PDSPostCardPreview: View {
                     likeCount: 85,
                     commentCount: 12,
                     shareCount: 3,
-                    isLiked: true
+                    isLiked: true,
+                onSave: { }
                 )
                 PDSPostCard(
                     authorName: "Emily Rodriguez",

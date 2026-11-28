@@ -1,0 +1,59 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build documentation
+    runs-on: macos-26
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the DocC archive
+        run: |
+          # Leave out members every SwiftUI view inherits, such as padding and
+          # frame. Including them makes a site of over 70,000 pages.
+          xcodebuild docbuild \
+            -scheme Prism \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath .derived \
+            OTHER_SWIFT_FLAGS='$(inherited) -symbol-graph-skip-synthesized-members'
+
+      - name: Convert it for static hosting
+        run: |
+          ARCHIVE=$(find .derived -name 'Prism.doccarchive' -type d | head -1)
+          test -n "$ARCHIVE"
+          "$(xcrun --find docc)" process-archive transform-for-static-hosting "$ARCHIVE" \
+            --hosting-base-path Prism \
+            --output-path site
+          echo '<meta http-equiv="refresh" content="0; url=documentation/prism/">' > site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

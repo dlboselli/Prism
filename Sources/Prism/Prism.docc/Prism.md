@@ -24,7 +24,7 @@ struct SaveBar: View {
 
 The Inter typeface ships inside the package and registers itself the first time a typography style is used. See ``PrismFonts`` if you need the faces earlier than that.
 
-<doc:Button> is the reference page for one component, written in full. It is the model for documenting the rest.
+Every component has a reference page that covers its API, variants, states, accessibility behavior, and the tokens it uses. Known gaps are stated on the page.
 
 ## Topics
 
@@ -39,54 +39,52 @@ The Inter typeface ships inside the package and registers itself the first time 
 - ``Motion``
 - ``PrismFonts``
 
-### Component reference
-
-- <doc:Button>
-
 ### Actions
 
-- ``PDSButtonStyle``
-- ``PDSIconOnlyButtonStyle``
-- ``PDSIconButtonStyle``
-- ``PDSActionChipStyle``
-- ``PDSToggleStyle``
+- <doc:Button>
+- <doc:IconButton>
+- <doc:ActionChip>
+- <doc:Toggle>
+- <doc:FilterBar>
+- <doc:SelectMenu>
 
 ### Content
 
-- ``PDSAvatar``
-- ``PDSBadge``
-- ``PDSIcon``
-- ``PDSMedia``
-- ``PDSPostCard``
-- ``PDSPostHeader``
-- ``PDSComment``
-- ``PDSReactionBar``
-- ``PDSProfileHeader``
-- ``PDSStatTile``
-- ``PDSStoryRing``
-- ``PDSNotificationCell``
-- ``PDSSectionHeader``
-- ``PDSEmptyState``
-- ``PDSSkeleton``
+- <doc:Avatar>
+- <doc:Badge>
+- <doc:Icon>
+- <doc:Media>
+- <doc:PostCard>
+- <doc:PostHeader>
+- <doc:Comment>
+- <doc:ReactionBar>
+- <doc:ProfileHeader>
+- <doc:StatTile>
+- <doc:StoryRing>
+- <doc:NotificationCell>
+- <doc:ListCell>
+- <doc:SectionHeader>
+- <doc:Charts>
 
 ### Maps
 
-- ``PDSMap``
-- ``PDSMapCallout``
-- ``PDSPlaceCard``
+- <doc:Map>
+- <doc:MapCallout>
+- <doc:PlaceCard>
 
 ### Navigation and input
 
-- ``PDSNavigationBar``
-- ``PDSSubNavigationBar``
-- ``PDSFilterBar``
-- ``PDSTextField``
-- ``PDSSelectMenu``
+- <doc:NavigationBar>
+- <doc:SubNavigationBar>
+- <doc:TextField>
+- <doc:Composer>
 
-### Feedback
+### Feedback and status
 
-- ``PDSBanner``
-- ``PDSToast``
-- ``PDSBottomSheetModifier``
-- ``PDSPermissionPrompt``
-- ``PDSProgressBar``
+- <doc:Banner>
+- <doc:Toast>
+- <doc:BottomSheet>
+- <doc:PermissionPrompt>
+- <doc:Progress>
+- <doc:Skeleton>
+- <doc:EmptyState>
