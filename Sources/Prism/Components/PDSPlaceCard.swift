@@ -41,7 +41,7 @@ public struct PDSPlaceCard: View {
 
     public var body: some View {
         Button(action: { onTap?() }) {
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.sm) {
                 PDSMap(
                     latitude: latitude,
                     longitude: longitude,
@@ -52,7 +52,7 @@ public struct PDSPlaceCard: View {
                 .frame(width: 64, height: 64)
                 .allowsHitTesting(false)
 
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Spacing.xxxs) {
                     Text(name)
                         .typography(Typography.headline4)
                         .foregroundColor(Colors.textPrimary)
@@ -75,10 +75,10 @@ public struct PDSPlaceCard: View {
                 Spacer()
 
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(.system(size: IconSize.small, weight: .semibold))
                     .foregroundColor(Colors.iconSecondary)
             }
-            .padding(12)
+            .padding(Spacing.sm)
             .background(Colors.backgroundCard)
             .clipShape(RoundedRectangle(cornerRadius: CornerRadius.card))
             .shadow(Shadows.raised)
@@ -94,11 +94,11 @@ public struct PDSPlaceCard: View {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSPlaceCardPreview: View {
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Spacing.sm) {
             PDSPlaceCard(name: "Ferry Building", subtitle: "Marketplace", distance: "1.2 mi", latitude: 37.7955, longitude: -122.3937, onTap: { })
             PDSPlaceCard(name: "Coit Tower", subtitle: "Landmark", latitude: 37.8024, longitude: -122.4058, onTap: { })
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
         .background(Colors.backgroundCanvas)
     }
 }

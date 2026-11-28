@@ -57,7 +57,7 @@ public struct PDSSwitch: View {
                 thumbView
                     .padding(thumbPadding)
             }
-            .animation(.easeInOut(duration: 0.2), value: isOn)
+            .animation(Motion.standard, value: isOn)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .ignore)
@@ -113,7 +113,7 @@ public struct PDSToggleWithDescriptionStyle: ToggleStyle {
     
     public func makeBody(configuration: Configuration) -> some View {
         HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 configuration.label
                     .typography(Typography.body2)
                     .foregroundColor(isEnabled ? Colors.textPrimary : Colors.textDisabled)
@@ -169,7 +169,7 @@ extension View {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSTogglePreview: View {
     var body: some View {
-        VStack(spacing: 32) {
+        VStack(spacing: Spacing.xl) {
             // Standard toggle
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text("Standard Toggle")
@@ -239,7 +239,7 @@ struct PDSTogglePreview: View {
                     .pdsToggle(isEnabled: false)
             }
         }
-        .padding(24)
+        .padding(Spacing.lg)
         .background(Colors.backgroundSurface)
     }
 }

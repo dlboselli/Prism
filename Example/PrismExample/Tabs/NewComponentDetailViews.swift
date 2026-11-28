@@ -16,7 +16,7 @@ private func componentSection<Content: View>(
     description: String,
     @ViewBuilder content: () -> Content
 ) -> some View {
-    VStack(alignment: .leading, spacing: 16) {
+    VStack(alignment: .leading, spacing: Spacing.md) {
         VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
             Text(title)
                 .typography(PDSTextScale.content.headline)
@@ -37,13 +37,13 @@ private struct DetailScroll<Content: View>: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 content()
 
                 Spacer().frame(height: 20)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 24)
+            .padding(.horizontal, Spacing.mdPlus)
+            .padding(.top, Spacing.lg)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle(title)
@@ -80,12 +80,12 @@ struct EmptyStateDetailView: View {
                     actionTitle: "Find friends",
                     action: { }
                 )
-                .padding(.vertical, 24)
+                .padding(.vertical, Spacing.lg)
             }
 
             componentSection(title: "Minimal", description: "Icon and title only") {
                 PDSEmptyState(icon: "magnifyingglass", title: "No results")
-                    .padding(.vertical, 24)
+                    .padding(.vertical, Spacing.lg)
             }
         }
     }
@@ -97,7 +97,7 @@ struct SkeletonDetailView: View {
     var body: some View {
         DetailScroll(title: "Skeleton") {
             componentSection(title: "Shapes", description: "Circle and rect glimmers using the skeleton radius tokens; the pulse honors Reduce Motion") {
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     PDSSkeleton(.circle)
                         .frame(width: 40, height: 40)
 
@@ -106,8 +106,8 @@ struct SkeletonDetailView: View {
             }
 
             componentSection(title: "Post Placeholder", description: "Composed loading state for a feed post") {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
+                    HStack(spacing: Spacing.sm) {
                         PDSSkeleton(.circle)
                             .frame(width: 40, height: 40)
 
@@ -147,7 +147,7 @@ struct MapCalloutDetailView: View {
     var body: some View {
         DetailScroll(title: "Map Callout") {
             componentSection(title: "Variants", description: "Annotation bubble with pointer, for use inside MapKit annotations") {
-                HStack(spacing: 24) {
+                HStack(spacing: Spacing.lg) {
                     PDSMapCallout(title: "Ferry Building", subtitle: "0.4 mi", onTap: { })
                     PDSMapCallout(title: "Coit Tower")
                 }
@@ -176,7 +176,7 @@ struct StatTileDetailView: View {
     var body: some View {
         DetailScroll(title: "Stat Tile") {
             componentSection(title: "Plain", description: "Value and label pairs for profile stat rows") {
-                HStack(spacing: 32) {
+                HStack(spacing: Spacing.xl) {
                     PDSStatTile(value: "48", label: "Posts")
                     PDSStatTile(value: "12.5K", label: "Followers")
                     PDSStatTile(value: "892", label: "Following")
@@ -185,7 +185,7 @@ struct StatTileDetailView: View {
             }
 
             componentSection(title: "Card", description: "Framed tiles for metric grids") {
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     PDSStatTile(value: "1.2M", label: "Impressions", style: .card)
                     PDSStatTile(value: "+18%", label: "Engagement", style: .card)
                 }
@@ -225,7 +225,7 @@ struct StoryRingDetailView: View {
     var body: some View {
         DetailScroll(title: "Story Ring") {
             componentSection(title: "States", description: "Accent ring for new stories, muted once viewed") {
-                HStack(spacing: 16) {
+                HStack(spacing: Spacing.md) {
                     PDSStoryRing(image: "sampleProfile", name: "Sarah", isViewed: false)
                     PDSStoryRing(initials: "MJ", name: "Marcus", isViewed: false)
                     PDSStoryRing(initials: "ER", name: "Emily", isViewed: true)
@@ -234,7 +234,7 @@ struct StoryRingDetailView: View {
 
             componentSection(title: "Stories Rail", description: "Horizontal scroll composition from sample data") {
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 16) {
+                    HStack(spacing: Spacing.md) {
                         ForEach(sampleStories) { story in
                             PDSStoryRing(
                                 initials: story.author.name.split(separator: " ").prefix(2).compactMap(\.first).map(String.init).joined(),
@@ -267,7 +267,7 @@ struct FilterBarDetailView: View {
                     ],
                     selection: $basicSelection
                 )
-                .padding(.horizontal, -20)
+                .padding(.horizontal, -Spacing.mdPlus)
             }
 
             componentSection(title: "With Icons", description: "Chips carry SF Symbols") {
@@ -280,7 +280,7 @@ struct FilterBarDetailView: View {
                     ],
                     selection: $iconSelection
                 )
-                .padding(.horizontal, -20)
+                .padding(.horizontal, -Spacing.mdPlus)
             }
         }
     }
@@ -296,7 +296,7 @@ struct ToastDetailView: View {
     var body: some View {
         DetailScroll(title: "Toast") {
             componentSection(title: "Variants", description: "Static appearance of each variant") {
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.sm) {
                     PDSToast(variant: .neutral, message: "Draft saved")
                     PDSToast(variant: .positive, message: "Friend request sent")
                     PDSToast(variant: .negative, message: "Couldn't load feed")
@@ -306,7 +306,7 @@ struct ToastDetailView: View {
             }
 
             componentSection(title: "Presentation", description: "Auto-dismissing overlay via the pdsToast modifier; honors Reduce Motion") {
-                VStack(spacing: 12) {
+                VStack(spacing: Spacing.sm) {
                     Button("Show neutral toast") { showNeutral = true }
                         .pdsButton(variant: .secondary, width: .fullWidth)
 
@@ -330,11 +330,11 @@ struct SectionHeaderDetailView: View {
     var body: some View {
         DetailScroll(title: "Section Header") {
             componentSection(title: "Variants", description: "Plain, and with a trailing action") {
-                VStack(spacing: 8) {
+                VStack(spacing: Spacing.xs) {
                     PDSSectionHeader("Today")
                     PDSSectionHeader("Suggested for you", actionTitle: "See all") { }
                 }
-                .padding(.horizontal, -16)
+                .padding(.horizontal, -Spacing.md)
             }
 
             componentSection(title: "In Context", description: "Grouping notification cells") {
@@ -361,7 +361,7 @@ struct SectionHeaderDetailView: View {
                         isRead: true
                     )
                 }
-                .padding(.horizontal, -16)
+                .padding(.horizontal, -Spacing.md)
             }
         }
     }

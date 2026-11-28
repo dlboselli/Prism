@@ -42,8 +42,8 @@ public struct PDSSectionHeader: View {
                     .foregroundColor(Colors.textAccent)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.xs)
     }
 }
 

@@ -135,7 +135,7 @@ public struct PDSBanner: View {
                     removal: .move(edge: position == .top ? .top : .bottom).combined(with: .opacity)
                 ))
                 .onAppear {
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                    withAnimation(Motion.move) {
                         opacity = 1
                     }
                     
@@ -152,7 +152,7 @@ public struct PDSBanner: View {
     // MARK: - Feedback Content
     
     private var feedbackContent: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.sm) {
             // Avatar (takes precedence over icon)
             if hasAvatar {
                 if let url = avatarURL {
@@ -189,15 +189,15 @@ public struct PDSBanner: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.smPlus)
         .frame(maxWidth: .infinity)
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.card)
                 .fill(Colors.backgroundCardInverse)
                 .shadow(Shadows.floating)
         )
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.md)
         .gesture(
             DragGesture()
                 .onChanged { value in
@@ -211,7 +211,7 @@ public struct PDSBanner: View {
                     if translation < -50 {
                         dismiss()
                     } else {
-                        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+                        withAnimation(Motion.collapse) {
                             offset = 0
                         }
                     }
@@ -224,7 +224,7 @@ public struct PDSBanner: View {
     // MARK: - Actions
     
     private func dismiss() {
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+        withAnimation(Motion.collapse) {
             isPresented = false
         }
     }
@@ -297,7 +297,7 @@ public struct PDSBannerModifier: ViewModifier {
                     Spacer()
                 }
             }
-            .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isPresented)
+            .animation(Motion.move, value: isPresented)
         }
     }
 }
@@ -396,14 +396,14 @@ public final class PDSBannerManager {
         self.action = action
         self.position = position
         
-        withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+        withAnimation(Motion.move) {
             isPresented = true
         }
     }
     
     /// Hides a banner
     public func hide() {
-        withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
+        withAnimation(Motion.collapse) {
             isPresented = false
         }
     }
@@ -469,15 +469,15 @@ struct PDSBannerPreview: View {
                     Colors.backgroundSurface.ignoresSafeArea()
                 
                     ScrollView {
-                        VStack(spacing: 16) {
+                        VStack(spacing: Spacing.md) {
                             Text("Banner")
                                 .typography(Typography.headline2Emphasized)
                                 .foregroundColor(Colors.textPrimary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.bottom, 8)
+                                .padding(.bottom, Spacing.xs)
                         
                             // Feedback types
-                            VStack(alignment: .leading, spacing: 12) {
+                            VStack(alignment: .leading, spacing: Spacing.sm) {
                                 Text("Types")
                                     .typography(PDSTextScale.content.headline)
                                     .foregroundColor(Colors.textPrimary)
@@ -502,10 +502,10 @@ struct PDSBannerPreview: View {
                             Rectangle()
                                 .fill(Colors.separator)
                                 .frame(height: 1)
-                                .padding(.vertical, 8)
+                                .padding(.vertical, Spacing.xs)
                         
                             // Variations
-                            VStack(alignment: .leading, spacing: 12) {
+                            VStack(alignment: .leading, spacing: Spacing.sm) {
                                 Text("Variations")
                                     .typography(PDSTextScale.content.headline)
                                     .foregroundColor(Colors.textPrimary)
@@ -525,7 +525,7 @@ struct PDSBannerPreview: View {
                         
                             Spacer().frame(height: 100)
                         }
-                        .padding(24)
+                        .padding(Spacing.lg)
                     }
                 }
                 .pdsBanner(
@@ -587,7 +587,7 @@ struct PDSBannerPreview: View {
                 ZStack {
                     Colors.backgroundSurface.ignoresSafeArea()
                     
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         Text("Manager Pattern")
                             .typography(Typography.headline2Emphasized)
                             .foregroundColor(Colors.textPrimary)
@@ -607,7 +607,7 @@ struct PDSBannerPreview: View {
                         }
                         .pdsPrimaryButton()
                     }
-                    .padding(24)
+                    .padding(Spacing.lg)
                 }
             }
         }
@@ -617,7 +617,7 @@ struct PDSBannerPreview: View {
 }
 
 #Preview("Inline Feedback") {
-    VStack(spacing: 24) {
+    VStack(spacing: Spacing.lg) {
         Text("Static Examples")
             .typography(PDSTextScale.content.headline)
             .foregroundColor(Colors.textPrimary)
@@ -671,6 +671,6 @@ struct PDSBannerPreview: View {
             autoDismissAfter: nil
         )
     }
-    .padding(24)
+    .padding(Spacing.lg)
     .background(Colors.backgroundSurface)
 }

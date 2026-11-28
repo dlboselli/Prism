@@ -31,7 +31,7 @@ public struct PDSSelectMenu<Content: View>: View {
     }
     
     public var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Spacing.xxsPlus) {
             // Label
             if let label = label {
                 Text(label)
@@ -51,11 +51,11 @@ public struct PDSSelectMenu<Content: View>: View {
                     Spacer()
                     
                     Image(systemName: "chevron.up.chevron.down")
-                        .font(.system(size: 12, weight: .medium))
+                        .font(.system(size: IconSize.xSmall, weight: .medium))
                         .foregroundColor(Colors.iconSecondary)
                         .accessibilityHidden(true)
                 }
-                .padding(.horizontal, 12)
+                .padding(.horizontal, Spacing.sm)
                 .frame(height: 44)
                 .background(Colors.backgroundCard)
                 .overlay(
@@ -68,9 +68,9 @@ public struct PDSSelectMenu<Content: View>: View {
             
             // Help/Error text
             if let error = errorText {
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xxs) {
                     Image(systemName: "exclamationmark.circle.fill")
-                        .font(.system(size: 12))
+                        .font(.system(size: IconSize.xSmall))
                     Text(error)
                         .typography(Typography.caption1)
                 }
@@ -115,7 +115,7 @@ public struct PDSPicker<SelectionValue: Hashable, Content: View>: View {
     }
     
     public var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Spacing.xxsPlus) {
             if let label = label {
                 Text(label)
                     .typography(Typography.body3)
@@ -245,12 +245,12 @@ public struct PDSMultiSelectList<T: Identifiable & Hashable>: View where T.ID: H
                         selections.insert(option.id)
                     }
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         // Checkbox - square with rounded corners
-                        RoundedRectangle(cornerRadius: 4)
+                        RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                             .fill(isSelected ? Colors.accent : Color.clear)
                             .overlay(
-                                RoundedRectangle(cornerRadius: 4)
+                                RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                                     .stroke(isSelected ? Colors.accent : Colors.iconSecondary, lineWidth: 1.5)
                             )
                             .overlay(
@@ -276,7 +276,7 @@ public struct PDSMultiSelectList<T: Identifiable & Hashable>: View where T.ID: H
                         
                         Spacer()
                     }
-                    .padding(.vertical, 12)
+                    .padding(.vertical, Spacing.sm)
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .combine)
@@ -286,7 +286,7 @@ public struct PDSMultiSelectList<T: Identifiable & Hashable>: View where T.ID: H
                     Rectangle()
                         .fill(Colors.separator)
                         .frame(height: 1)
-                        .padding(.leading, 32)
+                        .padding(.leading, Spacing.xl)
                 }
             }
         }
@@ -300,7 +300,7 @@ struct PDSSelectMenuPreview: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 24) {
+                VStack(spacing: Spacing.lg) {
                     // Simple Menu
                     SimpleMenuPreview()
                 
@@ -318,7 +318,7 @@ struct PDSSelectMenuPreview: View {
                     // Multi-select
                     MultiSelectPreview()
                 }
-                .padding(20)
+                .padding(Spacing.mdPlus)
             }
             .background(Colors.backgroundSurface)
             .navigationTitle("Select Menus")
@@ -336,7 +336,7 @@ private struct SimpleMenuPreview: View {
     let options = ["Option 1", "Option 2", "Option 3"]
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("Native Menu")
                 .typography(Typography.headline4Emphasized)
             
@@ -359,7 +359,7 @@ private struct PickerPreview: View {
     let countries = ["USA", "Canada", "Mexico", "UK"]
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             Text("Native Picker Styles")
                 .typography(Typography.headline4Emphasized)
             
@@ -393,7 +393,7 @@ private struct MultiSelectPreview: View {
     ]
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text("Multi-Select")
                 .typography(Typography.headline4Emphasized)
             

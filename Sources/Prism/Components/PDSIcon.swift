@@ -259,7 +259,7 @@ public struct PDSVariableIcon: View {
             weight: weight,
             variableValue: value
         )
-        .animation(animateChanges ? .easeInOut(duration: 0.3) : nil, value: value)
+        .animation(animateChanges ? Motion.moderate : nil, value: value)
     }
 }
 
@@ -397,50 +397,50 @@ extension View {
 struct PDSIconPreview: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
+            VStack(spacing: Spacing.xl) {
                 // Size Scale
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Size Scale")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 24) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.lg) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "heart.fill", size: .xSmall)
                             Text("XS 12pt")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "heart.fill", size: .small)
                             Text("S 16pt")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "heart.fill", size: .medium)
                             Text("M 20pt")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "heart.fill", size: .large)
                             Text("L 24pt")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "heart.fill", size: .xLarge)
                             Text("XL 32pt")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "heart.fill", size: .display)
                             Text("Display")
                                 .typography(Typography.caption2)
@@ -454,7 +454,7 @@ struct PDSIconPreview: View {
                     .frame(height: 1)
             
                 // Color Variants
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Color Variants")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
@@ -464,57 +464,57 @@ struct PDSIconPreview: View {
                         GridItem(.flexible()),
                         GridItem(.flexible()),
                         GridItem(.flexible())
-                    ], spacing: 16) {
-                        VStack(spacing: 4) {
+                    ], spacing: Spacing.md) {
+                        VStack(spacing: Spacing.xxs) {
                             PDSIcon(systemName: "star.fill", variant: .primary)
                             Text("Primary")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 4) {
+                        VStack(spacing: Spacing.xxs) {
                             PDSIcon(systemName: "star.fill", variant: .secondary)
                             Text("Secondary")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 4) {
+                        VStack(spacing: Spacing.xxs) {
                             PDSIcon(systemName: "star.fill", variant: .accent)
                             Text("Accent")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 4) {
+                        VStack(spacing: Spacing.xxs) {
                             PDSIcon(systemName: "star.fill", variant: .disabled)
                             Text("Disabled")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 4) {
+                        VStack(spacing: Spacing.xxs) {
                             PDSIcon(systemName: "checkmark.circle.fill", variant: .positive)
                             Text("Positive")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 4) {
+                        VStack(spacing: Spacing.xxs) {
                             PDSIcon(systemName: "xmark.circle.fill", variant: .negative)
                             Text("Negative")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 4) {
+                        VStack(spacing: Spacing.xxs) {
                             PDSIcon(systemName: "exclamationmark.triangle.fill", variant: .warning)
                             Text("Warning")
                                 .typography(Typography.caption2)
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 4) {
+                        VStack(spacing: Spacing.xxs) {
                             PDSIcon(systemName: "star.fill", variant: .placeholder)
                             Text("Placeholder")
                                 .typography(Typography.caption2)
@@ -528,13 +528,13 @@ struct PDSIconPreview: View {
                     .frame(height: 1)
             
                 // Rendering Modes
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Rendering Modes")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 32) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.xl) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(
                                 systemName: "cloud.sun.rain.fill",
                                 size: .xLarge,
@@ -545,7 +545,7 @@ struct PDSIconPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(
                                 systemName: "cloud.sun.rain.fill",
                                 size: .xLarge,
@@ -556,7 +556,7 @@ struct PDSIconPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon.palette(
                                 "cloud.sun.rain.fill",
                                 size: .xLarge,
@@ -567,7 +567,7 @@ struct PDSIconPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon.multicolor("cloud.sun.rain.fill", size: .xLarge)
                             Text("Multicolor")
                                 .typography(Typography.caption2)
@@ -581,19 +581,19 @@ struct PDSIconPreview: View {
                     .frame(height: 1)
             
                 // Variable Value Icons
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Variable Value")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 24) {
+                    HStack(spacing: Spacing.lg) {
                         PDSVariableIcon(systemName: "speaker.wave.3.fill", value: 0.0, size: .xLarge)
                         PDSVariableIcon(systemName: "speaker.wave.3.fill", value: 0.33, size: .xLarge)
                         PDSVariableIcon(systemName: "speaker.wave.3.fill", value: 0.66, size: .xLarge)
                         PDSVariableIcon(systemName: "speaker.wave.3.fill", value: 1.0, size: .xLarge)
                     }
                 
-                    HStack(spacing: 24) {
+                    HStack(spacing: Spacing.lg) {
                         PDSVariableIcon(systemName: "wifi", value: 0.0, size: .xLarge)
                         PDSVariableIcon(systemName: "wifi", value: 0.33, size: .xLarge)
                         PDSVariableIcon(systemName: "wifi", value: 0.66, size: .xLarge)
@@ -606,7 +606,7 @@ struct PDSIconPreview: View {
                     .frame(height: 1)
             
                 // On Image
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("On Image")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
@@ -622,15 +622,15 @@ struct PDSIconPreview: View {
                             )
                             .frame(height: 120)
                     
-                        HStack(spacing: 24) {
-                            VStack(spacing: 8) {
+                        HStack(spacing: Spacing.lg) {
+                            VStack(spacing: Spacing.xs) {
                                 PDSIcon(systemName: "heart.fill", size: .large, variant: .primaryOnImage)
                                 Text("Primary")
                                     .typography(Typography.caption2)
                                     .foregroundColor(Colors.textPrimaryOnImage)
                             }
                         
-                            VStack(spacing: 8) {
+                            VStack(spacing: Spacing.xs) {
                                 PDSIcon(systemName: "heart.fill", size: .large, variant: .secondaryOnImage)
                                 Text("Secondary")
                                     .typography(Typography.caption2)
@@ -640,7 +640,7 @@ struct PDSIconPreview: View {
                     }
                 }
             }
-            .padding(24)
+            .padding(Spacing.lg)
         }
         .background(Colors.backgroundSurface)
     }
@@ -661,14 +661,14 @@ struct AnimatedIconsPreview: View {
     
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
+            VStack(spacing: Spacing.xl) {
                 // Tab-style icons
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Tab Icons")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                     
-                    HStack(spacing: 32) {
+                    HStack(spacing: Spacing.xl) {
                         PDSTabIcon(
                             systemName: "house",
                             filledSystemName: "house.fill",
@@ -701,12 +701,12 @@ struct AnimatedIconsPreview: View {
                 .frame(height: 1)
                 
                 // Animated state icons
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Animated State Icons")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                     
-                    HStack(spacing: 32) {
+                    HStack(spacing: Spacing.xl) {
                         Button {
                             withAnimation {
                                 likeCount += 1
@@ -748,13 +748,13 @@ struct AnimatedIconsPreview: View {
                 .frame(height: 1)
                 
                 // Symbol Effects
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Symbol Effects (iOS 17+)")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                     
-                    HStack(spacing: 32) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.xl) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "bell.fill", size: .xLarge)
                                 .pdsSymbolEffect(.bounce, isActive: isActive)
                             Text("Bounce")
@@ -762,7 +762,7 @@ struct AnimatedIconsPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "heart.fill", size: .xLarge, variant: .negative)
                                 .pdsSymbolEffect(.pulse, isActive: isActive)
                             Text("Pulse")
@@ -770,7 +770,7 @@ struct AnimatedIconsPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSIcon(systemName: "wifi", size: .xLarge, renderingMode: .hierarchical)
                                 .pdsSymbolEffect(.variableColor, isActive: isActive)
                             Text("Variable")
@@ -785,7 +785,7 @@ struct AnimatedIconsPreview: View {
                     .pdsButton(variant: .secondary, size: .small)
                 }
             }
-            .padding(24)
+            .padding(Spacing.lg)
         }
         .background(Colors.backgroundSurface)
     }

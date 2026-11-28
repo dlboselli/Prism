@@ -50,7 +50,7 @@ public struct PDSTextField: View {
     }
     
     public var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Spacing.xxsPlus) {
             // Label
             if let label = label {
                 Text(label)
@@ -59,10 +59,10 @@ public struct PDSTextField: View {
             }
             
             // Input field
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.xs) {
                 if let icon = leadingIcon {
                     Image(systemName: icon)
-                        .font(.system(size: 16))
+                        .font(.system(size: IconSize.medium))
                         .foregroundColor(Colors.iconSecondary)
                 }
                 
@@ -81,13 +81,13 @@ public struct PDSTextField: View {
                 if let icon = trailingIcon {
                     Button(action: { onTrailingTap?() }) {
                         Image(systemName: icon)
-                            .font(.system(size: 16))
+                            .font(.system(size: IconSize.medium))
                             .foregroundColor(hasError ? Colors.negative : Colors.iconSecondary)
                     }
                     .disabled(onTrailingTap == nil)
                 }
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.sm)
             .frame(height: 44)
             .background(isDisabled ? Colors.backgroundSubtle : Colors.backgroundCard)
             .overlay(
@@ -154,7 +154,7 @@ public struct PDSPasswordField: View {
     }
     
     public var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Spacing.xxsPlus) {
             // Label
             if let label = label {
                 Text(label)
@@ -163,7 +163,7 @@ public struct PDSPasswordField: View {
             }
             
             // Input field
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.xs) {
                 Group {
                     if isSecure {
                         SecureField(placeholder, text: $text)
@@ -178,12 +178,12 @@ public struct PDSPasswordField: View {
                 
                 Button(action: { isSecure.toggle() }) {
                     Image(systemName: isSecure ? "eye.slash.fill" : "eye.fill")
-                        .font(.system(size: 16))
+                        .font(.system(size: IconSize.medium))
                         .foregroundColor(Colors.iconSecondary)
                 }
                 .accessibilityLabel(isSecure ? "Show password" : "Hide password")
             }
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.sm)
             .frame(height: 44)
             .background(Colors.backgroundCard)
             .overlay(
@@ -234,9 +234,9 @@ public struct PDSSearchField: View {
     }
     
     public var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 16))
+                .font(.system(size: IconSize.medium))
                 .foregroundColor(Colors.iconSecondary)
             
             TextField(placeholder, text: $text)
@@ -247,12 +247,12 @@ public struct PDSSearchField: View {
             if !text.isEmpty {
                 Button(action: { text = "" }) {
                     Image(systemName: "xmark.circle.fill")
-                        .font(.system(size: 16))
+                        .font(.system(size: IconSize.medium))
                         .foregroundColor(Colors.iconSecondary)
                 }
             }
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, Spacing.sm)
         .frame(height: 40)
         .background(Colors.textInputBarBackground)
         .clipShape(Capsule())
@@ -272,7 +272,7 @@ public struct PDSTextFieldStyle: ViewModifier {
     
     public func body(content: Content) -> some View {
         content
-            .padding(.horizontal, 12)
+            .padding(.horizontal, Spacing.sm)
             .frame(height: 44)
             .background(Colors.backgroundCard)
             .overlay(
@@ -301,7 +301,7 @@ extension View {
 struct PDSTextFieldPreview: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
+            VStack(spacing: Spacing.lg) {
                 PDSTextField(
                     label: "Email",
                     placeholder: "you@example.com",
@@ -337,7 +337,7 @@ struct PDSTextFieldPreview: View {
             
                 PDSSearchField(text: .constant("SwiftUI"))
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
     }

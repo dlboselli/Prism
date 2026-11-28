@@ -79,7 +79,7 @@ public struct PDSSkeletonTextLines: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             ForEach(0..<lines, id: \.self) { index in
                 PDSSkeleton(.rect(CornerRadius.skeletonXSmall))
                     .frame(height: 12)
@@ -97,8 +97,8 @@ public struct PDSSkeletonTextLines: View {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSSkeletonPreview: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 24) {
-            HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.lg) {
+            HStack(spacing: Spacing.sm) {
                 PDSSkeleton(.circle)
                     .frame(width: 40, height: 40)
 
@@ -110,7 +110,7 @@ struct PDSSkeletonPreview: View {
 
             PDSSkeletonTextLines(lines: 3)
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
         .background(Colors.backgroundSurface)
     }
 }

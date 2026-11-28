@@ -97,7 +97,7 @@ public struct PDSPostHeader: View {
     }
     
     public var body: some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: Spacing.sm) {
             // Author avatar
             Button(action: { onAuthorTap?() }) {
                 PDSAvatar(
@@ -111,7 +111,7 @@ public struct PDSPostHeader: View {
             // Author info
             VStack(alignment: .leading, spacing: 0) {
                 // Name and verified badge
-                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: Spacing.xxs) {
                     Button(action: { onAuthorTap?() }) {
                         Text(authorName)
                             .typography(Typography.headline4)
@@ -121,7 +121,7 @@ public struct PDSPostHeader: View {
                     
                     if isVerified {
                         Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 14))
+                            .font(.system(size: IconSize.small))
                             .symbolRenderingMode(.palette)
                             .foregroundStyle(.white, Colors.accent)
                     }
@@ -136,7 +136,7 @@ public struct PDSPostHeader: View {
                 }
                 
                 // Timestamp, privacy, and sponsored
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xxs) {
                     Text(timestamp)
                         .typography(Typography.caption2)
                         .foregroundColor(Colors.textSecondary)
@@ -146,7 +146,7 @@ public struct PDSPostHeader: View {
                             .foregroundColor(Colors.textSecondary)
                         
                         Image(systemName: privacy.icon)
-                            .font(.system(size: 10))
+                            .font(.system(size: IconSize.xxSmall))
                             .foregroundColor(Colors.iconSecondary)
                     }
                     
@@ -164,7 +164,7 @@ public struct PDSPostHeader: View {
             Spacer()
             
             // Action buttons
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xxs) {
                 if onMoreTap != nil {
                     Button(action: { onMoreTap?() }) {
                         Image(systemName: "ellipsis")
@@ -179,7 +179,7 @@ public struct PDSPostHeader: View {
                 if onCloseTap != nil {
                     Button(action: { onCloseTap?() }) {
                         Image(systemName: "xmark")
-                            .font(.system(size: 16, weight: .medium))
+                            .font(.system(size: IconSize.medium, weight: .medium))
                             .foregroundColor(Colors.iconSecondary)
                             .frame(width: 36, height: 36)
                     }
@@ -188,8 +188,8 @@ public struct PDSPostHeader: View {
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
     }
 }
 
@@ -221,7 +221,7 @@ public struct PDSPostHeaderCompact: View {
     }
     
     public var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.xs) {
             Button(action: { onAuthorTap?() }) {
                 PDSAvatar(
                     url: authorURL,
@@ -231,7 +231,7 @@ public struct PDSPostHeaderCompact: View {
             }
             .buttonStyle(.plain)
             
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xxs) {
                 Button(action: { onAuthorTap?() }) {
                     Text(authorName)
                         .typography(Typography.button3)
@@ -241,7 +241,7 @@ public struct PDSPostHeaderCompact: View {
                 
                 if isVerified {
                     Image(systemName: "checkmark.seal.fill")
-                        .font(.system(size: 12))
+                        .font(.system(size: IconSize.xSmall))
                         .symbolRenderingMode(.palette)
                         .foregroundStyle(.white, Colors.accent)
                 }
@@ -305,11 +305,11 @@ struct PDSPostHeaderPreview: View {
                 .frame(height: 1)
         
             // Compact variant
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("Compact Variant")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Spacing.md)
             
                 PDSPostHeaderCompact(
                     authorName: "John Doe",
@@ -317,9 +317,9 @@ struct PDSPostHeaderPreview: View {
                     timestamp: "2h",
                     isVerified: true
                 )
-                .padding(.horizontal, 16)
+                .padding(.horizontal, Spacing.md)
             }
-            .padding(.vertical, 12)
+            .padding(.vertical, Spacing.sm)
         }
         .background(Colors.backgroundSurface)
     }

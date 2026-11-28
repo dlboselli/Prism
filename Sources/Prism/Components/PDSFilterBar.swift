@@ -54,7 +54,7 @@ public struct PDSFilterBar: View {
 
     public var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.xs) {
                 ForEach(items) { item in
                     Button(item.title) {
                         withAnimation(Motion.springSnappy) {
@@ -65,7 +65,7 @@ public struct PDSFilterBar: View {
                     .accessibilityAddTraits(selection == item.id ? [.isSelected] : [])
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.md)
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("Filters")
@@ -91,7 +91,7 @@ struct PDSFilterBarPreview: View {
                     ],
                     selection: $selection
                 )
-                .padding(.vertical, 20)
+                .padding(.vertical, Spacing.mdPlus)
                 .background(Colors.backgroundSurface)
             }
         }

@@ -57,7 +57,7 @@ public struct PDSCellButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .background(configuration.isPressed ? pressedBackgroundColor : backgroundColor)
-            .animation(.easeInOut(duration: 0.1), value: configuration.isPressed)
+            .animation(Motion.instant, value: configuration.isPressed)
     }
 }
 
@@ -208,7 +208,7 @@ public struct PDSCellChevron: View {
     
     public var body: some View {
         Image(systemName: "chevron.right")
-            .font(.system(size: 14, weight: .semibold))
+            .font(.system(size: IconSize.small, weight: .semibold))
             .foregroundColor(color)
     }
 }
@@ -229,7 +229,7 @@ public struct PDSCellCheckmark: View {
     public var body: some View {
         if isSelected {
             Image(systemName: "checkmark")
-                .font(.system(size: 16, weight: .semibold))
+                .font(.system(size: IconSize.medium, weight: .semibold))
                 .foregroundColor(color)
         }
     }
@@ -257,7 +257,7 @@ public struct PDSCellRadio: View {
             .background(
                 Circle()
                     .fill(isSelected ? selectedColor : Color.clear)
-                    .padding(4)
+                    .padding(Spacing.xxs)
             )
             .frame(width: 22, height: 22)
     }
@@ -676,7 +676,7 @@ public struct PDSStatusCell: View {
                     .typography(Typography.headline4)
                     .foregroundColor(Colors.textPrimary)
                 
-                HStack(spacing: 6) {
+                HStack(spacing: Spacing.xxsPlus) {
                     PDSCellStatusDot(status: status)
                     
                     Text(displaySubtitle)
@@ -1131,7 +1131,7 @@ public struct PDSSwipeableCell<Content: View>: View {
 struct PDSListCellPreview: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 32) {
+            VStack(alignment: .leading, spacing: Spacing.xl) {
                 // Basic PDSCell usage
                 VStack(alignment: .leading, spacing: PDSTextScale.compact.lineSpacing) {
                     Text("Basic Cells")
@@ -1227,7 +1227,7 @@ struct PDSListCellPreview: View {
                     }
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
     }

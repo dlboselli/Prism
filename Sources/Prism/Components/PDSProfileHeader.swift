@@ -61,8 +61,8 @@ public struct PDSProfileHeader: View {
     }
 
     public var body: some View {
-        VStack(spacing: 16) {
-            HStack(alignment: .center, spacing: 20) {
+        VStack(spacing: Spacing.md) {
+            HStack(alignment: .center, spacing: Spacing.mdPlus) {
                 avatar
 
                 HStack(spacing: 0) {
@@ -73,15 +73,15 @@ public struct PDSProfileHeader: View {
                 }
             }
 
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xxxs) {
+                HStack(spacing: Spacing.xxs) {
                     Text(name)
                         .typography(Typography.headline3Emphasized)
                         .foregroundColor(Colors.textPrimary)
 
                     if isVerified {
                         Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 14))
+                            .font(.system(size: IconSize.small))
                             .symbolRenderingMode(.palette)
                             .foregroundStyle(.white, Colors.accent)
                             .accessibilityLabel("Verified")
@@ -97,13 +97,13 @@ public struct PDSProfileHeader: View {
                         .typography(Typography.body3)
                         .foregroundColor(Colors.textPrimary)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(.top, 6)
+                        .padding(.top, Spacing.xxsPlus)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
             if primaryActionTitle != nil || secondaryActionTitle != nil {
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.xs) {
                     if let primaryActionTitle = primaryActionTitle {
                         Button(primaryActionTitle) { onPrimaryAction?() }
                             .pdsButton(variant: .primary, size: .small, width: .fullWidth)
@@ -116,7 +116,7 @@ public struct PDSProfileHeader: View {
                 }
             }
         }
-        .padding(16)
+        .padding(Spacing.md)
     }
 
     @ViewBuilder

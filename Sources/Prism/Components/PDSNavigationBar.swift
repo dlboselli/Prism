@@ -90,9 +90,9 @@ public struct PDSNavigationBar<TitleContent: View, LeadingContent: View, Trailin
     
     public var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.xs) {
                 // Leading content
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xxs) {
                     leading()
                 }
                 .frame(minWidth: 44, alignment: .leading)
@@ -106,13 +106,13 @@ public struct PDSNavigationBar<TitleContent: View, LeadingContent: View, Trailin
                 Spacer()
                 
                 // Trailing content
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xxs) {
                     trailing()
                 }
                 .frame(minWidth: 44, alignment: .trailing)
             }
             .frame(height: style == .large ? 96 : 44)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.md)
             .background(backgroundColor)
             
             if showDivider && style == .standard {
@@ -186,7 +186,7 @@ public struct PDSSimpleNavigationBar: View {
             style: style,
             context: context,
             title: {
-                VStack(spacing: 2) {
+                VStack(spacing: Spacing.xxxs) {
                     Text(title)
                         .typography(style == .large ? Typography.headline2 : Typography.headline4Emphasized)
                         .lineLimit(1)
@@ -278,7 +278,7 @@ public struct NavBarIconButton: View {
         } label: {
             ZStack(alignment: .topTrailing) {
                 Image(systemName: icon)
-                    .font(.system(size: 20, weight: .medium))
+                    .font(.system(size: IconSize.large, weight: .medium))
                     .foregroundStyle(iconColor)
                     .symbolEffect(.bounce, value: animationTrigger)
                     .frame(width: 44, height: 44)
@@ -314,10 +314,10 @@ public struct NavBarIconButton: View {
                 .frame(width: 8, height: 8)
         case .count(let value) where value > 0:
             Text(badge.displayText ?? "")
-                .font(.system(size: 10, weight: .bold))
+                .font(.system(size: IconSize.xxSmall, weight: .bold))
                 .foregroundColor(.white)
-                .padding(.horizontal, 4)
-                .padding(.vertical, 2)
+                .padding(.horizontal, Spacing.xxs)
+                .padding(.vertical, Spacing.xxxs)
                 .background(
                     Capsule()
                         .fill(Colors.negative)
@@ -366,7 +366,7 @@ public struct PDSSearchNavigationBar: View {
     
     public var body: some View {
         VStack(spacing: 0) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.xs) {
                 // Leading actions
                 ForEach(leadingActions) { action in
                     NavBarIconButton(
@@ -379,9 +379,9 @@ public struct PDSSearchNavigationBar: View {
                 }
                 
                 // Search field
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.xs) {
                     Image(systemName: "magnifyingglass")
-                        .font(.system(size: 16, weight: .medium))
+                        .font(.system(size: IconSize.medium, weight: .medium))
                         .foregroundStyle(Colors.iconSecondary)
                     
                     TextField(placeholder, text: $searchText)
@@ -398,14 +398,14 @@ public struct PDSSearchNavigationBar: View {
                             searchText = ""
                         } label: {
                             Image(systemName: "xmark.circle.fill")
-                                .font(.system(size: 16))
+                                .font(.system(size: IconSize.medium))
                                 .foregroundStyle(Colors.iconSecondary)
                         }
                         .buttonStyle(.plain)
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Spacing.sm)
+                .padding(.vertical, Spacing.xs)
                 .background(
                     Capsule()
                         .fill(Colors.backgroundSubtle)
@@ -433,10 +433,10 @@ public struct PDSSearchNavigationBar: View {
                     }
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Spacing.md)
             .frame(height: 52)
             .background(Colors.backgroundNavBar)
-            .animation(.easeInOut(duration: 0.2), value: isSearchFocused)
+            .animation(Motion.standard, value: isSearchFocused)
             
             Rectangle()
                 .fill(Colors.separator)
@@ -483,7 +483,7 @@ public struct PDSProfileNavigationBar: View {
                 Button {
                     onAvatarTap?()
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         // Avatar
                         Group {
                             if let image = avatarImage {
@@ -512,7 +512,7 @@ public struct PDSProfileNavigationBar: View {
                         }
                         
                         Image(systemName: "chevron.down")
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: IconSize.xSmall, weight: .semibold))
                             .foregroundStyle(Colors.iconSecondary)
                     }
                 }
@@ -588,13 +588,13 @@ struct NavigationBarPreview: View {
     
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
+            VStack(spacing: Spacing.xl) {
                 // Standard Navigation Bar
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("Standard")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Spacing.lg)
                     
                     PDSSimpleNavigationBar(
                         title: "Messages",
@@ -606,11 +606,11 @@ struct NavigationBarPreview: View {
                 }
                 
                 // With Subtitle
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("With Subtitle")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Spacing.lg)
                     
                     PDSSimpleNavigationBar(
                         title: "Settings",
@@ -622,11 +622,11 @@ struct NavigationBarPreview: View {
                 }
                 
                 // With Badges
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("With Badges")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Spacing.lg)
                     
                     PDSSimpleNavigationBar(
                         title: "Home",
@@ -639,11 +639,11 @@ struct NavigationBarPreview: View {
                 }
                 
                 // Search Navigation Bar
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("Search Bar")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Spacing.lg)
                     
                     PDSSearchNavigationBar(
                         searchText: $searchText,
@@ -652,11 +652,11 @@ struct NavigationBarPreview: View {
                 }
                 
                 // Profile Navigation Bar
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("Profile Header")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Spacing.lg)
                     
                     PDSProfileNavigationBar(
                         title: "Jane Doe",
@@ -671,11 +671,11 @@ struct NavigationBarPreview: View {
                 }
                 
                 // On Image Context
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("On Image")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Spacing.lg)
                     
                     ZStack(alignment: .top) {
                         LinearGradient(
@@ -695,16 +695,16 @@ struct NavigationBarPreview: View {
                             ]
                         )
                     }
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .padding(.horizontal, 24)
+                    .clipShape(RoundedRectangle(cornerRadius: CornerRadius.large))
+                    .padding(.horizontal, Spacing.lg)
                 }
                 
                 // Common Icon Examples
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Common Nav Icons")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Spacing.lg)
                     
                     LazyVGrid(columns: [
                         GridItem(.flexible()),
@@ -712,7 +712,7 @@ struct NavigationBarPreview: View {
                         GridItem(.flexible()),
                         GridItem(.flexible()),
                         GridItem(.flexible())
-                    ], spacing: 16) {
+                    ], spacing: Spacing.md) {
                         ForEach([
                             ("chevron.left", "Back"),
                             ("xmark", "Close"),
@@ -725,9 +725,9 @@ struct NavigationBarPreview: View {
                             ("square.and.arrow.up", "Share"),
                             ("trash", "Delete")
                         ], id: \.0) { icon, label in
-                            VStack(spacing: 8) {
+                            VStack(spacing: Spacing.xs) {
                                 Image(systemName: icon)
-                                    .font(.system(size: 20, weight: .medium))
+                                    .font(.system(size: IconSize.large, weight: .medium))
                                     .foregroundStyle(Colors.iconPrimary)
                                     .frame(width: 44, height: 44)
                                     .background(
@@ -741,10 +741,10 @@ struct NavigationBarPreview: View {
                             }
                         }
                     }
-                    .padding(.horizontal, 24)
+                    .padding(.horizontal, Spacing.lg)
                 }
             }
-            .padding(.vertical, 24)
+            .padding(.vertical, Spacing.lg)
         }
         .background(Colors.backgroundSurface)
     }

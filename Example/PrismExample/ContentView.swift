@@ -54,7 +54,7 @@ struct ContentView: View {
                         navigationPath.append(NavigationDestination.components)
                     } label: {
                         Image(systemName: "cube")
-                            .font(.system(size: 20, weight: .medium))
+                            .font(.system(size: IconSize.large, weight: .medium))
                             .foregroundStyle(Colors.iconPrimary)
                     }
                     .accessibilityLabel("Prism")

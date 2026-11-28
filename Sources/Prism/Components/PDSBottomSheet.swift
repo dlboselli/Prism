@@ -110,7 +110,7 @@ public struct PDSBottomSheetModifier<SheetContent: View>: ViewModifier {
                             isPresented = false
                         } label: {
                             Image(systemName: "xmark")
-                                .font(.system(size: 14, weight: .semibold))
+                                .font(.system(size: IconSize.small, weight: .semibold))
                                 .foregroundColor(Colors.iconSecondary)
                                 .frame(width: 32, height: 32)
                                 .background(Colors.backgroundSubtle)
@@ -192,7 +192,7 @@ private struct BottomSheetPreviewContainer: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(spacing: 16) {
+                VStack(spacing: Spacing.md) {
                     Button("Show Basic Sheet") {
                         showBasicSheet = true
                     }
@@ -208,13 +208,13 @@ private struct BottomSheetPreviewContainer: View {
                     }
                     .pdsButton(variant: .secondary, size: .medium)
                 }
-                .padding(20)
+                .padding(Spacing.mdPlus)
             }
             .background(Colors.backgroundSurface)
             .navigationTitle("Bottom Sheet")
         }
         .pdsBottomSheet(isPresented: $showBasicSheet) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Spacing.md) {
                 Text("Basic Bottom Sheet")
                     .typography(Typography.headline2)
                     .foregroundColor(Colors.textPrimary)
@@ -225,14 +225,14 @@ private struct BottomSheetPreviewContainer: View {
                 
                 Spacer()
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .pdsBottomSheet(
             isPresented: $showTitledSheet,
             showCloseButton: true,
             title: "Sheet Title"
         ) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Spacing.md) {
                 Text("This sheet has a header with title and close button.")
                     .typography(Typography.body3)
                     .foregroundColor(Colors.textSecondary)
@@ -251,19 +251,19 @@ private struct BottomSheetPreviewContainer: View {
                 
                 Spacer()
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Spacing.mdPlus)
         }
         .pdsBottomSheet(
             isPresented: $showSmallSheet,
             detents: [.small],
             showDragIndicator: true
         ) {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.sm) {
                 Text("Quick Actions")
                     .typography(Typography.headline3)
                     .foregroundColor(Colors.textPrimary)
                 
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     Button("Cancel") {
                         showSmallSheet = false
                     }
@@ -275,7 +275,7 @@ private struct BottomSheetPreviewContainer: View {
                     .pdsButton(variant: .primary, size: .medium, width: .fullWidth)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
     }
 }

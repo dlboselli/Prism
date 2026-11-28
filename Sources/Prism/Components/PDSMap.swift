@@ -122,7 +122,7 @@ public struct PDSMap: View {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSMapPreview: View {
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Spacing.mdPlus) {
             PDSMap(markers: [
                 PDSMapMarker(title: "Ferry Building", latitude: 37.7955, longitude: -122.3937),
                 PDSMapMarker(title: "Coit Tower", latitude: 37.8024, longitude: -122.4058)
@@ -132,7 +132,7 @@ struct PDSMapPreview: View {
             PDSMap(span: 0.02, interactionModes: [])
                 .frame(height: 160)
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
 }
 

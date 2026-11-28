@@ -149,7 +149,7 @@ public struct PDSNotificationCell: View {
     
     public var body: some View {
         Button(action: { onTap?() }) {
-            HStack(alignment: .center, spacing: 12) {
+            HStack(alignment: .center, spacing: Spacing.sm) {
                 // Actor with notification type badge
                 actorWithBadge
                 
@@ -163,7 +163,7 @@ public struct PDSNotificationCell: View {
                             .lineLimit(3)
                             .fixedSize(horizontal: false, vertical: true)
                         
-                        Spacer(minLength: 8)
+                        Spacer(minLength: Spacing.xs)
 
                         // Unread marker
                         if !isRead {
@@ -203,7 +203,7 @@ public struct PDSNotificationCell: View {
                     
                     // Action buttons
                     if let actions = actionButtons, !actions.isEmpty {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Spacing.xs) {
                             ForEach(0..<actions.count, id: \.self) { index in
                                 let action = actions[index]
                                 Button(action.title) {
@@ -216,12 +216,12 @@ public struct PDSNotificationCell: View {
                                 )
                             }
                         }
-                        .padding(.top, 4)
+                        .padding(.top, Spacing.xxs)
                     }
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.sm)
             .background(Colors.backgroundSurface)
         }
         .buttonStyle(.plain)

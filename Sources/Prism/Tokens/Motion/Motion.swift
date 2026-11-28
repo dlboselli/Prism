@@ -38,6 +38,9 @@ public struct Motion {
     
     /// 0.5s - Deliberate transitions (complex animations)
     public static let deliberateDuration: Double = 0.5
+
+    /// 1s - One pass of a looping indicator
+    public static let loopDuration: Double = 1.0
     
     // MARK: - Standard Animations
     
@@ -72,6 +75,12 @@ public struct Motion {
     
     /// Gentle spring animation
     public static let springGentle: Animation = .spring(response: 0.5, dampingFraction: 0.8)
+
+    /// Quick spring with visible overshoot, for press and hover feedback on small controls
+    public static let pop: Animation = .spring(response: 0.3, dampingFraction: 0.6)
+
+    /// Settled spring for a progress value moving to a new position
+    public static let progress: Animation = .spring(response: 0.4, dampingFraction: 0.8)
     
     // MARK: - Interactive Animations
     

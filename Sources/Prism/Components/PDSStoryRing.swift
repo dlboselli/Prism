@@ -45,7 +45,7 @@ public struct PDSStoryRing: View {
 
     public var body: some View {
         Button(action: { onTap?() }) {
-            VStack(spacing: 6) {
+            VStack(spacing: Spacing.xxsPlus) {
                 avatar
                     .padding(3)
                     .overlay(
@@ -83,13 +83,13 @@ public struct PDSStoryRing: View {
 struct PDSStoryRingPreview: View {
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 16) {
+            HStack(spacing: Spacing.md) {
                 PDSStoryRing(initials: "SC", name: "Sarah", isViewed: false)
                 PDSStoryRing(initials: "MJ", name: "Marcus", isViewed: false)
                 PDSStoryRing(initials: "ER", name: "Emily", isViewed: true)
                 PDSStoryRing(initials: "DP", name: "David", isViewed: true)
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
     }

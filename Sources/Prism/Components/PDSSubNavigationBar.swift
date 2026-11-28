@@ -46,13 +46,13 @@ public struct PDSSubNavigationBar: View {
     
     public var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.xs) {
                 ForEach(items) { item in
                     subNavButton(for: item)
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 8)
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.xs)
         }
     }
     
@@ -67,7 +67,7 @@ public struct PDSSubNavigationBar: View {
             standardItemLabel(item: item, isSelected: isSelected)
         }
         .buttonStyle(.plain)
-        .animation(.easeInOut(duration: 0.2), value: isSelected)
+        .animation(Motion.standard, value: isSelected)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
     }
     
@@ -75,10 +75,10 @@ public struct PDSSubNavigationBar: View {
     
     @ViewBuilder
     private func standardItemLabel(item: PDSSubNavItem, isSelected: Bool) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: Spacing.xxsPlus) {
             if let icon = item.icon {
                 Image(systemName: icon)
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(size: IconSize.small, weight: .medium))
             }
             
             Text(item.title)
@@ -88,8 +88,8 @@ public struct PDSSubNavigationBar: View {
                 Text("\(badge)")
                     .typography(Typography.caption2)
                     .foregroundColor(badgeTextColor(isSelected: isSelected))
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
+                    .padding(.horizontal, Spacing.xxsPlus)
+                    .padding(.vertical, Spacing.xxxs)
                     .background(
                         Capsule()
                             .fill(badgeBackgroundColor(isSelected: isSelected))
@@ -97,8 +97,8 @@ public struct PDSSubNavigationBar: View {
             }
         }
         .foregroundColor(standardForegroundColor(isSelected: isSelected))
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.xs)
         .background(
             Capsule()
                 .fill(standardBackgroundColor(isSelected: isSelected))
@@ -190,7 +190,7 @@ struct PDSSubNavigationBarPreview: View {
         
             var body: some View {
                 ScrollView {
-                    VStack(spacing: 32) {
+                    VStack(spacing: Spacing.xl) {
                         // Standard Navigation
                         sectionView(title: "Standard") {
                             PDSSubNavigationBar(
@@ -211,7 +211,7 @@ struct PDSSubNavigationBarPreview: View {
                     
                         // With Callback Action
                         sectionView(title: "With Callback") {
-                            VStack(spacing: 8) {
+                            VStack(spacing: Spacing.xs) {
                                 PDSSubNavigationBar(
                                     items: [
                                         PDSSubNavItem(id: "posts", title: "Posts"),
@@ -229,7 +229,7 @@ struct PDSSubNavigationBarPreview: View {
                                     Text(callbackMessage)
                                         .typography(Typography.caption1)
                                         .foregroundColor(Colors.textSecondary)
-                                        .padding(.horizontal, 16)
+                                        .padding(.horizontal, Spacing.md)
                                 }
                             }
                         }
@@ -287,18 +287,18 @@ struct PDSSubNavigationBarPreview: View {
                     
                         Spacer().frame(height: 40)
                     }
-                    .padding(.vertical, 24)
+                    .padding(.vertical, Spacing.lg)
                 }
                 .background(Colors.backgroundSurface)
             }
         
             @ViewBuilder
             private func sectionView<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text(title)
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
-                        .padding(.horizontal, 24)
+                        .padding(.horizontal, Spacing.lg)
                 
                     content()
                 }
@@ -318,7 +318,7 @@ struct PDSSubNavigationBarPreview: View {
         @State private var selected = "home"
         
         var body: some View {
-            VStack(spacing: 24) {
+            VStack(spacing: Spacing.lg) {
                 PDSSubNavigationBar(
                     items: [
                         PDSSubNavItem(id: "home", title: "Home", icon: "house"),
@@ -329,7 +329,7 @@ struct PDSSubNavigationBarPreview: View {
                     selectedId: $selected
                 )
             }
-            .padding(.vertical, 24)
+            .padding(.vertical, Spacing.lg)
             .background(Colors.backgroundSurface)
         }
     }

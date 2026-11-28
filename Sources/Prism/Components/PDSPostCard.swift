@@ -129,7 +129,7 @@ public struct PDSPostCard: View {
 struct PDSPostCardPreview: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.sm) {
                 PDSPostCard(
                     authorName: "Sarah Chen",
                     authorInitials: "SC",
@@ -151,7 +151,7 @@ struct PDSPostCardPreview: View {
                     shareCount: 8
                 )
             }
-            .padding(.vertical, 12)
+            .padding(.vertical, Spacing.sm)
         }
         .background(Colors.backgroundSurface)
     }
