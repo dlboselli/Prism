@@ -41,9 +41,12 @@ enum Snapshot {
     // MARK: - Rendering
 
     static func render<Content: View>(_ content: Content, style: UIUserInterfaceStyle) -> UIImage {
+        // Pin the text size. A simulator keeps whatever Dynamic Type setting
+        // it was last given, and references must not depend on that.
         let root = content
             .frame(width: canvas.width, height: canvas.height)
             .background(Colors.backgroundSurface)
+            .dynamicTypeSize(.large)
 
         let controller = UIHostingController(rootView: root)
         controller.safeAreaRegions = []
@@ -51,6 +54,7 @@ enum Snapshot {
         let bounds = CGRect(origin: .zero, size: canvas)
         let window = UIWindow(frame: bounds)
         window.overrideUserInterfaceStyle = style
+        window.traitOverrides.preferredContentSizeCategory = .large
         window.rootViewController = controller
         window.isHidden = false
         controller.view.frame = bounds
