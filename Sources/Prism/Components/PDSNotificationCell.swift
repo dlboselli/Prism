@@ -14,9 +14,9 @@
 //      type: .like,
 //      actorName: "John Doe",
 //      actorInitials: "JD",
-//      message: "liked your post",
+//      message: "John Doe liked your post",
 //      timestamp: "2h ago",
-//      isUnread: true,
+//      isRead: false,
 //      onTap: { }
 //  )
 //
@@ -24,11 +24,11 @@
 //  PDSNotificationCell(
 //      type: .followRequest,
 //      actorName: "Jane Smith",
-//      message: "requested to follow you",
+//      message: "Jane Smith requested to follow you",
 //      timestamp: "1d ago",
-//      actions: [
+//      actionButtons: [
 //          PDSNotificationAction(title: "Accept", isPrimary: true) { },
-//          PDSNotificationAction(title: "Delete") { }
+//          PDSNotificationAction(title: "Decline") { }
 //      ]
 //  )
 //  ```
@@ -109,12 +109,15 @@ public struct PDSNotificationCell: View {
     public let onTap: (() -> Void)?
     public let onActorTap: (() -> Void)?
     
-    /// Computed border color based on read state
+    /// The ring around the type badge matches the row background unless overridden
     private var badgeBorderColor: Color {
-        if let custom = customBadgeBorderColor {
-            return custom
-        }
-        return isRead ? Colors.backgroundSurface : Colors.backgroundCard
+        customBadgeBorderColor ?? Colors.backgroundSurface
+    }
+
+    /// The message already starts with the name when it is written in full,
+    /// so the name is spoken once
+    private var spokenMessage: String {
+        message.hasPrefix(actorName) ? message : "\(actorName) \(message)"
     }
     
     public init(
@@ -149,7 +152,7 @@ public struct PDSNotificationCell: View {
     
     public var body: some View {
         Button(action: { onTap?() }) {
-            HStack(alignment: .center, spacing: 12) {
+            HStack(alignment: .center, spacing: Spacing.sm) {
                 // Actor with notification type badge
                 actorWithBadge
                 
@@ -163,7 +166,7 @@ public struct PDSNotificationCell: View {
                             .lineLimit(3)
                             .fixedSize(horizontal: false, vertical: true)
                         
-                        Spacer(minLength: 8)
+                        Spacer(minLength: Spacing.xs)
 
                         // Unread marker
                         if !isRead {
@@ -203,7 +206,7 @@ public struct PDSNotificationCell: View {
                     
                     // Action buttons
                     if let actions = actionButtons, !actions.isEmpty {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Spacing.xs) {
                             ForEach(0..<actions.count, id: \.self) { index in
                                 let action = actions[index]
                                 Button(action.title) {
@@ -216,17 +219,17 @@ public struct PDSNotificationCell: View {
                                 )
                             }
                         }
-                        .padding(.top, 4)
+                        .padding(.top, Spacing.xxs)
                     }
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.sm)
             .background(Colors.backgroundSurface)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(actorName) \(message), \(timestamp)")
+        .accessibilityLabel("\(spokenMessage), \(timestamp)")
         .accessibilityValue(isRead ? "" : "Unread")
     }
     

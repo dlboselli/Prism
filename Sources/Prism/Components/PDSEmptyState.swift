@@ -43,14 +43,14 @@ public struct PDSEmptyState: View {
     }
 
     public var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.md) {
             Image(systemName: icon)
-                .font(.system(size: 48, weight: .light))
+                .font(.system(size: IconSize.display, weight: .light))
                 .foregroundStyle(Colors.iconSecondary)
                 .frame(width: 64, height: 64)
                 .accessibilityHidden(true)
 
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xxs) {
                 Text(title)
                     .typography(Typography.headline2Emphasized)
                     .foregroundColor(Colors.textPrimary)
@@ -67,10 +67,10 @@ public struct PDSEmptyState: View {
             if let actionTitle = actionTitle {
                 Button(actionTitle) { action?() }
                     .pdsButton(variant: .primarySubtle, size: .medium)
-                    .padding(.top, 4)
+                    .padding(.top, Spacing.xxs)
             }
         }
-        .padding(.horizontal, 32)
+        .padding(.horizontal, Spacing.xl)
         .frame(maxWidth: .infinity)
     }
 }
@@ -80,7 +80,7 @@ public struct PDSEmptyState: View {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSEmptyStatePreview: View {
     var body: some View {
-        VStack(spacing: 48) {
+        VStack(spacing: Spacing.xxl) {
             PDSEmptyState(
                 icon: "bell",
                 title: "No activity yet",

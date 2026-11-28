@@ -109,7 +109,7 @@ public struct PDSButtonStyle: ButtonStyle {
     }
     
     public func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.xs) {
             if let icon = icon, iconPosition == .leading {
                 Image(systemName: icon)
                     .font(.system(size: iconSize, weight: .semibold))
@@ -336,7 +336,7 @@ public struct PDSIconOnlyButtonStyle: ButtonStyle {
                     .fill(backgroundColor(isPressed: configuration.isPressed))
             )
             .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
-            .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+            .animation(Motion.quick, value: configuration.isPressed)
     }
     
     private var iconSize: CGFloat {
@@ -545,14 +545,14 @@ extension View {
 struct PDSButtonPreview: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
+            VStack(spacing: Spacing.xl) {
                 // Standard Variants
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Standard Variants")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         Button("Primary") { }
                             .pdsButton(variant: .primary, width: .fullWidth)
                     
@@ -572,19 +572,19 @@ struct PDSButtonPreview: View {
                     .frame(height: 1)
             
                 // On Emphasis Context
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("On Emphasis")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         Button("Primary on Emphasis") { }
                             .pdsButton(variant: .primary, context: .onEmphasis, width: .fullWidth)
                     
                         Button("Secondary on Emphasis") { }
                             .pdsButton(variant: .secondary, context: .onEmphasis, width: .fullWidth)
                     }
-                    .padding(16)
+                    .padding(Spacing.md)
                     .background(
                         RoundedRectangle(cornerRadius: CornerRadius.card)
                             .fill(Colors.positive)
@@ -596,7 +596,7 @@ struct PDSButtonPreview: View {
                     .frame(height: 1)
             
                 // On Image Context
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("On Image")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
@@ -612,7 +612,7 @@ struct PDSButtonPreview: View {
                             )
                             .frame(height: 160)
                     
-                        VStack(spacing: 12) {
+                        VStack(spacing: Spacing.sm) {
                             Button("Primary on Image") { }
                                 .pdsButton(variant: .primary, context: .onImage)
                         
@@ -627,12 +627,12 @@ struct PDSButtonPreview: View {
                     .frame(height: 1)
             
                 // Icon + Label
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Icon + Label")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         Button("Add Photo") { }
                             .pdsButton(variant: .primary, width: .fullWidth, icon: "photo")
                     
@@ -646,12 +646,12 @@ struct PDSButtonPreview: View {
                     .frame(height: 1)
             
                 // Icon Only
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Icon Only")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 16) {
+                    HStack(spacing: Spacing.md) {
                         Button { } label: {
                             Image(systemName: "plus")
                         }
@@ -679,12 +679,12 @@ struct PDSButtonPreview: View {
                     .frame(height: 1)
             
                 // Size Variants
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Size Variants")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
                         Text("Large")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
@@ -695,7 +695,7 @@ struct PDSButtonPreview: View {
                         Text("Medium (Default)")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
-                            .padding(.top, 8)
+                            .padding(.top, Spacing.xs)
                     
                         Button("Medium Button") { }
                             .pdsButton(variant: .primary, size: .medium)
@@ -703,7 +703,7 @@ struct PDSButtonPreview: View {
                     Text("Small")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
-                            .padding(.top, 8)
+                            .padding(.top, Spacing.xs)
                     
                         Button("Small Button") { }
                             .pdsButton(variant: .primary, size: .small)
@@ -715,12 +715,12 @@ struct PDSButtonPreview: View {
                     .frame(height: 1)
             
                 // Width Modes
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Width Modes")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                 
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
                         Text("Flexible (fits content)")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
@@ -742,7 +742,7 @@ struct PDSButtonPreview: View {
                     .frame(height: 1)
             
                 // Disabled State
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Disabled")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
@@ -751,7 +751,7 @@ struct PDSButtonPreview: View {
                         .pdsButton(variant: .primary, width: .fullWidth, isEnabled: false)
                 }
             }
-            .padding(24)
+            .padding(Spacing.lg)
         }
         .background(Colors.backgroundSurface)
     }

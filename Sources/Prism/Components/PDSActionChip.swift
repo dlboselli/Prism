@@ -22,13 +22,13 @@
 //  Button("Add") { }
 //      .pdsActionChip(icon: "plus")
 //
-//  // Dismissible badge
+//  // Dismissible chip
 //  Button("Tag") { }
-//      .pdsActionChipBadge(onDismiss: { })
+//      .pdsDismissibleChip()
 //
 //  // Author chip with avatar
 //  Button("John Doe") { }
-//      .pdsAuthorChip(avatarInitials: "JD", name: "John Doe")
+//      .pdsAuthorChip(avatarInitials: "JD")
 //  ```
 //
 
@@ -62,10 +62,10 @@ public struct PDSActionChipStyle: ButtonStyle {
     }
     
     public func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: Spacing.xxsPlus) {
             if let icon = icon {
                 Image(systemName: icon)
-                    .font(.system(size: 14, weight: .medium))
+                    .font(.system(size: IconSize.small, weight: .medium))
             }
             
             configuration.label
@@ -73,7 +73,7 @@ public struct PDSActionChipStyle: ButtonStyle {
         }
         .foregroundColor(foregroundColor(isPressed: configuration.isPressed))
         .padding(.horizontal, icon != nil ? 14 : 16)
-        .padding(.vertical, 8)
+        .padding(.vertical, Spacing.xs)
         .background(
             Capsule()
                 .fill(backgroundColor(isPressed: configuration.isPressed))
@@ -83,7 +83,7 @@ public struct PDSActionChipStyle: ButtonStyle {
                 .stroke(borderColor, lineWidth: 1)
         )
         .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
-        .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+        .animation(Motion.quick, value: configuration.isPressed)
     }
     
     private var borderColor: Color {
@@ -166,24 +166,24 @@ public struct PDSDismissibleChipStyle: ButtonStyle {
     }
     
     public func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: Spacing.xxsPlus) {
             configuration.label
                 .typography(Typography.button3)
 
             Image(systemName: "xmark")
-                .font(.system(size: 10, weight: .bold))
+                .font(.system(size: IconSize.xxSmall, weight: .bold))
                 .accessibilityHidden(true)
         }
         .foregroundColor(foregroundColor)
-        .padding(.leading, 14)
-        .padding(.trailing, 10)
-        .padding(.vertical, 8)
+        .padding(.leading, Spacing.smPlus)
+        .padding(.trailing, Spacing.xsPlus)
+        .padding(.vertical, Spacing.xs)
         .background(
             Capsule()
                 .fill(configuration.isPressed ? bgColor.opacity(0.7) : bgColor)
         )
         .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
-        .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+        .animation(Motion.quick, value: configuration.isPressed)
         .accessibilityHint("Removes this item")
     }
 }
@@ -215,7 +215,7 @@ public struct PDSAuthorChipStyle: ButtonStyle {
     }
     
     public func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.xs) {
             // Avatar
             if let url = actorURL {
                 PDSAvatar(url: url, size: .xSmall)
@@ -229,9 +229,9 @@ public struct PDSAuthorChipStyle: ButtonStyle {
                 .typography(Typography.button3)
         }
         .foregroundColor(foregroundColor(isPressed: configuration.isPressed))
-        .padding(.leading, 4)
-        .padding(.trailing, 14)
-        .padding(.vertical, 4)
+        .padding(.leading, Spacing.xxs)
+        .padding(.trailing, Spacing.smPlus)
+        .padding(.vertical, Spacing.xxs)
         .background(
             Capsule()
                 .fill(backgroundColor(isPressed: configuration.isPressed))
@@ -241,7 +241,7 @@ public struct PDSAuthorChipStyle: ButtonStyle {
                 .stroke(isSelected ? .clear : Colors.borderStrong, lineWidth: 1)
         )
         .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
-        .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+        .animation(Motion.quick, value: configuration.isPressed)
     }
     
     private func foregroundColor(isPressed: Bool) -> Color {
@@ -284,9 +284,9 @@ public struct PDSEmojiChipStyle: ButtonStyle {
     }
     
     public func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xxs) {
             configuration.label
-                .font(.system(size: 16))
+                .font(.system(size: IconSize.medium))
             
             if let count = count, count > 0 {
                 Text("\(count)")
@@ -294,14 +294,14 @@ public struct PDSEmojiChipStyle: ButtonStyle {
                     .foregroundColor(isSelected ? selectedTextColor : Colors.textSecondary)
             }
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
+        .padding(.horizontal, Spacing.xsPlus)
+        .padding(.vertical, Spacing.xxsPlus)
         .background(
             Capsule()
                 .fill(backgroundColor(isPressed: configuration.isPressed))
         )
         .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
-        .animation(.easeInOut(duration: 0.15), value: configuration.isPressed)
+        .animation(Motion.quick, value: configuration.isPressed)
     }
     
     private func backgroundColor(isPressed: Bool) -> Color {
@@ -353,15 +353,15 @@ extension View {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSActionChipPreview: View {
     var body: some View {
-        VStack(spacing: 32) {
+        VStack(spacing: Spacing.xl) {
             // Standard chips
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("Action Chips")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         Button("All") { }
                             .pdsActionChip(isSelected: true)
                     
@@ -378,13 +378,13 @@ struct PDSActionChipPreview: View {
             }
         
             // Chips with icons
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("With Icons")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         Button("Filter") { }
                             .pdsActionChip(icon: "slider.horizontal.3")
                     
@@ -398,13 +398,13 @@ struct PDSActionChipPreview: View {
             }
         
             // Dismissible chips
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("Dismissible")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         Button("San Francisco") { }
                             .pdsDismissibleChip()
                     
@@ -418,12 +418,12 @@ struct PDSActionChipPreview: View {
             }
         
             // Emoji chips (reactions)
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("Emoji / Reactions")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             
-                HStack(spacing: 8) {
+                HStack(spacing: Spacing.xs) {
                     Button("👍") { }
                         .pdsEmojiChip(count: 12, isSelected: true)
                 
@@ -439,13 +439,13 @@ struct PDSActionChipPreview: View {
             }
         
             // Author chips
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 Text("Author Chips")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             
                 ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         Button("John Doe") { }
                             .pdsAuthorChip(avatarInitials: "JD", isSelected: true)
                     
@@ -458,7 +458,7 @@ struct PDSActionChipPreview: View {
                 }
             }
         }
-        .padding(24)
+        .padding(Spacing.lg)
         .background(Colors.backgroundSurface)
     }
 }

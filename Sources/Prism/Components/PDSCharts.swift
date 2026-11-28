@@ -68,9 +68,9 @@ public struct PDSStatCard: View {
     }
     
     private func trendView(_ trend: PDSStatTrend) -> some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xxs) {
             Image(systemName: trend.isPositive ? "arrow.up.right" : "arrow.down.right")
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: IconSize.xSmall, weight: .semibold))
             
             Text(trend.text)
                 .typography(Typography.caption1)
@@ -385,7 +385,7 @@ public struct PDSBarChart: View {
     }
     
     private var verticalChart: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.xs) {
             // Value labels row
             if showValues {
                 HStack(spacing: barSpacing) {
@@ -427,7 +427,7 @@ public struct PDSBarChart: View {
     private var horizontalChart: some View {
         VStack(spacing: barSpacing) {
             ForEach(data) { item in
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     if showLabels {
                         Text(item.label)
                             .typography(Typography.caption1)
@@ -574,7 +574,7 @@ public struct PDSLineChart: View {
                     xAxisLabel(for: index, item: item)
                 }
             }
-            .padding(.top, 8)
+            .padding(.top, Spacing.xs)
         }
     }
     
@@ -734,7 +734,7 @@ public struct PDSDonutChart: View {
             
             // Center label
             if showCenter {
-                VStack(spacing: 2) {
+                VStack(spacing: Spacing.xxxs) {
                     if let value = centerValue {
                         Text(value)
                             .typography(Typography.headline3Emphasized)
@@ -805,7 +805,7 @@ public struct PDSDonutChartData: Identifiable {
 struct PDSChartsPreview: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Basic
                 VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                     Text("Basic")
@@ -813,7 +813,7 @@ struct PDSChartsPreview: View {
                         .foregroundColor(Colors.textPrimary)
                 }
             
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     PDSStatCard(value: "1,234", label: "Steps")
                     PDSStatCard(value: "87%", label: "Complete", variant: .positive)
                 }
@@ -825,7 +825,7 @@ struct PDSChartsPreview: View {
                         .foregroundColor(Colors.textPrimary)
                 }
             
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     PDSStatCard(
                         value: "2,847",
                         label: "Followers",
@@ -859,14 +859,14 @@ struct PDSChartsPreview: View {
                         .foregroundColor(Colors.textPrimary)
                 }
             
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     PDSStatCard(value: "42", label: "Small", size: .small)
                     PDSStatCard(value: "128", label: "Medium", size: .medium)
                 }
             
                 PDSStatCard(value: "1,234,567", label: "Large stat card", size: .large)
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
     }
@@ -878,14 +878,14 @@ struct PDSChartsPreview: View {
 
 #Preview("Sparkline") {
     ScrollView {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text("Variants")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             }
             
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.md) {
                 PDSSparkline(data: [10, 25, 18, 32, 28, 45, 38], variant: .neutral)
                     .frame(height: 40)
                 PDSSparkline(data: [10, 25, 18, 32, 28, 45, 38], variant: .accent)
@@ -896,14 +896,14 @@ struct PDSChartsPreview: View {
                     .frame(height: 40)
             }
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
     .background(Colors.backgroundSurface)
 }
 
 #Preview("Bar Chart") {
     ScrollView {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             // Vertical
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text("Vertical")
@@ -937,14 +937,14 @@ struct PDSChartsPreview: View {
             ], orientation: .horizontal)
             .frame(height: 140)
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
     .background(Colors.backgroundSurface)
 }
 
 #Preview("Line Chart") {
     ScrollView {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text("Weekly Trend")
                     .typography(PDSTextScale.content.headline)
@@ -976,21 +976,21 @@ struct PDSChartsPreview: View {
             ], variant: .positive)
             .frame(height: 150)
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
     .background(Colors.backgroundSurface)
 }
 
 #Preview("Donut Chart") {
     ScrollView {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text("Categories")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             }
             
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.md) {
                 PDSDonutChart(
                     data: [
                         PDSDonutChartData(label: "Food", value: 450, color: Colors.accent),
@@ -1002,7 +1002,7 @@ struct PDSChartsPreview: View {
                     centerValue: "$1.2K"
                 )
                 
-                VStack(spacing: 8) {
+                VStack(spacing: Spacing.xs) {
                     legendItem(color: Colors.accent, label: "Food", value: "$450")
                     legendItem(color: Colors.positive, label: "Transport", value: "$280")
                     legendItem(color: Colors.warning, label: "Shopping", value: "$320")
@@ -1028,13 +1028,13 @@ struct PDSChartsPreview: View {
                 centerValue: "72%"
             )
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
     .background(Colors.backgroundSurface)
 }
 
 private func legendItem(color: Color, label: String, value: String) -> some View {
-    HStack(spacing: 8) {
+    HStack(spacing: Spacing.xs) {
         Circle()
             .fill(color)
             .frame(width: 10, height: 10)

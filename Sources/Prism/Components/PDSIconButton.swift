@@ -161,27 +161,27 @@ public struct IconButtonEffectModifier: ViewModifier {
         case .none:
             content
                 .scaleEffect(isPressed ? 0.92 : 1.0)
-                .animation(.easeInOut(duration: 0.15), value: isPressed)
+                .animation(Motion.quick, value: isPressed)
         case .bounce:
             content
                 .scaleEffect(isPressed ? 0.85 : 1.0)
-                .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isPressed)
+                .animation(Motion.pop, value: isPressed)
                 .symbolEffect(.bounce, value: isPressed)
         case .pulse:
             content
                 .scaleEffect(isPressed ? 0.92 : 1.0)
-                .animation(.easeInOut(duration: 0.15), value: isPressed)
+                .animation(Motion.quick, value: isPressed)
                 .symbolEffect(.pulse, value: isPressed)
         case .wiggle:
             if #available(iOS 18.0, *) {
                 content
                     .scaleEffect(isPressed ? 0.92 : 1.0)
-                    .animation(.easeInOut(duration: 0.15), value: isPressed)
+                    .animation(Motion.quick, value: isPressed)
                     .symbolEffect(.wiggle, value: isPressed)
             } else {
                 content
                     .scaleEffect(isPressed ? 0.85 : 1.0)
-                    .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isPressed)
+                    .animation(Motion.pop, value: isPressed)
             }
         }
     }
@@ -225,7 +225,7 @@ public struct PDSToggleIconButton: View {
     
     public var body: some View {
         Button {
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+            withAnimation(Motion.pop) {
                 isActive.toggle()
             }
             action?()
@@ -297,15 +297,15 @@ extension View {
 struct PDSIconButtonPreview: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
+            VStack(spacing: Spacing.xl) {
                 // Size Variants
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Size Variants")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 16) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.md) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart")
                             }
@@ -316,7 +316,7 @@ struct PDSIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart")
                             }
@@ -327,7 +327,7 @@ struct PDSIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart")
                             }
@@ -338,7 +338,7 @@ struct PDSIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart")
                             }
@@ -356,13 +356,13 @@ struct PDSIconButtonPreview: View {
                     .frame(height: 1)
             
                 // Color Variants
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Color Variants")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 12) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.sm) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart")
                             }
@@ -372,7 +372,7 @@ struct PDSIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart")
                             }
@@ -382,7 +382,7 @@ struct PDSIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart.fill")
                             }
@@ -392,7 +392,7 @@ struct PDSIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "trash")
                             }
@@ -409,13 +409,13 @@ struct PDSIconButtonPreview: View {
                     .frame(height: 1)
             
                 // Rendering Modes
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Rendering Modes")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 16) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.md) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "person.crop.circle.badge.checkmark")
                             }
@@ -425,7 +425,7 @@ struct PDSIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "person.crop.circle.badge.checkmark")
                             }
@@ -435,7 +435,7 @@ struct PDSIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "sun.max.fill")
                             }
@@ -452,12 +452,12 @@ struct PDSIconButtonPreview: View {
                     .frame(height: 1)
             
                 // Common Action Icons
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Common Actions")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         Button { } label: {
                             Image(systemName: "heart")
                         }
@@ -490,7 +490,7 @@ struct PDSIconButtonPreview: View {
                     .frame(height: 1)
             
                 // On Image
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("On Image")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
@@ -506,13 +506,13 @@ struct PDSIconButtonPreview: View {
                             )
                             .frame(height: 140)
                     
-                        HStack(spacing: 32) {
-                            VStack(spacing: 12) {
+                        HStack(spacing: Spacing.xl) {
+                            VStack(spacing: Spacing.sm) {
                                 Text("Primary")
                                     .typography(Typography.caption1)
                                     .foregroundColor(Colors.textPrimaryOnImage)
                             
-                                HStack(spacing: 12) {
+                                HStack(spacing: Spacing.sm) {
                                     Button { } label: {
                                         Image(systemName: "heart.fill")
                                     }
@@ -525,12 +525,12 @@ struct PDSIconButtonPreview: View {
                                 }
                             }
                         
-                            VStack(spacing: 12) {
+                            VStack(spacing: Spacing.sm) {
                                 Text("Secondary")
                                     .typography(Typography.caption1)
                                     .foregroundColor(Colors.textPrimaryOnImage)
                             
-                                HStack(spacing: 12) {
+                                HStack(spacing: Spacing.sm) {
                                     Button { } label: {
                                         Image(systemName: "heart")
                                     }
@@ -551,12 +551,12 @@ struct PDSIconButtonPreview: View {
                     .frame(height: 1)
             
                 // Disabled
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Disabled")
                         .typography(Typography.headline4Emphasized)
                         .foregroundColor(Colors.textPrimary)
                 
-                    HStack(spacing: 16) {
+                    HStack(spacing: Spacing.md) {
                         Button { } label: {
                             Image(systemName: "heart")
                         }
@@ -569,7 +569,7 @@ struct PDSIconButtonPreview: View {
                     }
                 }
             }
-            .padding(24)
+            .padding(Spacing.lg)
         }
         .background(Colors.backgroundSurface)
     }
@@ -592,9 +592,9 @@ struct ToggleIconButtonPreview: View {
     
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
+            VStack(spacing: Spacing.xl) {
                 // Toggle Buttons
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Toggle Icon Buttons")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
@@ -603,8 +603,8 @@ struct ToggleIconButtonPreview: View {
                         .typography(Typography.body3)
                         .foregroundColor(Colors.textSecondary)
                     
-                    HStack(spacing: 24) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.lg) {
+                        VStack(spacing: Spacing.xs) {
                             PDSToggleIconButton(
                                 defaultIcon: "heart",
                                 activeIcon: "heart.fill",
@@ -616,7 +616,7 @@ struct ToggleIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSToggleIconButton(
                                 defaultIcon: "bookmark",
                                 activeIcon: "bookmark.fill",
@@ -628,7 +628,7 @@ struct ToggleIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSToggleIconButton(
                                 defaultIcon: "speaker.wave.3.fill",
                                 activeIcon: "speaker.slash.fill",
@@ -639,7 +639,7 @@ struct ToggleIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSToggleIconButton(
                                 defaultIcon: "bell",
                                 activeIcon: "bell.fill",
@@ -658,13 +658,13 @@ struct ToggleIconButtonPreview: View {
                 .frame(height: 1)
                 
                 // Action Effects
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Animation Effects")
                         .typography(PDSTextScale.content.headline)
                         .foregroundColor(Colors.textPrimary)
                     
-                    HStack(spacing: 24) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.lg) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "bell.fill")
                             }
@@ -674,7 +674,7 @@ struct ToggleIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart.fill")
                             }
@@ -684,7 +684,7 @@ struct ToggleIconButtonPreview: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "star.fill")
                             }
@@ -696,7 +696,7 @@ struct ToggleIconButtonPreview: View {
                     }
                 }
             }
-            .padding(24)
+            .padding(Spacing.lg)
         }
         .background(Colors.backgroundSurface)
     }

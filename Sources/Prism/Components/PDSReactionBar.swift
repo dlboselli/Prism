@@ -12,7 +12,7 @@
 //  ```swift
 //  // Reaction summary bar
 //  PDSReactionBar(
-//      reactions: [(.like, 12), (.love, 5)],
+//      summary: PDSReactionSummary(reactions: [.like: 12, .love: 5]),
 //      commentCount: 8,
 //      shareCount: 3,
 //      onReactionsTap: { },
@@ -143,7 +143,7 @@ public struct PDSReactionBar: View {
             // Reactions summary (left side)
             if summary.totalCount > 0 {
                 Button(action: { onReactionsTap?() }) {
-                    HStack(spacing: 4) {
+                    HStack(spacing: Spacing.xxs) {
                         // Reaction icons
                         reactionIcons
 
@@ -153,13 +153,13 @@ public struct PDSReactionBar: View {
                 }
                 .buttonStyle(.plain)
                 .accessibilityElement(children: .ignore)
-                .accessibilityLabel("\(summary.totalCount) reactions")
+                .accessibilityLabel(summary.totalCount == 1 ? "1 reaction" : "\(summary.totalCount) reactions")
             }
             
             Spacer()
             
             // Comments and shares (right side)
-            HStack(spacing: 16) {
+            HStack(spacing: Spacing.md) {
                 if commentCount > 0 {
                     Button(action: { onCommentsTap?() }) {
                         Text("\(commentCount) \(commentCount == 1 ? "comment" : "comments")")
@@ -181,8 +181,8 @@ public struct PDSReactionBar: View {
                 }
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.xsPlus)
     }
     
     private var reactionIcons: some View {
@@ -253,7 +253,7 @@ public struct PDSReactionAvatars: View {
     
     public var body: some View {
         Button(action: { onTap?() }) {
-            HStack(spacing: 4) {
+            HStack(spacing: Spacing.xxs) {
                 PDSAvatarStack(
                     urls: reactors.prefix(maxVisible).map { $0.url },
                     size: .xSmall,
@@ -360,7 +360,7 @@ public struct PDSReactionPicker: View {
     }
     
     public var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.xs) {
             ForEach(PDSReactionType.allCases, id: \.self) { reaction in
                 reactionButton(for: reaction)
             }
@@ -393,7 +393,7 @@ public struct PDSReactionPicker: View {
                                     .foregroundColor(Colors.iconSecondary)
                             )
                             .scaleEffect(isMoreHovered ? 1.2 : 1.0)
-                            .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isMoreHovered)
+                            .animation(Motion.pop, value: isMoreHovered)
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("More reactions")
@@ -403,8 +403,8 @@ public struct PDSReactionPicker: View {
                 }
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.sm)
+        .padding(.vertical, Spacing.xs)
         .background(
             Capsule()
                 .fill(Colors.backgroundCard)
@@ -417,7 +417,7 @@ public struct PDSReactionPicker: View {
             Text(reaction.icon)
                 .font(.system(size: hoveredReaction == reaction ? 40 : 28))
                 .scaleEffect(hoveredReaction == reaction ? 1.2 : 1.0)
-                .animation(.spring(response: 0.3, dampingFraction: 0.6), value: hoveredReaction)
+                .animation(Motion.pop, value: hoveredReaction)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(reaction.name)
@@ -511,7 +511,7 @@ public struct PDSPostActions: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            HStack(spacing: Spacing.xxs + 2) {
+            HStack(spacing: Spacing.xxsPlus) {
                 Image(systemName: icon)
                     .font(.system(size: IconSize.cardAction))
                     .foregroundColor(isSelected ? Colors.iconPrimary : Colors.iconSecondary)
@@ -547,9 +547,9 @@ public struct PDSPostActions: View {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSReactionBarPreview: View {
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: Spacing.lg) {
             // Reaction bar with counts
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("Reaction Bar")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
@@ -570,7 +570,7 @@ struct PDSReactionBarPreview: View {
             }
         
             // Reaction bar with names
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("With Reactor Names")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
@@ -593,7 +593,7 @@ struct PDSReactionBarPreview: View {
             }
         
             // Post actions
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("Post Actions")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
@@ -629,7 +629,7 @@ struct PDSReactionBarPreview: View {
             }
         
             // Reaction picker
-            VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("Reaction Picker")
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)

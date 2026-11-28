@@ -158,7 +158,7 @@ public struct PDSBadge: View {
     }
     
     public var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Spacing.xxs) {
             if let icon = icon {
                 Image(systemName: icon)
                     .font(.system(size: size.iconSize, weight: .medium))
@@ -270,13 +270,13 @@ public struct PDSStatusBadge: View {
 struct PDSBadgePreview: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
                 // Variants
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("Variants")
                         .typography(PDSTextScale.content.headline)
                 
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         PDSBadge("Neutral", variant: .neutral)
                         PDSBadge("Accent", variant: .accent)
                         PDSBadge("Positive", variant: .positive)
@@ -290,11 +290,11 @@ struct PDSBadgePreview: View {
                     .frame(height: 1)
             
                 // Solid variants
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("Solid Variants")
                         .typography(PDSTextScale.content.headline)
                 
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         PDSBadge("Neutral", variant: .neutral, isSolid: true)
                         PDSBadge("Accent", variant: .accent, isSolid: true)
                         PDSBadge("Positive", variant: .positive, isSolid: true)
@@ -308,11 +308,11 @@ struct PDSBadgePreview: View {
                     .frame(height: 1)
             
                 // Sizes
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("Sizes")
                         .typography(PDSTextScale.content.headline)
                 
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         PDSBadge("Small", variant: .accent, size: .small)
                         PDSBadge("Medium", variant: .accent, size: .medium)
                         PDSBadge("Large", variant: .accent, size: .large)
@@ -324,11 +324,11 @@ struct PDSBadgePreview: View {
                     .frame(height: 1)
             
                 // With icons
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("With Icons")
                         .typography(PDSTextScale.content.headline)
                 
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         PDSBadge("Verified", icon: "checkmark.seal.fill", variant: .accent)
                         PDSBadge("New", icon: "sparkles", variant: .positive)
                         PDSBadge("Urgent", icon: "exclamationmark.triangle.fill", variant: .negative)
@@ -340,11 +340,11 @@ struct PDSBadgePreview: View {
                     .frame(height: 1)
             
                 // Count badges
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("Count Badges")
                         .typography(PDSTextScale.content.headline)
                 
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         PDSBadge.count(3)
                         PDSBadge.count(12)
                         PDSBadge.count(99)
@@ -358,24 +358,24 @@ struct PDSBadgePreview: View {
                     .frame(height: 1)
             
                 // Dot indicators
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("Dot Indicators")
                         .typography(PDSTextScale.content.headline)
                 
-                    HStack(spacing: 16) {
-                        HStack(spacing: 4) {
+                    HStack(spacing: Spacing.md) {
+                        HStack(spacing: Spacing.xxs) {
                             PDSBadge.dot(variant: .positive)
                             Text("Online")
                                 .typography(Typography.body3)
                         }
                     
-                        HStack(spacing: 4) {
+                        HStack(spacing: Spacing.xxs) {
                             PDSBadge.dot(variant: .warning)
                             Text("Away")
                                 .typography(Typography.body3)
                         }
                     
-                        HStack(spacing: 4) {
+                        HStack(spacing: Spacing.xxs) {
                             PDSBadge.dot(variant: .neutral)
                             Text("Offline")
                                 .typography(Typography.body3)
@@ -388,24 +388,24 @@ struct PDSBadgePreview: View {
                     .frame(height: 1)
             
                 // Status badges
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     Text("Status Badges")
                         .typography(PDSTextScale.content.headline)
                 
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         PDSStatusBadge(.active)
                         PDSStatusBadge(.pending)
                         PDSStatusBadge(.inactive)
                     }
                 
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         PDSStatusBadge(.success)
                         PDSStatusBadge(.warning)
                         PDSStatusBadge(.error)
                     }
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
     }

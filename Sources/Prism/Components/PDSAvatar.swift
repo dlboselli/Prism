@@ -28,11 +28,11 @@ public enum PDSAvatarSize: CGFloat {
     /// Font size for initials
     public var initialsFont: Font {
         switch self {
-        case .xSmall: return .system(size: 10, weight: .semibold)
-        case .small: return .system(size: 12, weight: .semibold)
-        case .medium: return .system(size: 14, weight: .semibold)
-        case .large: return .system(size: 20, weight: .semibold)
-        case .xLarge: return .system(size: 28, weight: .semibold)
+        case .xSmall: return .system(size: IconSize.xxSmall, weight: .semibold)
+        case .small: return .system(size: IconSize.xSmall, weight: .semibold)
+        case .medium: return .system(size: IconSize.small, weight: .semibold)
+        case .large: return .system(size: IconSize.large, weight: .semibold)
+        case .xLarge: return .system(size: IconSize.xxLarge, weight: .semibold)
         }
     }
     
@@ -514,12 +514,12 @@ public struct PDSAvatarStack: View {
 struct PDSAvatarPreview: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
                 Text("Avatar Sizes")
                     .typography(Typography.headline2Emphasized)
                     .foregroundColor(Colors.textPrimary)
             
-                HStack(spacing: 16) {
+                HStack(spacing: Spacing.md) {
                     VStack {
                         PDSAvatar(size: .xSmall)
                         Text("24")
@@ -564,7 +564,7 @@ struct PDSAvatarPreview: View {
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             
-                HStack(spacing: 16) {
+                HStack(spacing: Spacing.md) {
                     VStack {
                         PDSAvatar(source: .placeholder, size: .large)
                         Text("Placeholder")
@@ -602,7 +602,7 @@ struct PDSAvatarPreview: View {
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             
-                HStack(spacing: 16) {
+                HStack(spacing: Spacing.md) {
                     VStack {
                         PDSAvatar(initials: "AB", size: .large, badge: .online)
                         Text("Online")
@@ -647,7 +647,7 @@ struct PDSAvatarPreview: View {
                     .typography(PDSTextScale.content.headline)
                     .foregroundColor(Colors.textPrimary)
             
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     HStack {
                         PDSAvatarStack(
                             sources: [.initials("AB"), .initials("CD"), .initials("EF")],
@@ -673,7 +673,7 @@ struct PDSAvatarPreview: View {
                     }
                 }
             }
-            .padding(24)
+            .padding(Spacing.lg)
         }
         .background(Colors.backgroundSurface)
     }

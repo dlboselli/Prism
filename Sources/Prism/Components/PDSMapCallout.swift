@@ -44,8 +44,8 @@ public struct PDSMapCallout: View {
                             .lineLimit(1)
                     }
                 }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
+                .padding(.horizontal, Spacing.sm)
+                .padding(.vertical, Spacing.xs)
                 .background(Colors.backgroundPopover)
                 .clipShape(RoundedRectangle(cornerRadius: CornerRadius.medium))
 
@@ -79,7 +79,7 @@ private struct Triangle: Shape {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSMapCalloutPreview: View {
     var body: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: Spacing.lg) {
             PDSMapCallout(title: "Ferry Building", subtitle: "0.4 mi away", onTap: { })
             PDSMapCallout(title: "Coit Tower")
         }

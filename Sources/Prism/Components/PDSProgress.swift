@@ -11,6 +11,7 @@ public struct PDSProgressBar: View {
     public var isIndeterminate: Bool = false
     
     @State private var indeterminateOffset: CGFloat = 0.0
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     public init(
         progress: Double,
@@ -27,7 +28,7 @@ public struct PDSProgressBar: View {
     }
     
     public var body: some View {
-        VStack(alignment: .trailing, spacing: 4) {
+        VStack(alignment: .trailing, spacing: Spacing.xxs) {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     // Track
@@ -40,9 +41,11 @@ public struct PDSProgressBar: View {
                         Capsule()
                             .fill(variant.color)
                             .frame(width: geometry.size.width * 0.3, height: size.height)
-                            .offset(x: indeterminateOffset * geometry.size.width)
+                            // With Reduce Motion on, the segment rests in the middle of the track
+                            .offset(x: (reduceMotion ? 0.35 : indeterminateOffset) * geometry.size.width)
                             .onAppear {
-                                withAnimation(.easeInOut(duration: 1.0).repeatForever(autoreverses: true)) {
+                                guard !reduceMotion else { return }
+                                withAnimation(.easeInOut(duration: Motion.loopDuration).repeatForever(autoreverses: true)) {
                                     indeterminateOffset = 0.7
                                 }
                             }
@@ -50,7 +53,7 @@ public struct PDSProgressBar: View {
                         Capsule()
                             .fill(variant.color)
                             .frame(width: max(0, min(geometry.size.width * progress, geometry.size.width)), height: size.height)
-                            .animation(.spring(response: 0.4, dampingFraction: 0.8), value: progress)
+                            .animation(Motion.progress, value: progress)
                     }
                 }
                 .clipShape(Capsule())
@@ -139,11 +142,11 @@ public struct PDSProgressRing: View {
                     style: StrokeStyle(lineWidth: size.strokeWidth, lineCap: .round)
                 )
                 .rotationEffect(.degrees(-90))
-                .animation(.spring(response: 0.5, dampingFraction: 0.8), value: progress)
+                .animation(Motion.springGentle, value: progress)
             
             // Label
             if showLabel {
-                VStack(spacing: 2) {
+                VStack(spacing: Spacing.xxxs) {
                     switch labelStyle {
                     case .percentage:
                         Text("\(Int(progress * 100))%")
@@ -254,11 +257,19 @@ public struct PDSProgressSteps: View {
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Progress steps")
-        .accessibilityValue("Step \(currentStep + 1) of \(steps.count): \(steps[currentStep])")
+        .accessibilityValue(stepDescription)
+    }
+
+    /// `currentStep` may sit one past the end to show every step complete
+    private var stepDescription: String {
+        if steps.isEmpty { return "" }
+        if currentStep >= steps.count { return "All \(steps.count) steps complete" }
+        if currentStep < 0 { return "Not started" }
+        return "Step \(currentStep + 1) of \(steps.count): \(steps[currentStep])"
     }
     
     private var horizontalLayout: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: Spacing.md) {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 stepIndicator(index: index, label: step)
             }
@@ -269,7 +280,7 @@ public struct PDSProgressSteps: View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 VStack(alignment: .leading, spacing: 0) {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         stepCircle(index: index)
                         
                         Text(step)
@@ -278,7 +289,7 @@ public struct PDSProgressSteps: View {
                     }
                     
                     if index < steps.count - 1 {
-                        HStack(spacing: 12) {
+                        HStack(spacing: Spacing.sm) {
                             verticalConnector(isComplete: index < currentStep)
                                 .frame(width: 28)
                             Spacer()
@@ -290,7 +301,7 @@ public struct PDSProgressSteps: View {
     }
     
     private func stepIndicator(index: Int, label: String) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.xs) {
             stepCircle(index: index)
             
             Text(label)
@@ -309,7 +320,7 @@ public struct PDSProgressSteps: View {
             
             if index < currentStep {
                 Image(systemName: "checkmark")
-                    .font(.system(size: 12, weight: .bold))
+                    .font(.system(size: IconSize.xSmall, weight: .bold))
                     .foregroundColor(.white)
             } else {
                 Text("\(index + 1)")
@@ -519,7 +530,7 @@ public enum PDSStreakSize {
 struct PDSProgressPreview: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Variants
                 VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                     Text("Variants")
@@ -531,7 +542,7 @@ struct PDSProgressPreview: View {
                         .foregroundColor(Colors.textSecondary)
                 }
             
-                VStack(spacing: 16) {
+                VStack(spacing: Spacing.md) {
                     PDSProgressBar(progress: 0.65, variant: .accent)
                     PDSProgressBar(progress: 0.8, variant: .positive)
                     PDSProgressBar(progress: 0.45, variant: .warning)
@@ -546,7 +557,7 @@ struct PDSProgressPreview: View {
                         .foregroundColor(Colors.textPrimary)
                 }
             
-                VStack(spacing: 16) {
+                VStack(spacing: Spacing.md) {
                     PDSProgressBar(progress: 0.6, size: .small)
                     PDSProgressBar(progress: 0.6, size: .medium)
                     PDSProgressBar(progress: 0.6, size: .large)
@@ -570,7 +581,7 @@ struct PDSProgressPreview: View {
             
                 PDSProgressBar(progress: 0, isIndeterminate: true)
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
     }
@@ -582,7 +593,7 @@ struct PDSProgressPreview: View {
 
 #Preview("Progress Ring") {
     ScrollView {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             // Sizes
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text("Sizes")
@@ -590,7 +601,7 @@ struct PDSProgressPreview: View {
                     .foregroundColor(Colors.textPrimary)
             }
             
-            HStack(spacing: 24) {
+            HStack(spacing: Spacing.lg) {
                 PDSProgressRing(progress: 0.72, size: .small)
                 PDSProgressRing(progress: 0.72, size: .medium)
                 PDSProgressRing(progress: 0.72, size: .large)
@@ -603,7 +614,7 @@ struct PDSProgressPreview: View {
                     .foregroundColor(Colors.textPrimary)
             }
             
-            HStack(spacing: 24) {
+            HStack(spacing: Spacing.lg) {
                 PDSProgressRing(progress: 0.65, variant: .accent, size: .medium)
                 PDSProgressRing(progress: 0.8, variant: .positive, size: .medium)
                 PDSProgressRing(progress: 0.45, variant: .warning, size: .medium)
@@ -617,20 +628,20 @@ struct PDSProgressPreview: View {
                     .foregroundColor(Colors.textPrimary)
             }
             
-            HStack(spacing: 24) {
+            HStack(spacing: Spacing.lg) {
                 PDSProgressRing(progress: 0.72, size: .large, labelStyle: .percentage)
                 PDSProgressRing(progress: 0.6, size: .large, labelStyle: .fraction(current: 6, total: 10))
                 PDSProgressRing(progress: 1.0, variant: .positive, size: .large, labelStyle: .custom("Done!"))
             }
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
     .background(Colors.backgroundSurface)
 }
 
 #Preview("Progress Steps") {
     ScrollView {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             // Horizontal
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text("Horizontal")
@@ -667,7 +678,7 @@ struct PDSProgressPreview: View {
                     .foregroundColor(Colors.textSecondary)
             }
             
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.md) {
                 PDSProgressStepper(totalSections: 4, completedSections: 0)
                 PDSProgressStepper(totalSections: 4, completedSections: 1)
                 PDSProgressStepper(totalSections: 4, completedSections: 2)
@@ -675,14 +686,14 @@ struct PDSProgressPreview: View {
                 PDSProgressStepper(totalSections: 4, completedSections: 4, variant: .positive)
             }
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
     .background(Colors.backgroundSurface)
 }
 
 #Preview("Streak Indicator") {
     ScrollView {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             // Styles
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text("Styles")
@@ -690,7 +701,7 @@ struct PDSProgressPreview: View {
                     .foregroundColor(Colors.textPrimary)
             }
             
-            HStack(spacing: 16) {
+            HStack(spacing: Spacing.md) {
                 PDSStreakIndicator(count: 14, style: .flame)
                 PDSStreakIndicator(count: 7, style: .lightning)
                 PDSStreakIndicator(count: 30, style: .star)
@@ -704,7 +715,7 @@ struct PDSProgressPreview: View {
                     .foregroundColor(Colors.textPrimary)
             }
             
-            HStack(spacing: 16) {
+            HStack(spacing: Spacing.md) {
                 PDSStreakIndicator(count: 14, size: .small)
                 PDSStreakIndicator(count: 14, size: .medium)
                 PDSStreakIndicator(count: 14, size: .large)
@@ -717,12 +728,12 @@ struct PDSProgressPreview: View {
                     .foregroundColor(Colors.textPrimary)
             }
             
-            HStack(spacing: 16) {
+            HStack(spacing: Spacing.md) {
                 PDSStreakIndicator(count: 14, isActive: true)
                 PDSStreakIndicator(count: 0, isActive: false)
             }
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
     .background(Colors.backgroundSurface)
 }

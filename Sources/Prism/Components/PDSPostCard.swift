@@ -111,7 +111,7 @@ public struct PDSPostCard: View {
                 onLike: { onLike?() },
                 onComment: { onComment?() },
                 onShare: { onShare?() },
-                onSave: { onSave?() }
+                onSave: onSave
             )
         }
         .background(Colors.backgroundCard)
@@ -129,7 +129,7 @@ public struct PDSPostCard: View {
 struct PDSPostCardPreview: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 12) {
+            VStack(spacing: Spacing.sm) {
                 PDSPostCard(
                     authorName: "Sarah Chen",
                     authorInitials: "SC",
@@ -139,7 +139,8 @@ struct PDSPostCardPreview: View {
                     likeCount: 85,
                     commentCount: 12,
                     shareCount: 3,
-                    isLiked: true
+                    isLiked: true,
+                onSave: { }
                 )
                 PDSPostCard(
                     authorName: "Emily Rodriguez",
@@ -151,7 +152,7 @@ struct PDSPostCardPreview: View {
                     shareCount: 8
                 )
             }
-            .padding(.vertical, 12)
+            .padding(.vertical, Spacing.sm)
         }
         .background(Colors.backgroundSurface)
     }

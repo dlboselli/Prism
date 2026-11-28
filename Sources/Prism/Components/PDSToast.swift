@@ -60,9 +60,9 @@ public struct PDSToast: View {
     }
 
     public var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.xs) {
             Image(systemName: variant.icon)
-                .font(.system(size: 16))
+                .font(.system(size: IconSize.medium))
                 .foregroundColor(variant.iconColor)
 
             Text(message)
@@ -70,8 +70,8 @@ public struct PDSToast: View {
                 .foregroundColor(Colors.textPrimary)
                 .lineLimit(2)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.sm)
         .background(Colors.backgroundPopover)
         .clipShape(Capsule())
         .shadow(Shadows.raised)
@@ -106,7 +106,7 @@ public struct PDSToastModifier: ViewModifier {
             .overlay(alignment: .bottom) {
                 if isPresented {
                     PDSToast(variant: variant, message: message)
-                        .padding(.bottom, 24)
+                        .padding(.bottom, Spacing.lg)
                         .transition(
                             reduceMotion
                                 ? .opacity

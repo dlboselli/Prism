@@ -184,7 +184,7 @@ public struct PDSAsyncMedia: View {
             .fill(Colors.backgroundSubtle)
             .overlay {
                 Image(systemName: "photo")
-                    .font(.system(size: 32))
+                    .font(.system(size: IconSize.hero))
                     .foregroundColor(Colors.iconSecondary)
             }
     }
@@ -214,7 +214,7 @@ public struct PDSMediaPlaceholder: View {
                 .fill(Colors.backgroundSubtle)
                 .overlay {
                     Image(systemName: icon)
-                        .font(.system(size: 32))
+                        .font(.system(size: IconSize.hero))
                         .foregroundColor(Colors.iconSecondary)
                 }
         }
@@ -229,12 +229,12 @@ public struct PDSMediaPlaceholder: View {
 struct PDSMediaPreview: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 24) {
+            VStack(spacing: Spacing.lg) {
                 // Landscape ratios
                 sectionHeader("Landscape Ratios")
             
                 ForEach([PDSMediaRatio.ratio16x9, .ratio3x2, .ratio4x3, .ratio5x4], id: \.label) { ratio in
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
                         Text(ratio.label)
                             .typography(Typography.caption1Emphasized)
                             .foregroundColor(Colors.textSecondary)
@@ -246,12 +246,12 @@ struct PDSMediaPreview: View {
                 Rectangle()
                     .fill(Colors.separator)
                     .frame(height: 1)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Spacing.xs)
             
                 // Square
                 sectionHeader("Square")
             
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("1:1")
                         .typography(Typography.caption1Emphasized)
                         .foregroundColor(Colors.textSecondary)
@@ -262,14 +262,14 @@ struct PDSMediaPreview: View {
                 Rectangle()
                     .fill(Colors.separator)
                     .frame(height: 1)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Spacing.xs)
             
                 // Portrait ratios
                 sectionHeader("Portrait Ratios")
             
-                HStack(alignment: .top, spacing: 16) {
+                HStack(alignment: .top, spacing: Spacing.md) {
                     ForEach([PDSMediaRatio.ratio4x5, .ratio3x5, .ratio9x16], id: \.label) { ratio in
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text(ratio.label)
                                 .typography(Typography.caption1Emphasized)
                                 .foregroundColor(Colors.textSecondary)
@@ -282,12 +282,12 @@ struct PDSMediaPreview: View {
                 Rectangle()
                     .fill(Colors.separator)
                     .frame(height: 1)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Spacing.xs)
             
                 // Custom ratio
                 sectionHeader("Custom Ratio")
             
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("21:9 (Ultrawide)")
                         .typography(Typography.caption1Emphasized)
                         .foregroundColor(Colors.textSecondary)
@@ -295,7 +295,7 @@ struct PDSMediaPreview: View {
                     PDSMediaPlaceholder(ratio: .custom(width: 21, height: 9))
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
     }
@@ -307,7 +307,7 @@ struct PDSMediaPreview: View {
 
 #Preview("PDSMedia with Images") {
     ScrollView {
-        VStack(spacing: 24) {
+        VStack(spacing: Spacing.lg) {
             Text("With Async Image")
                 .typography(Typography.headline4Emphasized)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -325,15 +325,15 @@ struct PDSMediaPreview: View {
             Text("Placeholder States")
                 .typography(Typography.headline4Emphasized)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.top, 16)
+                .padding(.top, Spacing.md)
             
-            HStack(spacing: 16) {
+            HStack(spacing: Spacing.md) {
                 PDSMediaPlaceholder(ratio: .ratio1x1, icon: "photo")
                 PDSMediaPlaceholder(ratio: .ratio1x1, icon: "video")
                 PDSMediaPlaceholder(ratio: .ratio1x1, icon: "music.note")
             }
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
     }
     .background(Colors.backgroundSurface)
 }

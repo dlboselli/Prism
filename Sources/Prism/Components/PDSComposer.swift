@@ -40,7 +40,7 @@ public struct PDSTextArea: View {
     }
     
     public var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Spacing.xxsPlus) {
             // Label with character count
             if label != nil || maxLength != nil {
                 HStack {
@@ -66,8 +66,8 @@ public struct PDSTextArea: View {
                     Text(placeholder)
                         .typography(Typography.body2)
                         .foregroundColor(Colors.textPlaceholder)
-                        .padding(.horizontal, 4)
-                        .padding(.top, 8)
+                        .padding(.horizontal, Spacing.xxs)
+                        .padding(.top, Spacing.xs)
                 }
                 
                 TextEditor(text: $text)
@@ -77,7 +77,7 @@ public struct PDSTextArea: View {
                     .scrollContentBackground(.hidden)
                     .frame(minHeight: minHeight)
             }
-            .padding(8)
+            .padding(Spacing.xs)
             .background(Colors.backgroundCard)
             .overlay(
                 RoundedRectangle(cornerRadius: CornerRadius.small)
@@ -127,12 +127,12 @@ public struct PDSCommentInput: View {
     }
     
     public var body: some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: Spacing.sm) {
             if let initials = avatarInitials {
                 PDSAvatar(initials: initials, size: 36)
             }
             
-            HStack(spacing: 8) {
+            HStack(spacing: Spacing.xs) {
                 TextField(placeholder, text: $text, axis: .vertical)
                     .font(Typography.Fonts.body3)
                     .foregroundColor(Colors.textPrimary)
@@ -147,20 +147,20 @@ public struct PDSCommentInput: View {
                         onSubmit?()
                     } label: {
                         Image(systemName: "arrow.up.circle.fill")
-                            .font(.system(size: 24))
+                            .font(.system(size: IconSize.xLarge))
                             .foregroundStyle(.white, Colors.accent)
                     }
                     .accessibilityLabel("Send")
                 }
             }
-            .padding(.leading, 12)
-            .padding(.trailing, 8)
+            .padding(.leading, Spacing.sm)
+            .padding(.trailing, Spacing.xs)
             .frame(minHeight: 36)
             .background(Colors.textInputBarBackground)
             .clipShape(Capsule())
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.xs)
+        .padding(.vertical, Spacing.xs)
     }
 }
 
@@ -206,19 +206,19 @@ public struct PDSMessageInput: View {
     }
     
     public var body: some View {
-        HStack(alignment: .center, spacing: 12) {
+        HStack(alignment: .center, spacing: Spacing.sm) {
             // Leading actions
             ForEach(leadingActions) { action in
                 Button(action: action.action) {
                     Image(systemName: action.icon)
-                        .font(.system(size: 28))
+                        .font(.system(size: IconSize.xxLarge))
                         .foregroundStyle(.white, Colors.accent)
                 }
                 .accessibilityLabel(action.label ?? action.icon.split(separator: ".").first.map(String.init) ?? "Action")
             }
             
             // Input field
-            HStack(alignment: .center, spacing: 8) {
+            HStack(alignment: .center, spacing: Spacing.xs) {
                 TextField(placeholder, text: $text, axis: .vertical)
                     .font(Typography.Fonts.body3)
                     .foregroundColor(Colors.textPrimary)
@@ -229,7 +229,7 @@ public struct PDSMessageInput: View {
                     ForEach(trailingActions) { action in
                         Button(action: action.action) {
                             Image(systemName: action.icon)
-                                .font(.system(size: 20))
+                                .font(.system(size: IconSize.large))
                                 .foregroundColor(Colors.iconSecondary)
                         }
                         .accessibilityLabel(action.label ?? action.icon.split(separator: ".").first.map(String.init) ?? "Action")
@@ -237,20 +237,20 @@ public struct PDSMessageInput: View {
                 } else {
                     Button(action: onSend) {
                         Image(systemName: "arrow.up.circle.fill")
-                            .font(.system(size: 24))
+                            .font(.system(size: IconSize.xLarge))
                             .foregroundStyle(.white, Colors.accent)
                     }
                     .accessibilityLabel("Send")
                 }
             }
-            .padding(.leading, 12)
-            .padding(.trailing, 8)
-            .frame(height: 36)
+            .padding(.leading, Spacing.sm)
+            .padding(.trailing, Spacing.xs)
+            .frame(minHeight: 36)
             .background(Colors.textInputBarBackground)
             .clipShape(Capsule())
         }
-        .padding(.horizontal, 8)
-        .padding(.vertical, 8)
+        .padding(.horizontal, Spacing.xs)
+        .padding(.vertical, Spacing.xs)
     }
 }
 
@@ -292,9 +292,9 @@ public struct PDSComposeSheet: View {
     public var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: Spacing.sm) {
                     // Author
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         PDSAvatar(initials: avatarInitials ?? String(authorName.prefix(2)), size: .medium)
                         
                         Text(authorName)
@@ -310,7 +310,7 @@ public struct PDSComposeSheet: View {
                         .focused($isFocused)
                         .frame(minHeight: 200, alignment: .topLeading)
                 }
-                .padding(16)
+                .padding(Spacing.md)
             }
             .background(Colors.backgroundSurface)
             .navigationTitle(title)
@@ -340,9 +340,9 @@ public struct PDSComposeSheet: View {
 struct PDSComposerPreview: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 32) {
+            VStack(spacing: Spacing.xl) {
                 // Text Area
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("Text Area")
                         .typography(Typography.headline4Emphasized)
                 
@@ -359,7 +359,7 @@ struct PDSComposerPreview: View {
                     .frame(height: 1)
             
                 // Comment Input
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("Comment Input")
                         .typography(Typography.headline4Emphasized)
                     Text("Compact inline input with avatar")
@@ -378,7 +378,7 @@ struct PDSComposerPreview: View {
                     .frame(height: 1)
             
                 // Message Input
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("Message Input")
                         .typography(Typography.headline4Emphasized)
                     Text("Chat-style with action buttons")
@@ -398,7 +398,7 @@ struct PDSComposerPreview: View {
                     .background(Colors.backgroundCard)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
     }

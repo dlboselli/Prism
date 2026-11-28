@@ -47,7 +47,7 @@ VStack(alignment: .leading, spacing: Spacing.xs) {
 
 - **Color.** Use the semantic tokens in `Colors`, such as `Colors.textPrimary`, `Colors.backgroundCard`, and `Colors.accent`. Each one already carries a light and a dark value. Reach for a raw scale step only when defining a new semantic token.
 - **Type.** Apply a `Typography` style with `.typography(_:)`. Styles are anchored to system text styles and scale with Dynamic Type. Do not set a font size or add tracking by hand.
-- **Spacing.** Use `Spacing`. Prefer a semantic step such as `Spacing.pagePadding`, `Spacing.cardPadding`, or `Spacing.stackGap` over a raw one.
+- **Spacing.** Use `Spacing`. Prefer a semantic step such as `Spacing.pagePadding`, `Spacing.cardPadding`, or `Spacing.stackGap` over a raw one. Half steps are named for the smaller neighbor plus `Plus`, so `xsPlus` sits between `xs` and `sm`.
 - **Shape.** Use `CornerRadius`, and prefer a semantic radius such as `CornerRadius.card` or `CornerRadius.button`.
 - **Elevation.** Use `Shadows` with the `.shadow(_:)` overload that takes a Prism style.
 - **Motion.** Use `Motion`, for example `withAnimation(Motion.spring)`.
@@ -63,6 +63,7 @@ If a value you need has no token, add the token first and say so in the change.
 - Wrap a system control when one exists instead of rebuilding it.
 - Keep components free of the example app's data models. Take plain values such as `String`, `Int`, and closures.
 - End the file with a `PDS<Name>Preview` view and a `#Preview` that shows it. The snapshot tests render that same view.
+- Keep the component's reference page in `Sources/Prism/Prism.docc` in step with the code, including its usage example and its accessibility notes.
 
 ## State
 

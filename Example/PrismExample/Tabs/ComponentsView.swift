@@ -52,9 +52,9 @@ struct ComponentsView: View {
     var body: some View {
         List {
             Section {
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     Image(systemName: selectedMode.icon)
-                        .font(.system(size: 16))
+                        .font(.system(size: IconSize.medium))
                         .foregroundColor(Colors.iconPrimary)
                         .frame(width: 24)
                     
@@ -72,9 +72,9 @@ struct ComponentsView: View {
                 NavigationLink {
                     PrototypeSettingsView()
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         Image(systemName: "slider.horizontal.3")
-                            .font(.system(size: 16))
+                            .font(.system(size: IconSize.medium))
                             .foregroundColor(Colors.iconPrimary)
                             .frame(width: 24)
                         Text("Prototype Settings")
@@ -88,9 +88,9 @@ struct ComponentsView: View {
                 NavigationLink {
                     ColorsShowcaseView()
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         Image(systemName: "paintpalette.fill")
-                            .font(.system(size: 16))
+                            .font(.system(size: IconSize.medium))
                             .foregroundColor(Colors.iconPrimary)
                             .frame(width: 24)
                         Text("Colors")
@@ -100,9 +100,9 @@ struct ComponentsView: View {
                 NavigationLink {
                     IconsShowcaseView()
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         Image(systemName: "star.fill")
-                            .font(.system(size: 16))
+                            .font(.system(size: IconSize.medium))
                             .foregroundColor(Colors.iconPrimary)
                             .frame(width: 24)
                         Text("Icons")
@@ -112,9 +112,9 @@ struct ComponentsView: View {
                 NavigationLink {
                     MotionShowcaseView()
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         Image(systemName: "bolt.fill")
-                            .font(.system(size: 16))
+                            .font(.system(size: IconSize.medium))
                             .foregroundColor(Colors.iconPrimary)
                             .frame(width: 24)
                         Text("Motion")
@@ -124,9 +124,9 @@ struct ComponentsView: View {
                 NavigationLink {
                     ShadowsShowcaseView()
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         Image(systemName: "square.stack.3d.up.fill")
-                            .font(.system(size: 16))
+                            .font(.system(size: IconSize.medium))
                             .foregroundColor(Colors.iconPrimary)
                             .frame(width: 24)
                         Text("Shadows")
@@ -136,9 +136,9 @@ struct ComponentsView: View {
                 NavigationLink {
                     TypographyShowcaseView()
                 } label: {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         Image(systemName: "textformat")
-                            .font(.system(size: 16))
+                            .font(.system(size: IconSize.medium))
                             .foregroundColor(Colors.iconPrimary)
                             .frame(width: 24)
                         Text("Typography")
@@ -412,14 +412,14 @@ struct ColorsShowcaseView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Semantic Colors
                 semanticColorsSection
                 
                 // Raw Color Palette
                 rawColorPaletteSection
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Colors")
@@ -429,14 +429,14 @@ struct ColorsShowcaseView: View {
     // MARK: - Raw Color Palette
     
     private var rawColorPaletteSection: some View {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             // Header
             Text("Color Palette")
                 .typography(PDSTextScale.section.headline)
                 .foregroundColor(Colors.textPrimary)
             
             // Step Numbers + Color Rows
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Spacing.sm) {
                 // Step Numbers Header
                 HStack(spacing: 0) {
                     // Spacer for color name column
@@ -534,9 +534,9 @@ struct ColorsShowcaseView: View {
                 .frame(width: 70, alignment: .leading)
             
             // Color swatches
-            HStack(spacing: 2) {
+            HStack(spacing: Spacing.xxxs) {
                 ForEach(0..<colors.count, id: \.self) { index in
-                    RoundedRectangle(cornerRadius: 4)
+                    RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                         .fill(colors[index])
                         .frame(maxWidth: .infinity)
                         .aspectRatio(1, contentMode: .fit)
@@ -546,7 +546,7 @@ struct ColorsShowcaseView: View {
     }
     
     private var semanticColorsSection: some View {
-        VStack(alignment: .leading, spacing: 48) {
+        VStack(alignment: .leading, spacing: Spacing.xxl) {
             // Header
             VStack(alignment: .leading, spacing: PDSTextScale.section.lineSpacing) {
             Text("Semantic Colors")
@@ -616,12 +616,12 @@ struct ColorsShowcaseView: View {
     }
     
     private func semanticColorGroup(title: String, colors: [(String, Color, Bool)]) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             Text(title)
                 .typography(Typography.headline4Emphasized)
                 .foregroundColor(Colors.textPrimary)
             
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 8) {
+            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: Spacing.xs) {
                 ForEach(colors, id: \.0) { item in
                     SemanticColorCard(name: item.0, color: item.1, showBorder: item.2)
                 }
@@ -641,7 +641,7 @@ struct SemanticColorCard: View {
     var showBorder: Bool = false
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        VStack(alignment: .leading, spacing: Spacing.xs) {
             RoundedRectangle(cornerRadius: 8)
                 .fill(color)
                 .frame(height: 48)
@@ -662,7 +662,7 @@ struct SemanticColorCard: View {
 struct TypographyShowcaseView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Text Pairings Section
                 textPairingsSection
                 
@@ -703,8 +703,8 @@ struct TypographyShowcaseView: View {
                 ])
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 20)
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Typography")
@@ -714,7 +714,7 @@ struct TypographyShowcaseView: View {
     // MARK: - Text Pairings
     
     private var textPairingsSection: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.section.lineSpacing) {
                 Text("Text Pairings")
                     .typography(PDSTextScale.section.headline)
@@ -762,13 +762,13 @@ struct TypographyShowcaseView: View {
                 .foregroundColor(Colors.gray400)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 16)
+        .padding(.horizontal, Spacing.md)
         .pdsTextPadding(scale)
         .background(Colors.backgroundCardMuted)
     }
     
     private func typographyList(_ items: [(String, Typography.Style)]) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             ForEach(items, id: \.0) { item in
                 Text(item.0)
                     .typography(item.1)
@@ -783,7 +783,7 @@ struct TypographyShowcaseView: View {
 struct ShadowsShowcaseView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 VStack(alignment: .leading, spacing: PDSTextScale.section.lineSpacing) {
                 Text("Shadow Styles")
                         .typography(PDSTextScale.section.headline)
@@ -799,7 +799,7 @@ struct ShadowsShowcaseView: View {
                     title: "Raised",
                     description: "Single shadow for elevated cards and floating elements",
                     content: {
-                        RoundedRectangle(cornerRadius: 12)
+                        RoundedRectangle(cornerRadius: CornerRadius.large)
                             .fill(Color(light: Colors.white, dark: Colors.gray700))
                             .frame(height: 100)
                             .shadow(Shadows.raised)
@@ -811,7 +811,7 @@ struct ShadowsShowcaseView: View {
                     title: "Floating",
                     description: "Stronger shadow for interactive/draggable elements",
                     content: {
-                        RoundedRectangle(cornerRadius: 12)
+                        RoundedRectangle(cornerRadius: CornerRadius.large)
                             .fill(Color(light: Colors.white, dark: Colors.gray700))
                             .frame(height: 100)
                             .shadow(Shadows.floating)
@@ -845,11 +845,11 @@ struct ShadowsShowcaseView: View {
                                 .resizable()
                                 .aspectRatio(contentMode: .fill)
                                 .frame(height: 120)
-                                .clipShape(RoundedRectangle(cornerRadius: 12))
+                                .clipShape(RoundedRectangle(cornerRadius: CornerRadius.large))
                             
-                            VStack(spacing: 8) {
+                            VStack(spacing: Spacing.xs) {
                                 Image(systemName: "play.fill")
-                                    .font(.system(size: 32))
+                                    .font(.system(size: IconSize.hero))
                                     .foregroundColor(Colors.white)
                                     .shadow(Shadows.legibilityOnImage)
                                 
@@ -863,7 +863,7 @@ struct ShadowsShowcaseView: View {
                     }
                 )
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Shadows")
@@ -875,7 +875,7 @@ struct ShadowsShowcaseView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -887,7 +887,7 @@ struct ShadowsShowcaseView: View {
             }
             
             content()
-                .padding(16)
+                .padding(Spacing.md)
                 .background(Colors.backgroundCanvas)
                 .cornerRadius(12)
         }
@@ -904,9 +904,9 @@ struct MotionShowcaseView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Motion Types Section
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                         Text("Motion Types")
                             .typography(PDSTextScale.content.headline)
@@ -917,7 +917,7 @@ struct MotionShowcaseView: View {
                             .foregroundColor(Colors.textSecondary)
                     }
                     
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         MotionTypeRow(name: "Enter / Exit", description: "Appearing & disappearing", animation: Motion.enter, animationType: .enterExit, isAnimating: animateMotionTypes)
                         MotionTypeRow(name: "Expand / Collapse", description: "Growing & shrinking", animation: Motion.expand, animationType: .expandCollapse, isAnimating: animateMotionTypes)
                         MotionTypeRow(name: "Swap", description: "Exchanging positions", animation: Motion.swap, animationType: .swap, isAnimating: animateMotionTypes)
@@ -927,7 +927,7 @@ struct MotionShowcaseView: View {
                         MotionTypeRow(name: "Fade", description: "Opacity transition", animation: Motion.fade, animationType: .fade, isAnimating: animateMotionTypes)
                     }
                 }
-                .padding(16)
+                .padding(Spacing.md)
                 .background(Colors.backgroundSubtle)
                 .cornerRadius(12)
                 .onTapGesture {
@@ -935,8 +935,8 @@ struct MotionShowcaseView: View {
                 }
                 
                 // Durations Section
-                VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text("Durations")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(Colors.textPrimary)
@@ -946,7 +946,7 @@ struct MotionShowcaseView: View {
                         .foregroundColor(Colors.textSecondary)
                     }
                     
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         MotionDurationRow(name: "Instant", duration: Motion.instantDuration, durationLabel: "0.1s", isAnimating: animateDurations)
                         MotionDurationRow(name: "Quick", duration: Motion.quickDuration, durationLabel: "0.15s", isAnimating: animateDurations)
                         MotionDurationRow(name: "Standard", duration: Motion.standardDuration, durationLabel: "0.2s", isAnimating: animateDurations)
@@ -955,7 +955,7 @@ struct MotionShowcaseView: View {
                         MotionDurationRow(name: "Deliberate", duration: Motion.deliberateDuration, durationLabel: "0.5s", isAnimating: animateDurations)
                     }
                 }
-                .padding(16)
+                .padding(Spacing.md)
                 .background(Colors.backgroundSubtle)
                 .cornerRadius(12)
                 .onTapGesture {
@@ -963,8 +963,8 @@ struct MotionShowcaseView: View {
                 }
                 
                 // Springs Section
-                VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text("Springs")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(Colors.textPrimary)
@@ -974,14 +974,14 @@ struct MotionShowcaseView: View {
                         .foregroundColor(Colors.textSecondary)
                     }
                     
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         MotionSpringRow(name: "Snappy", animation: Motion.springSnappy, description: "0.25s, 0.8 damping", isAnimating: animateSprings)
                         MotionSpringRow(name: "Spring", animation: Motion.spring, description: "0.3s, 0.7 damping", isAnimating: animateSprings)
                         MotionSpringRow(name: "Bouncy", animation: Motion.springBouncy, description: "0.4s, 0.6 damping", isAnimating: animateSprings)
                         MotionSpringRow(name: "Gentle", animation: Motion.springGentle, description: "0.5s, 0.8 damping", isAnimating: animateSprings)
                     }
                 }
-                .padding(16)
+                .padding(Spacing.md)
                 .background(Colors.backgroundSubtle)
                 .cornerRadius(12)
                 .onTapGesture {
@@ -989,8 +989,8 @@ struct MotionShowcaseView: View {
                 }
                 
                 // Interactive Section
-                VStack(alignment: .leading, spacing: 16) {
-                    VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text("Interactive")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(Colors.textPrimary)
@@ -1000,7 +1000,7 @@ struct MotionShowcaseView: View {
                         .foregroundColor(Colors.textSecondary)
                     }
                     
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         MotionInteractiveRow(name: "Button Press", description: "Quick tap feedback", animation: Motion.buttonPress, isAnimating: animateInteractive)
                         MotionInteractiveRow(name: "Toggle", description: "Switch state change", animation: Motion.toggle, isAnimating: animateInteractive)
                         MotionInteractiveRow(name: "Card Transition", description: "Card animations", animation: Motion.cardTransition, isAnimating: animateInteractive)
@@ -1008,7 +1008,7 @@ struct MotionShowcaseView: View {
                         MotionInteractiveRow(name: "Fade", description: "Opacity change", animation: Motion.fade, isAnimating: animateInteractive)
                     }
                 }
-                .padding(16)
+                .padding(Spacing.md)
                 .background(Colors.backgroundSubtle)
                 .cornerRadius(12)
                 .onTapGesture {
@@ -1016,23 +1016,23 @@ struct MotionShowcaseView: View {
                 }
                 
                 // Delays Section
-                VStack(alignment: .leading, spacing: 16) {
+                VStack(alignment: .leading, spacing: Spacing.md) {
                     Text("Delays")
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundColor(Colors.textPrimary)
                     
-                    VStack(spacing: 8) {
+                    VStack(spacing: Spacing.xs) {
                         DelayRow(name: "No Delay", delay: Motion.noDelay)
                         DelayRow(name: "Short", delay: Motion.shortDelay)
                         DelayRow(name: "Standard", delay: Motion.standardDelay)
                         DelayRow(name: "Long", delay: Motion.longDelay)
                     }
                 }
-                .padding(16)
+                .padding(Spacing.md)
                 .background(Colors.backgroundSubtle)
                 .cornerRadius(12)
             }
-            .padding(16)
+            .padding(Spacing.md)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Motion")
@@ -1048,19 +1048,19 @@ private struct MotionDurationRow: View {
     private let squareSize: CGFloat = 20
     
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: Spacing.sm) {
+            VStack(alignment: .leading, spacing: Spacing.xxxs) {
                 Text(name)
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(Colors.textPrimary)
                 Text(durationLabel)
-                    .font(.system(size: 12))
+                    .font(.system(size: IconSize.xSmall))
                     .foregroundColor(Colors.textSecondary)
             }
             .frame(width: 120, alignment: .leading)
             
             GeometryReader { geometry in
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                     .fill(Colors.accent)
                     .frame(width: squareSize, height: squareSize)
                     .position(x: isAnimating ? geometry.size.width - squareSize/2 - 4 : squareSize/2 + 4, y: geometry.size.height / 2)
@@ -1081,19 +1081,19 @@ private struct MotionSpringRow: View {
     private let squareSize: CGFloat = 20
     
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: Spacing.sm) {
+            VStack(alignment: .leading, spacing: Spacing.xxxs) {
                 Text(name)
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(Colors.textPrimary)
                 Text(description)
-                    .font(.system(size: 12))
+                    .font(.system(size: IconSize.xSmall))
                     .foregroundColor(Colors.textSecondary)
             }
             .frame(width: 120, alignment: .leading)
             
             GeometryReader { geometry in
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                     .fill(Colors.accent)
                     .frame(width: squareSize, height: squareSize)
                     .position(x: isAnimating ? geometry.size.width - squareSize/2 - 4 : squareSize/2 + 4, y: geometry.size.height / 2)
@@ -1114,19 +1114,19 @@ private struct MotionInteractiveRow: View {
     private let squareSize: CGFloat = 20
     
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: Spacing.sm) {
+            VStack(alignment: .leading, spacing: Spacing.xxxs) {
             Text(name)
                 .font(.system(size: 15, weight: .medium))
                 .foregroundColor(Colors.textPrimary)
                 Text(description)
-                    .font(.system(size: 12))
+                    .font(.system(size: IconSize.xSmall))
                     .foregroundColor(Colors.textSecondary)
             }
                 .frame(width: 120, alignment: .leading)
             
             GeometryReader { geometry in
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                     .fill(Colors.accent)
                     .frame(width: squareSize, height: squareSize)
                     .position(x: isAnimating ? geometry.size.width - squareSize/2 - 4 : squareSize/2 + 4, y: geometry.size.height / 2)
@@ -1168,13 +1168,13 @@ private struct MotionTypeRow: View {
     let isAnimating: Bool
     
     var body: some View {
-        HStack(spacing: 12) {
-            VStack(alignment: .leading, spacing: 2) {
+        HStack(spacing: Spacing.sm) {
+            VStack(alignment: .leading, spacing: Spacing.xxxs) {
                 Text(name)
                     .font(.system(size: 15, weight: .medium))
                     .foregroundColor(Colors.textPrimary)
                 Text(description)
-                    .font(.system(size: 12))
+                    .font(.system(size: IconSize.xSmall))
                     .foregroundColor(Colors.textSecondary)
             }
             .frame(width: 120, alignment: .leading)
@@ -1196,7 +1196,7 @@ private struct MotionTypeRow: View {
         switch animationType {
         case .enterExit:
             // Enter/Exit - opacity animation
-            RoundedRectangle(cornerRadius: 4)
+            RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                 .fill(Colors.accent)
                 .frame(width: squareSize, height: squareSize)
                 .opacity(isAnimating ? 1 : 0)
@@ -1204,21 +1204,21 @@ private struct MotionTypeRow: View {
             
         case .expandCollapse:
             // Expand/Collapse - scale animation
-            RoundedRectangle(cornerRadius: 4)
+            RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                 .fill(Colors.accent)
                 .frame(width: isAnimating ? 80 : squareSize, height: squareSize)
                 .animation(animation, value: isAnimating)
             
         case .swap:
             // Two elements swapping with opacity change
-            HStack(spacing: 8) {
-                RoundedRectangle(cornerRadius: 4)
+            HStack(spacing: Spacing.xs) {
+                RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                     .fill(Colors.accent)
                     .frame(width: squareSize, height: squareSize)
                     .opacity(isAnimating ? 0.4 : 1.0)
                     .offset(x: isAnimating ? 28 : 0)
                 
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                     .fill(Colors.accent)
                     .frame(width: squareSize, height: squareSize)
                     .opacity(isAnimating ? 1.0 : 0.4)
@@ -1229,7 +1229,7 @@ private struct MotionTypeRow: View {
         case .move:
             // Position animation
             GeometryReader { geometry in
-                RoundedRectangle(cornerRadius: 4)
+                RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                     .fill(Colors.accent)
                     .frame(width: squareSize, height: squareSize)
                     .position(x: isAnimating ? geometry.size.width - squareSize/2 - 4 : squareSize/2 + 4, y: geometry.size.height / 2)
@@ -1238,7 +1238,7 @@ private struct MotionTypeRow: View {
             
         case .fade:
             // Crossfade opacity
-            RoundedRectangle(cornerRadius: 4)
+            RoundedRectangle(cornerRadius: CornerRadius.xSmall)
                 .fill(Colors.accent)
                 .frame(width: squareSize, height: squareSize)
                 .opacity(isAnimating ? 0.3 : 1)
@@ -1360,9 +1360,9 @@ struct IconsShowcaseView: View {
     ]
     
     private let columns = [
-        GridItem(.flexible(), spacing: 8),
-        GridItem(.flexible(), spacing: 8),
-        GridItem(.flexible(), spacing: 8)
+        GridItem(.flexible(), spacing: Spacing.xs),
+        GridItem(.flexible(), spacing: Spacing.xs),
+        GridItem(.flexible(), spacing: Spacing.xs)
     ]
     
     private var filteredCategories: [(String, [String])] {
@@ -1384,20 +1384,20 @@ struct IconsShowcaseView: View {
     
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 48) {
+            LazyVStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Show flat grid when searching, categories when not
                 if !searchText.isEmpty {
-                    LazyVGrid(columns: columns, spacing: 8) {
+                    LazyVGrid(columns: columns, spacing: Spacing.xs) {
                         ForEach(allFilteredIcons, id: \.self) { icon in
                             iconCard(icon: icon)
                         }
                     }
-                    .padding(.horizontal, 12)
+                    .padding(.horizontal, Spacing.sm)
                     
                     if allFilteredIcons.isEmpty {
-                        VStack(spacing: 12) {
+                        VStack(spacing: Spacing.sm) {
                             Image(systemName: "magnifyingglass")
-                                .font(.system(size: 48))
+                                .font(.system(size: IconSize.display))
                                 .foregroundColor(Colors.textSecondary)
                             Text("No icons found")
                                 .font(.system(size: 17, weight: .medium))
@@ -1411,23 +1411,23 @@ struct IconsShowcaseView: View {
                     }
                 } else {
                     ForEach(categories, id: \.0) { category in
-                        VStack(alignment: .leading, spacing: 12) {
+                        VStack(alignment: .leading, spacing: Spacing.sm) {
                             Text(category.0)
                                 .font(.system(size: 17, weight: .semibold))
                                 .foregroundColor(Colors.textPrimary)
-                                .padding(.horizontal, 12)
+                                .padding(.horizontal, Spacing.sm)
                             
-                            LazyVGrid(columns: columns, spacing: 8) {
+                            LazyVGrid(columns: columns, spacing: Spacing.xs) {
                                 ForEach(category.1, id: \.self) { icon in
                                     iconCard(icon: icon)
                                 }
                             }
-                            .padding(.horizontal, 12)
+                            .padding(.horizontal, Spacing.sm)
                         }
                     }
                 }
             }
-            .padding(.vertical, 16)
+            .padding(.vertical, Spacing.md)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Icons")
@@ -1436,16 +1436,16 @@ struct IconsShowcaseView: View {
     }
     
     private func iconCard(icon: String) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Spacing.xs) {
             Image(systemName: icon)
-                .font(.system(size: 28))
+                .font(.system(size: IconSize.xxLarge))
                 .foregroundColor(Colors.iconPrimary)
                 .frame(maxWidth: .infinity, minHeight: 80, maxHeight: 80)
                 .background(Colors.backgroundSubtle)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                .clipShape(RoundedRectangle(cornerRadius: CornerRadius.large))
             
             Text(icon)
-                .font(.system(size: 10))
+                .font(.system(size: IconSize.xxSmall))
                 .foregroundColor(Colors.textSecondary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -1498,10 +1498,10 @@ struct ComponentsShowcaseView: View {
 struct ButtonsDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 48) {
+            VStack(spacing: Spacing.xxl) {
                 // Standard Variants
                 buttonSection(title: "Standard Variants") {
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         Button("Primary") { }
                             .pdsButton(variant: .primary, width: .fullWidth)
                         
@@ -1527,14 +1527,14 @@ struct ButtonsDetailView: View {
                 
                 // On Emphasis Context
                 buttonSection(title: "On Emphasis") {
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         Button("Primary on Emphasis") { }
                             .pdsButton(variant: .primary, context: .onEmphasis, width: .fullWidth)
                         
                         Button("Secondary on Emphasis") { }
                             .pdsButton(variant: .secondary, context: .onEmphasis, width: .fullWidth)
                     }
-                    .padding(16)
+                    .padding(Spacing.md)
                     .background(
                         RoundedRectangle(cornerRadius: CornerRadius.card)
                             .fill(Colors.positive)
@@ -1543,14 +1543,14 @@ struct ButtonsDetailView: View {
                 
                 // On Image Context
                 buttonSection(title: "On Image") {
-                        VStack(spacing: 12) {
+                        VStack(spacing: Spacing.sm) {
                             Button("Primary on Image") { }
                                 .pdsButton(variant: .primary, context: .onImage, width: .fullWidth)
                             
                             Button("Secondary on Image") { }
                                 .pdsButton(variant: .secondary, context: .onImage, width: .fullWidth)
                         }
-                        .padding(16)
+                        .padding(Spacing.md)
                     .frame(maxWidth: .infinity)
                     .background(
                         Image("Posts/SampleMedia")
@@ -1562,7 +1562,7 @@ struct ButtonsDetailView: View {
                 
                 // Icon + Label
                 buttonSection(title: "Icon + Label") {
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                         Button("Add Photo") { }
                             .pdsButton(variant: .primary, width: .fullWidth, icon: "photo")
                         
@@ -1573,7 +1573,7 @@ struct ButtonsDetailView: View {
                 
                 // Icon Only (Circular)
                 buttonSection(title: "Icon Only (Circular)") {
-                    HStack(spacing: 16) {
+                    HStack(spacing: Spacing.md) {
                         Button { } label: {
                             Image(systemName: "plus")
                         }
@@ -1598,7 +1598,7 @@ struct ButtonsDetailView: View {
                 
                 // Size Variants
                 buttonSection(title: "Size Variants") {
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
                         Text("Large")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
@@ -1609,7 +1609,7 @@ struct ButtonsDetailView: View {
                         Text("Medium (Default)")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
-                            .padding(.top, 8)
+                            .padding(.top, Spacing.xs)
                         
                         Button("Medium Button") { }
                             .pdsButton(variant: .primary, size: .medium)
@@ -1617,7 +1617,7 @@ struct ButtonsDetailView: View {
                         Text("Small")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
-                            .padding(.top, 8)
+                            .padding(.top, Spacing.xs)
                         
                         Button("Small Button") { }
                             .pdsButton(variant: .primary, size: .small)
@@ -1626,7 +1626,7 @@ struct ButtonsDetailView: View {
                 
                 // Width Modes
                 buttonSection(title: "Width Modes") {
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: Spacing.sm) {
                         Text("Flexible (fits content)")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
@@ -1637,7 +1637,7 @@ struct ButtonsDetailView: View {
                         Text("Full Width")
                             .typography(Typography.caption1)
                             .foregroundColor(Colors.textSecondary)
-                            .padding(.top, 8)
+                            .padding(.top, Spacing.xs)
                         
                         Button("Save") { }
                             .pdsButton(variant: .primary, width: .fullWidth)
@@ -1652,7 +1652,7 @@ struct ButtonsDetailView: View {
                 
                 Spacer().frame(height: 40)
             }
-            .padding(24)
+            .padding(Spacing.lg)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Buttons")
@@ -1661,7 +1661,7 @@ struct ButtonsDetailView: View {
     
     @ViewBuilder
     private func buttonSection<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             Text(title)
                 .typography(Typography.headline4Emphasized)
                 .foregroundColor(Colors.textPrimary)
@@ -1677,11 +1677,11 @@ struct ButtonsDetailView: View {
 struct IconButtonsDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(spacing: 48) {
+            VStack(spacing: Spacing.xxl) {
                 // Size Variants
                 iconSection(title: "Size Variants") {
-                    HStack(spacing: 24) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.lg) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart")
                             }
@@ -1692,7 +1692,7 @@ struct IconButtonsDetailView: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             Button { } label: {
                                 Image(systemName: "heart")
                             }
@@ -1707,7 +1707,7 @@ struct IconButtonsDetailView: View {
                 
                 // Primary Color (Default)
                 iconSection(title: "Primary (Default)") {
-                    HStack(spacing: 16) {
+                    HStack(spacing: Spacing.md) {
                         Button { } label: {
                             Image(systemName: "heart")
                         }
@@ -1732,7 +1732,7 @@ struct IconButtonsDetailView: View {
                 
                 // Secondary Color
                 iconSection(title: "Secondary") {
-                    HStack(spacing: 16) {
+                    HStack(spacing: Spacing.md) {
                         Button { } label: {
                             Image(systemName: "heart")
                         }
@@ -1757,13 +1757,13 @@ struct IconButtonsDetailView: View {
                 
                 // On Image
                 iconSection(title: "On Image") {
-                        VStack(alignment: .leading, spacing: 20) {
-                            VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.mdPlus) {
+                            VStack(alignment: .leading, spacing: Spacing.xs) {
                                 Text("Primary")
                                     .typography(Typography.caption1)
                                     .foregroundColor(Colors.textPrimaryOnImage)
                                 
-                                HStack(spacing: 16) {
+                                HStack(spacing: Spacing.md) {
                                     Button { } label: {
                                         Image(systemName: "heart")
                                     }
@@ -1781,12 +1781,12 @@ struct IconButtonsDetailView: View {
                                 }
                             }
                             
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: Spacing.xs) {
                                 Text("Secondary")
                                     .typography(Typography.caption1)
                                     .foregroundColor(Colors.textPrimaryOnImage)
                                 
-                                HStack(spacing: 16) {
+                                HStack(spacing: Spacing.md) {
                                     Button { } label: {
                                         Image(systemName: "heart")
                                     }
@@ -1804,8 +1804,8 @@ struct IconButtonsDetailView: View {
                                 }
                             }
                         }
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 12)
+                        .padding(.horizontal, Spacing.md)
+                        .padding(.vertical, Spacing.sm)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(
                         Image("Posts/SampleMedia")
@@ -1817,7 +1817,7 @@ struct IconButtonsDetailView: View {
                 
                 // Disabled
                 iconSection(title: "Disabled") {
-                    HStack(spacing: 16) {
+                    HStack(spacing: Spacing.md) {
                         Button { } label: {
                             Image(systemName: "heart")
                         }
@@ -1832,7 +1832,7 @@ struct IconButtonsDetailView: View {
                 
                 Spacer().frame(height: 40)
             }
-            .padding(24)
+            .padding(Spacing.lg)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Icon Buttons")
@@ -1841,7 +1841,7 @@ struct IconButtonsDetailView: View {
     
     @ViewBuilder
     private func iconSection<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             Text(title)
                 .typography(Typography.headline4Emphasized)
                 .foregroundColor(Colors.textPrimary)
@@ -1860,7 +1860,7 @@ struct TogglesDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(spacing: 20) {
+            VStack(spacing: Spacing.mdPlus) {
                 Toggle("Notifications", isOn: $toggleState1)
                     .pdsToggle()
                 
@@ -1871,8 +1871,8 @@ struct TogglesDetailView: View {
                     .pdsToggle()
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 20)
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Toggles")
@@ -1885,11 +1885,11 @@ struct TogglesDetailView: View {
 struct ActionChipsDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Horizontal Scroll Example
                 chipSection(title: "Horizontal Scroll", description: "Scrollable chip row for many options") {
                     ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                         Button("All") { }
                             .pdsActionChip(isSelected: true)
                         Button("Photos") { }
@@ -1908,12 +1908,12 @@ struct ActionChipsDetailView: View {
                         .padding(.horizontal, 21) // 20 + 1 for border
                     }
                     .scrollClipDisabled(true)
-                    .padding(.horizontal, -20)
+                    .padding(.horizontal, -Spacing.mdPlus)
                 }
                 
                 // With icons
                 chipSection(title: "With Icons", description: "Chips with leading SF Symbols") {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.xs) {
                         Button("Filter") { }
                             .pdsActionChip(icon: "slider.horizontal.3")
                         Button("Sort") { }
@@ -1929,7 +1929,7 @@ struct ActionChipsDetailView: View {
                 chipSection(title: "On Emphasis", description: "Chips on colored backgrounds") {
                     VStack(spacing: 0) {
                         ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                                 Button("Featured") { }
                                     .pdsActionChip(isSelected: true, context: .onEmphasis)
                                 Button("Popular") { }
@@ -1939,7 +1939,7 @@ struct ActionChipsDetailView: View {
                                 Button("Trending") { }
                                     .pdsActionChip(context: .onEmphasis)
                             }
-                            .padding(16)
+                            .padding(Spacing.md)
                         }
                     }
                     .background(Colors.accent)
@@ -1963,7 +1963,7 @@ struct ActionChipsDetailView: View {
                         .frame(height: 80)
                         
                         ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: Spacing.xs) {
                                 Button("Nature") { }
                                     .pdsActionChip(isSelected: true, context: .onImage)
                                 Button("Landscape") { }
@@ -1971,17 +1971,17 @@ struct ActionChipsDetailView: View {
                                 Button("Photography") { }
                                     .pdsActionChip(context: .onImage)
                             }
-                            .padding(.horizontal, 16)
-                            .padding(.bottom, 16)
+                            .padding(.horizontal, Spacing.md)
+                            .padding(.bottom, Spacing.md)
                         }
                         .scrollClipDisabled(true)
                     }
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .clipShape(RoundedRectangle(cornerRadius: CornerRadius.large))
                 }
                 
                 // Dismissible
                 chipSection(title: "Dismissible", description: "Removable filter chips") {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.xs) {
                         Button("San Francisco") { }
                             .pdsDismissibleChip()
                         Button("Photography") { }
@@ -1993,7 +1993,7 @@ struct ActionChipsDetailView: View {
                 
                 // Emoji reactions
                 chipSection(title: "Reactions", description: "Emoji chips with counts") {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.xs) {
                         Button("👍") { }
                             .pdsEmojiChip(count: 12, isSelected: true)
                         Button("❤️") { }
@@ -2010,7 +2010,7 @@ struct ActionChipsDetailView: View {
                 // Author chips
                 chipSection(title: "Author", description: "Chips with avatar and name") {
                     ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Spacing.xs) {
                             Button("John Doe") { }
                                 .pdsAuthorChip(avatarInitials: "JD", isSelected: true)
                             Button("Jane Smith") { }
@@ -2023,10 +2023,10 @@ struct ActionChipsDetailView: View {
                         .padding(.horizontal, 21) // 20 + 1 for border
                     }
                     .scrollClipDisabled(true)
-                    .padding(.horizontal, -20)
+                    .padding(.horizontal, -Spacing.mdPlus)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Action Chips")
@@ -2038,7 +2038,7 @@ struct ActionChipsDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -2061,10 +2061,10 @@ struct ActionChipsDetailView: View {
 struct BadgeDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Variants
                 badgeSection(title: "Variants", description: "Different badge styles for various contexts") {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.xs) {
                         PDSBadge("Neutral", variant: .neutral)
                         PDSBadge("Accent", variant: .accent)
                         PDSBadge("Positive", variant: .positive)
@@ -2075,7 +2075,7 @@ struct BadgeDetailView: View {
                 
                 // Solid variants
                 badgeSection(title: "Solid Variants", description: "High-contrast badges for emphasis") {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.xs) {
                         PDSBadge("Neutral", variant: .neutral, isSolid: true)
                         PDSBadge("Accent", variant: .accent, isSolid: true)
                         PDSBadge("Positive", variant: .positive, isSolid: true)
@@ -2086,7 +2086,7 @@ struct BadgeDetailView: View {
                 
                 // Sizes
                 badgeSection(title: "Sizes", description: "Available badge sizes") {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.xs) {
                         PDSBadge("Small", variant: .accent, size: .small)
                         PDSBadge("Medium", variant: .accent, size: .medium)
                         PDSBadge("Large", variant: .accent, size: .large)
@@ -2095,7 +2095,7 @@ struct BadgeDetailView: View {
                 
                 // With icons
                 badgeSection(title: "With Icons", description: "Badges with leading icons") {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.xs) {
                         PDSBadge("Verified", icon: "checkmark.seal.fill", variant: .accent)
                         PDSBadge("New", icon: "sparkles", variant: .positive)
                         PDSBadge("Urgent", icon: "exclamationmark.triangle.fill", variant: .negative)
@@ -2104,7 +2104,7 @@ struct BadgeDetailView: View {
                 
                 // Count badges
                 badgeSection(title: "Count Badges", description: "Notification counts with max overflow") {
-                    FlowLayout(spacing: 12) {
+                    FlowLayout(spacing: Spacing.sm) {
                         PDSBadge.count(3)
                         PDSBadge.count(12)
                         PDSBadge.count(99)
@@ -2115,20 +2115,20 @@ struct BadgeDetailView: View {
                 
                 // Dot indicators
                 badgeSection(title: "Dot Indicators", description: "Minimal status indicators") {
-                    FlowLayout(spacing: 16) {
-                        HStack(spacing: 4) {
+                    FlowLayout(spacing: Spacing.md) {
+                        HStack(spacing: Spacing.xxs) {
                             PDSBadge.dot(variant: .positive)
                             Text("Online")
                                 .typography(Typography.body3)
                         }
                         
-                        HStack(spacing: 4) {
+                        HStack(spacing: Spacing.xxs) {
                             PDSBadge.dot(variant: .warning)
                             Text("Away")
                                 .typography(Typography.body3)
                         }
                         
-                        HStack(spacing: 4) {
+                        HStack(spacing: Spacing.xxs) {
                             PDSBadge.dot(variant: .neutral)
                             Text("Offline")
                                 .typography(Typography.body3)
@@ -2138,7 +2138,7 @@ struct BadgeDetailView: View {
                 
                 // Status badges
                 badgeSection(title: "Status Badges", description: "Pre-configured status indicators") {
-                    FlowLayout(spacing: 8) {
+                    FlowLayout(spacing: Spacing.xs) {
                             PDSStatusBadge(.active)
                             PDSStatusBadge(.pending)
                             PDSStatusBadge(.inactive)
@@ -2148,8 +2148,8 @@ struct BadgeDetailView: View {
                         }
                     }
                 }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 20)
+            .padding(.horizontal, Spacing.md)
+            .padding(.vertical, Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Badges")
@@ -2161,7 +2161,7 @@ struct BadgeDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -2188,7 +2188,7 @@ struct BottomSheetDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Basic Sheet
                 sheetSection(
                     title: "Basic Sheet",
@@ -2245,14 +2245,14 @@ struct BottomSheetDetailView: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Bottom Sheet")
         .navigationBarTitleDisplayMode(.large)
         // Basic sheet
         .pdsBottomSheet(isPresented: $showBasicSheet) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Spacing.md) {
                 Text("Basic Bottom Sheet")
                     .typography(Typography.headline2)
                     .foregroundColor(Colors.textPrimary)
@@ -2264,7 +2264,7 @@ struct BottomSheetDetailView: View {
                 Rectangle()
                     .fill(Colors.separator)
                     .frame(height: 1)
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Spacing.xs)
                 
                 Text("The sheet uses the native iOS presentation with PDS styling applied for background color, corner radius, and drag indicator.")
                     .typography(Typography.body3)
@@ -2272,7 +2272,7 @@ struct BottomSheetDetailView: View {
                 
                 Spacer()
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         // Sheet with header
         .pdsBottomSheet(
@@ -2280,7 +2280,7 @@ struct BottomSheetDetailView: View {
             showCloseButton: true,
             title: "Options"
         ) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Spacing.md) {
                 Text("This sheet has a header with title and close button. Useful for modal selections or settings.")
                     .typography(Typography.body3)
                     .foregroundColor(Colors.textSecondary)
@@ -2293,14 +2293,14 @@ struct BottomSheetDetailView: View {
                 
                 Spacer()
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Spacing.mdPlus)
         }
         // Small sheet
         .pdsBottomSheet(
             isPresented: $showSmallSheet,
             detents: [.small]
         ) {
-            VStack(spacing: 16) {
+            VStack(spacing: Spacing.md) {
                 Text("Confirm Action")
                     .typography(Typography.headline3)
                     .foregroundColor(Colors.textPrimary)
@@ -2309,7 +2309,7 @@ struct BottomSheetDetailView: View {
                     .typography(Typography.body3)
                     .foregroundColor(Colors.textSecondary)
                 
-                HStack(spacing: 12) {
+                HStack(spacing: Spacing.sm) {
                     Button("Cancel") {
                         showSmallSheet = false
                     }
@@ -2321,7 +2321,7 @@ struct BottomSheetDetailView: View {
                     .pdsButton(variant: .primary, size: .medium, width: .fullWidth)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         // Large only sheet
         .pdsBottomSheet(
@@ -2330,7 +2330,7 @@ struct BottomSheetDetailView: View {
             showCloseButton: true,
             title: "Full Screen Content"
         ) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Spacing.md) {
                 Text("This sheet opens to full height and cannot be resized to a smaller detent.")
                     .typography(Typography.body3)
                     .foregroundColor(Colors.textSecondary)
@@ -2341,7 +2341,7 @@ struct BottomSheetDetailView: View {
                             .fill(Colors.backgroundSubtle)
                             .frame(width: 40, height: 40)
                         
-                        VStack(alignment: .leading, spacing: 4) {
+                        VStack(alignment: .leading, spacing: Spacing.xxs) {
                             Text("Item \(index)")
                                 .typography(Typography.headline4)
                                 .foregroundColor(Colors.textPrimary)
@@ -2353,12 +2353,12 @@ struct BottomSheetDetailView: View {
                         
                         Spacer()
                     }
-                    .padding(.vertical, 8)
+                    .padding(.vertical, Spacing.xs)
                 }
                 
                 Spacer()
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Spacing.mdPlus)
         }
         // Custom height sheet
         .pdsBottomSheet(
@@ -2366,7 +2366,7 @@ struct BottomSheetDetailView: View {
             detents: [.fraction(0.4)],
             showDragIndicator: true
         ) {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: Spacing.md) {
                 Text("Custom Height")
                     .typography(Typography.headline2)
                     .foregroundColor(Colors.textPrimary)
@@ -2382,7 +2382,7 @@ struct BottomSheetDetailView: View {
                 
                 Spacer()
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
     }
     
@@ -2391,7 +2391,7 @@ struct BottomSheetDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -2465,7 +2465,7 @@ struct ListCellsDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Basic Cells - Using new PDSCell with PDSCellGroup
                 listCellSection(title: "Basic Cells", description: "Standard list items with optional subtitle and icon") {
                     PDSCellGroup {
@@ -2672,7 +2672,7 @@ struct ListCellsDetailView: View {
                     }
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("List Cells")
@@ -2713,10 +2713,10 @@ struct BannerDetailView: View {
     var body: some View {
         ZStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 48) {
+                VStack(alignment: .leading, spacing: Spacing.xxl) {
                     // Static Variants Section
                     feedbackSection(title: "Variants", description: "Different feedback types for various contexts") {
-                    VStack(spacing: 12) {
+                    VStack(spacing: Spacing.sm) {
                             // Neutral
                             staticFeedbackRow(
                                 message: "This is a neutral message",
@@ -2745,7 +2745,7 @@ struct BannerDetailView: View {
                     
                     // Static Variations Section
                     feedbackSection(title: "Variations", description: "Additional configurations") {
-                        VStack(spacing: 12) {
+                        VStack(spacing: Spacing.sm) {
                             // With Action
                             staticFeedbackRowWithAction(
                                 message: "Item removed from list",
@@ -2768,8 +2768,8 @@ struct BannerDetailView: View {
                     
                     // Interactive Section
                     feedbackSection(title: "Try It", description: "Tap to trigger feedback") {
-                        VStack(spacing: 12) {
-                            HStack(spacing: 12) {
+                        VStack(spacing: Spacing.sm) {
+                            HStack(spacing: Spacing.sm) {
                         Button(action: { showNeutral = true }) {
                             Text("Neutral").frame(maxWidth: .infinity)
                         }
@@ -2781,7 +2781,7 @@ struct BannerDetailView: View {
                                 .pdsSecondaryButton()
                             }
                         
-                            HStack(spacing: 12) {
+                            HStack(spacing: Spacing.sm) {
                         Button(action: { showError = true }) {
                             Text("Error").frame(maxWidth: .infinity)
                         }
@@ -2793,7 +2793,7 @@ struct BannerDetailView: View {
                                 .pdsSecondaryButton()
                             }
                             
-                            HStack(spacing: 12) {
+                            HStack(spacing: Spacing.sm) {
                         Button(action: { showWithAction = true }) {
                                     Text("With Action").frame(maxWidth: .infinity)
                         }
@@ -2814,7 +2814,7 @@ struct BannerDetailView: View {
                     
                     Spacer().frame(height: 80)
                 }
-                .padding(20)
+                .padding(Spacing.mdPlus)
             }
             .background(Colors.backgroundSurface)
         }
@@ -2866,7 +2866,7 @@ struct BannerDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -2882,7 +2882,7 @@ struct BannerDetailView: View {
     }
     
     private func staticFeedbackRow(message: String, type: PDSBannerType) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.sm) {
             if let icon = type.icon {
                 Image(systemName: icon)
                     .font(.system(size: 18, weight: .medium))
@@ -2896,8 +2896,8 @@ struct BannerDetailView: View {
             
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.smPlus)
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.card)
                 .fill(Colors.backgroundCardInverse)
@@ -2906,7 +2906,7 @@ struct BannerDetailView: View {
     }
     
     private func staticFeedbackRowWithAction(message: String, actionText: String) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.sm) {
             Text(message)
                 .typography(Typography.body3)
                 .foregroundColor(Colors.textPrimaryOnEmphasis)
@@ -2918,8 +2918,8 @@ struct BannerDetailView: View {
                 .typography(Typography.button3)
                 .foregroundColor(Colors.textAccent)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.smPlus)
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.card)
                 .fill(Colors.backgroundCardInverse)
@@ -2928,7 +2928,7 @@ struct BannerDetailView: View {
     }
     
     private func staticFeedbackRowWithIcon(message: String, icon: String) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.sm) {
             Image(systemName: icon)
                 .font(.system(size: 18, weight: .medium))
                 .foregroundColor(Colors.iconPrimaryOnEmphasis)
@@ -2940,8 +2940,8 @@ struct BannerDetailView: View {
             
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.smPlus)
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.card)
                 .fill(Colors.backgroundCardInverse)
@@ -2950,7 +2950,7 @@ struct BannerDetailView: View {
     }
     
     private func staticFeedbackRowWithAvatar(message: String, initials: String) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Spacing.sm) {
             PDSAvatar(initials: initials, size: .small)
             
             Text(message)
@@ -2960,8 +2960,8 @@ struct BannerDetailView: View {
             
             Spacer(minLength: 0)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 14)
+        .padding(.horizontal, Spacing.md)
+        .padding(.vertical, Spacing.smPlus)
         .background(
             RoundedRectangle(cornerRadius: CornerRadius.card)
                 .fill(Colors.backgroundCardInverse)
@@ -2975,39 +2975,39 @@ struct BannerDetailView: View {
 struct AvatarDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Sizes
                 avatarSection(title: "Sizes", description: "Standard size variants for different contexts") {
-                    HStack(spacing: 20) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.mdPlus) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(image: "sampleProfile", size: .xSmall)
                             Text("24")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(image: "sampleProfile", size: .small)
                             Text("32")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(image: "sampleProfile", size: .medium)
                             Text("40")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(image: "sampleProfile", size: .large)
                             Text("56")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(image: "sampleProfile", size: .xLarge)
                             Text("80")
                                 .typography(Typography.caption1)
@@ -3018,29 +3018,29 @@ struct AvatarDetailView: View {
                 
                 // Image Sources
                 avatarSection(title: "Image Sources", description: "Different ways to display actor content") {
-                    HStack(spacing: 20) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.mdPlus) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(image: "sampleProfile", size: .large)
                             Text("Image")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(initials: "JD", size: .large)
                             Text("Initials")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(systemImage: "star.fill", size: .large)
                             Text("SF Symbol")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(size: .large)
                             Text("Placeholder")
                                 .typography(Typography.caption1)
@@ -3051,36 +3051,36 @@ struct AvatarDetailView: View {
                 
                 // Badge Types
                 avatarSection(title: "Badges", description: "Status indicators and notification counts") {
-                    HStack(spacing: 16) {
-                        VStack(spacing: 8) {
+                    HStack(spacing: Spacing.md) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(initials: "AB", size: .large, badge: .online)
                             Text("Online")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(initials: "CD", size: .large, badge: .offline)
                             Text("Offline")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(initials: "EF", size: .large, badge: .away)
                             Text("Away")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(initials: "GH", size: .large, badge: .count(5))
                             Text("Count")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                         }
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             PDSAvatar(initials: "IJ", size: .large, badge: .icon("checkmark"))
                             Text("Icon")
                                 .typography(Typography.caption1)
@@ -3091,7 +3091,7 @@ struct AvatarDetailView: View {
                 
                 // Avatar Stack
                 avatarSection(title: "Avatar Stack", description: "Overlapping avatars for group displays") {
-                    VStack(alignment: .leading, spacing: 16) {
+                    VStack(alignment: .leading, spacing: Spacing.md) {
                         HStack {
                             PDSAvatarStack(urls: [nil, nil, nil], size: .medium, maxVisible: 3)
                             Spacer()
@@ -3118,7 +3118,7 @@ struct AvatarDetailView: View {
                     }
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Avatar")
@@ -3130,7 +3130,7 @@ struct AvatarDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -3153,7 +3153,7 @@ struct CommentDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Basic Comments
                 commentSection(title: "Basic Comments", description: "Standard comment display with author info") {
                     VStack(spacing: 0) {
@@ -3182,8 +3182,8 @@ struct CommentDetailView: View {
                             timestamp: "30m"
                         )
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
+                    .padding(.horizontal, Spacing.md)
+                    .padding(.vertical, Spacing.sm)
                     .background(Colors.backgroundCard)
                     .cornerRadius(CornerRadius.medium)
                 }
@@ -3210,8 +3210,8 @@ struct CommentDetailView: View {
                             likeCount: 8
                         )
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 12)
+                    .padding(.horizontal, Spacing.md)
+                    .padding(.vertical, Spacing.sm)
                     .background(Colors.backgroundCard)
                     .cornerRadius(CornerRadius.medium)
                 }
@@ -3248,13 +3248,13 @@ struct CommentDetailView: View {
                             onToggleReplies: { showReplies.toggle() }
                         )
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
+                    .padding(.horizontal, Spacing.md)
+                    .padding(.vertical, Spacing.xs)
                     .background(Colors.backgroundCard)
                     .cornerRadius(CornerRadius.medium)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Comment")
@@ -3266,7 +3266,7 @@ struct CommentDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -3287,7 +3287,7 @@ struct CommentDetailView: View {
 struct NotificationCellDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Social Notifications
                 notificationSection(title: "Social", description: "Likes, comments, and follows") {
                     VStack(spacing: 0) {
@@ -3383,7 +3383,7 @@ struct NotificationCellDetailView: View {
                     .cornerRadius(CornerRadius.medium)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Notification Cell")
@@ -3395,7 +3395,7 @@ struct NotificationCellDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -3416,7 +3416,7 @@ struct NotificationCellDetailView: View {
 struct PostHeaderDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Standard Headers
                 headerSection(title: "Standard", description: "Basic post header with author info") {
                     VStack(spacing: 0) {
@@ -3490,7 +3490,7 @@ struct PostHeaderDetailView: View {
                             authorInitials: "JD",
                             timestamp: "2h"
                         )
-                        .padding(16)
+                        .padding(Spacing.md)
                         
                         PDSPostHeaderCompact(
                             authorName: "Jane Smith",
@@ -3498,14 +3498,14 @@ struct PostHeaderDetailView: View {
                             timestamp: "5h",
                             isVerified: true
                         )
-                    .padding(16)
+                    .padding(Spacing.md)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Colors.backgroundCard)
                     .cornerRadius(CornerRadius.medium)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Post Header")
@@ -3517,7 +3517,7 @@ struct PostHeaderDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -3546,10 +3546,10 @@ struct ReactionBarDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Reaction Bar
                 reactionSection(title: "Reaction Bar", description: "Reaction pills with counts, plus comments and shares") {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         PDSReactionBar(
                             summary: PDSReactionSummary(
                                 reactions: [
@@ -3601,7 +3601,7 @@ struct ReactionBarDetailView: View {
                 
                 // Reaction Picker
                 reactionSection(title: "Reaction Picker", description: "Tap any reaction to select") {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         PDSReactionPicker(
                             onSelect: { reaction in
                                 pickerDemoReaction = reaction
@@ -3627,7 +3627,7 @@ struct ReactionBarDetailView: View {
                 
                 // Reaction Actors
                 reactionSection(title: "Reactors", description: "Who reacted with avatars") {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         HStack {
                             PDSReactionAvatars(
                                 reactors: [
@@ -3665,12 +3665,12 @@ struct ReactionBarDetailView: View {
                                 .foregroundColor(Colors.textSecondary)
                         }
                     }
-                    .padding(16)
+                    .padding(Spacing.md)
                     .background(Colors.backgroundCard)
                     .cornerRadius(CornerRadius.medium)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Reaction Bar")
@@ -3682,7 +3682,7 @@ struct ReactionBarDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -3709,7 +3709,7 @@ struct ComposerDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Text Area
                 composerSection(title: "Text Area", description: "Multi-line text input with character limit") {
                     PDSTextArea(
@@ -3756,7 +3756,7 @@ struct ComposerDetailView: View {
                     .pdsButton(variant: .primary)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Composers")
@@ -3777,7 +3777,7 @@ struct ComposerDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -3817,7 +3817,7 @@ struct SelectMenuDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Native Menu
                 selectSection(title: "Native Menu", description: "Uses system Menu component") {
                     PDSSelectMenu(
@@ -3879,7 +3879,7 @@ struct SelectMenuDetailView: View {
                     }
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Select Menus")
@@ -3891,7 +3891,7 @@ struct SelectMenuDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -3918,10 +3918,10 @@ struct TextFieldDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Standard Inputs
                 fieldSection(title: "Standard", description: "Basic input with label") {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         PDSTextField(
                             label: "Email",
                             placeholder: "you@example.com",
@@ -3939,7 +3939,7 @@ struct TextFieldDetailView: View {
                 
                 // Validation States
                 fieldSection(title: "Validation", description: "Error and disabled states") {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         PDSTextField(
                             label: "Username",
                             placeholder: "Enter username",
@@ -3958,7 +3958,7 @@ struct TextFieldDetailView: View {
                 
                 // With Icons
                 fieldSection(title: "With Icons", description: "Leading and trailing icons") {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         PDSTextField(
                             placeholder: "Search",
                             text: $search,
@@ -3980,7 +3980,7 @@ struct TextFieldDetailView: View {
                     PDSSearchField(text: $search)
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Text Fields")
@@ -3992,7 +3992,7 @@ struct TextFieldDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -4019,7 +4019,7 @@ struct SubNavigationDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(spacing: 48) {
+            VStack(spacing: Spacing.xxl) {
                 // Standard Navigation
                 subNavSection(title: "Standard") {
                     PDSSubNavigationBar(
@@ -4035,7 +4035,7 @@ struct SubNavigationDetailView: View {
                 
                 // With Callback Action
                 subNavSection(title: "With Callback") {
-                    VStack(spacing: 8) {
+                    VStack(spacing: Spacing.xs) {
                         PDSSubNavigationBar(
                             items: [
                                 PDSSubNavItem(id: "posts", title: "Posts"),
@@ -4052,7 +4052,7 @@ struct SubNavigationDetailView: View {
                             Text(callbackMessage)
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
-                                .padding(.horizontal, 16)
+                                .padding(.horizontal, Spacing.md)
                         }
                     }
                 }
@@ -4085,8 +4085,8 @@ struct SubNavigationDetailView: View {
                             selectedId: $selectedOnImage,
                             context: .onImage
                         )
-                    .padding(.vertical, 16)
-                    .padding(.horizontal, 24)
+                    .padding(.vertical, Spacing.md)
+                    .padding(.horizontal, Spacing.lg)
                     .frame(maxWidth: .infinity)
                     .background(
                         Image("Posts/SampleMedia")
@@ -4094,12 +4094,12 @@ struct SubNavigationDetailView: View {
                             .aspectRatio(contentMode: .fill)
                     )
                     .clipShape(RoundedRectangle(cornerRadius: CornerRadius.card))
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, Spacing.mdPlus)
                 }
                 
                 Spacer().frame(height: 40)
             }
-            .padding(.vertical, 24)
+            .padding(.vertical, Spacing.lg)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Sub Navigation")
@@ -4108,11 +4108,11 @@ struct SubNavigationDetailView: View {
     
     @ViewBuilder
     private func subNavSection<Content: View>(title: String, @ViewBuilder content: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(title)
                 .typography(PDSTextScale.content.headline)
                 .foregroundColor(Colors.textPrimary)
-                .padding(.horizontal, 20)
+                .padding(.horizontal, Spacing.mdPlus)
             
             content()
         }
@@ -4126,12 +4126,12 @@ struct MediaDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Landscape Ratios
                 mediaSection(title: "Landscape Ratios", description: "Wide aspect ratios for video and photography") {
-                    VStack(spacing: 20) {
+                    VStack(spacing: Spacing.mdPlus) {
                         ForEach([PDSMediaRatio.ratio16x9, .ratio3x2, .ratio4x3, .ratio5x4], id: \.label) { ratio in
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: Spacing.xs) {
                                 Text(ratio.label)
                                     .typography(Typography.caption1Emphasized)
                                     .foregroundColor(Colors.textSecondary)
@@ -4155,9 +4155,9 @@ struct MediaDetailView: View {
                 
                 // Portrait Ratios
                 mediaSection(title: "Portrait Ratios", description: "Tall aspect ratios for stories and portraits") {
-                    HStack(alignment: .top, spacing: 12) {
+                    HStack(alignment: .top, spacing: Spacing.sm) {
                         ForEach([PDSMediaRatio.ratio4x5, .ratio3x5, .ratio9x16], id: \.label) { ratio in
-                            VStack(alignment: .leading, spacing: 8) {
+                            VStack(alignment: .leading, spacing: Spacing.xs) {
                                 Text(ratio.label)
                                     .typography(Typography.caption1Emphasized)
                                     .foregroundColor(Colors.textSecondary)
@@ -4173,7 +4173,7 @@ struct MediaDetailView: View {
                 
                 // Custom Ratio
                 mediaSection(title: "Custom Ratio", description: "Define any aspect ratio") {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
                         Text("21:9 (Ultrawide)")
                             .typography(Typography.caption1Emphasized)
                             .foregroundColor(Colors.textSecondary)
@@ -4187,7 +4187,7 @@ struct MediaDetailView: View {
                 
                 // Placeholder States
                 mediaSection(title: "Placeholder States", description: "Loading and empty states") {
-                    HStack(spacing: 12) {
+                    HStack(spacing: Spacing.sm) {
                         PDSMediaPlaceholder(ratio: .ratio1x1, icon: "photo")
                         PDSMediaPlaceholder(ratio: .ratio1x1, icon: "video")
                         PDSMediaPlaceholder(ratio: .ratio1x1, icon: "music.note")
@@ -4204,8 +4204,8 @@ struct MediaDetailView: View {
                 
                 Spacer().frame(height: 20)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 24)
+            .padding(.horizontal, Spacing.mdPlus)
+            .padding(.top, Spacing.lg)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Media")
@@ -4217,7 +4217,7 @@ struct MediaDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -4238,7 +4238,7 @@ struct MediaDetailView: View {
 struct MapDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Interactive
                 mapSection(title: "Interactive", description: "Default map with pan and zoom, framed with the media corner radius") {
                     PDSMap(markers: samplePlaces.map(\.marker))
@@ -4265,8 +4265,8 @@ struct MapDetailView: View {
 
                 // Corner Radii
                 mapSection(title: "Corner Radii", description: "Framing derives from shape tokens") {
-                    HStack(spacing: 12) {
-                        VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: Spacing.sm) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Square")
                                 .typography(Typography.caption1Emphasized)
                                 .foregroundColor(Colors.textSecondary)
@@ -4275,7 +4275,7 @@ struct MapDetailView: View {
                                 .frame(height: 120)
                         }
 
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Media Large")
                                 .typography(Typography.caption1Emphasized)
                                 .foregroundColor(Colors.textSecondary)
@@ -4288,8 +4288,8 @@ struct MapDetailView: View {
 
                 Spacer().frame(height: 20)
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 24)
+            .padding(.horizontal, Spacing.mdPlus)
+            .padding(.top, Spacing.lg)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Map")
@@ -4301,7 +4301,7 @@ struct MapDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -4325,11 +4325,11 @@ struct ProgressDetailView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Progress Bar
                 progressSection(title: "Progress Bar", description: "Linear progress indicators") {
-                    VStack(spacing: 20) {
-                        VStack(alignment: .leading, spacing: 8) {
+                    VStack(spacing: Spacing.mdPlus) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Variants")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
@@ -4340,7 +4340,7 @@ struct ProgressDetailView: View {
                             PDSProgressBar(progress: 0.3, variant: .negative)
                         }
                         
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Sizes")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
@@ -4350,7 +4350,7 @@ struct ProgressDetailView: View {
                             PDSProgressBar(progress: 0.6, size: .large)
                         }
                         
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("With Label")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
@@ -4358,7 +4358,7 @@ struct ProgressDetailView: View {
                             PDSProgressBar(progress: animatedProgress, showLabel: true)
                         }
                         
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Indeterminate")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
@@ -4370,20 +4370,20 @@ struct ProgressDetailView: View {
                 
                 // Progress Ring
                 progressSection(title: "Progress Ring", description: "Circular progress indicators") {
-                    VStack(spacing: 24) {
-                        HStack(spacing: 24) {
+                    VStack(spacing: Spacing.lg) {
+                        HStack(spacing: Spacing.lg) {
                             PDSProgressRing(progress: animatedProgress, size: .small)
                             PDSProgressRing(progress: animatedProgress, size: .medium)
                             PDSProgressRing(progress: animatedProgress, size: .large)
                         }
                         
-                        HStack(spacing: 24) {
+                        HStack(spacing: Spacing.lg) {
                             PDSProgressRing(progress: 0.65, variant: .accent, size: .medium)
                             PDSProgressRing(progress: 0.8, variant: .positive, size: .medium)
                             PDSProgressRing(progress: 0.45, variant: .warning, size: .medium)
                         }
                         
-                        HStack(spacing: 24) {
+                        HStack(spacing: Spacing.lg) {
                             PDSProgressRing(progress: 0.6, size: .large, labelStyle: .fraction(current: 6, total: 10))
                             PDSProgressRing(progress: 1.0, variant: .positive, size: .large, labelStyle: .custom("Done!"))
                         }
@@ -4392,13 +4392,13 @@ struct ProgressDetailView: View {
                 
                 // Progress Steps
                 progressSection(title: "Progress Steps", description: "Multi-step flow indicators") {
-                    VStack(spacing: 32) {
+                    VStack(spacing: Spacing.xl) {
                         PDSProgressSteps(
                             steps: ["Account", "Profile", "Settings", "Done"],
                             currentStep: currentStep
                         )
                         
-                        HStack(spacing: 12) {
+                        HStack(spacing: Spacing.sm) {
                             Button("Back") {
                                 if currentStep > 0 { currentStep -= 1 }
                             }
@@ -4423,22 +4423,22 @@ struct ProgressDetailView: View {
                 
                 // Progress Stepper
                 progressSection(title: "Progress Stepper", description: "Segmented progress indicator") {
-                    VStack(spacing: 24) {
-                        VStack(alignment: .leading, spacing: 8) {
+                    VStack(spacing: Spacing.lg) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("4 sections, 2 complete")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                             PDSProgressStepper(totalSections: 4, completedSections: 2)
                         }
                         
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("5 sections, 3 complete")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
                             PDSProgressStepper(totalSections: 5, completedSections: 3, variant: .positive)
                         }
                         
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Interactive")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
@@ -4449,34 +4449,34 @@ struct ProgressDetailView: View {
                 
                 // Streak Indicator
                 progressSection(title: "Streak Indicator", description: "Habit tracking displays") {
-                    VStack(alignment: .leading, spacing: 24) {
-                        VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: Spacing.lg) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Styles")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
-                            HStack(spacing: 12) {
+                            HStack(spacing: Spacing.sm) {
                                 PDSStreakIndicator(count: 14, style: .flame)
                                 PDSStreakIndicator(count: 7, style: .lightning)
                                 PDSStreakIndicator(count: 30, style: .star)
                             }
                         }
                         
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Sizes")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
-                            HStack(spacing: 12) {
+                            HStack(spacing: Spacing.sm) {
                                 PDSStreakIndicator(count: 14, size: .small)
                                 PDSStreakIndicator(count: 14, size: .medium)
                                 PDSStreakIndicator(count: 14, size: .large)
                             }
                         }
                         
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("States")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
-                            HStack(spacing: 12) {
+                            HStack(spacing: Spacing.sm) {
                                 PDSStreakIndicator(count: 14, isActive: true)
                                 PDSStreakIndicator(count: 0, isActive: false)
                             }
@@ -4486,10 +4486,10 @@ struct ProgressDetailView: View {
                 
                 // Interactive
                 progressSection(title: "Interactive", description: "Tap to animate progress") {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         PDSProgressBar(progress: animatedProgress, variant: .accent, size: .large, showLabel: true)
                         
-                        HStack(spacing: 12) {
+                        HStack(spacing: Spacing.sm) {
                             Button("0%") { withAnimation { animatedProgress = 0 } }
                                 .pdsButton(variant: .secondary, size: .small)
                             Button("50%") { withAnimation { animatedProgress = 0.5 } }
@@ -4500,13 +4500,13 @@ struct ProgressDetailView: View {
                     }
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Progress")
         .navigationBarTitleDisplayMode(.large)
         .onAppear {
-            withAnimation(.easeOut(duration: 1.0)) {
+            withAnimation(.easeOut(duration: Motion.loopDuration)) {
                 animatedProgress = 0.72
             }
         }
@@ -4517,7 +4517,7 @@ struct ProgressDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)
@@ -4538,16 +4538,16 @@ struct ProgressDetailView: View {
 struct ChartsDetailView: View {
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 48) {
+            VStack(alignment: .leading, spacing: Spacing.xxl) {
                 // Stat Cards
                 chartSection(title: "Stat Cards", description: "Key metric displays with trends") {
-                    VStack(spacing: 16) {
-                        HStack(spacing: 12) {
+                    VStack(spacing: Spacing.md) {
+                        HStack(spacing: Spacing.sm) {
                             PDSStatCard(value: "1,234", label: "Steps")
                             PDSStatCard(value: "87%", label: "Complete", variant: .positive)
                         }
                         
-                        HStack(spacing: 12) {
+                        HStack(spacing: Spacing.sm) {
                             PDSStatCard(
                                 value: "2,847",
                                 label: "Followers",
@@ -4571,8 +4571,8 @@ struct ChartsDetailView: View {
                 
                 // Sparklines
                 chartSection(title: "Sparklines", description: "Inline trend indicators") {
-                    VStack(spacing: 16) {
-                        HStack(spacing: 8) {
+                    VStack(spacing: Spacing.md) {
+                        HStack(spacing: Spacing.xs) {
                             Text("Revenue")
                                 .typography(Typography.body3)
                                 .foregroundColor(Colors.textSecondary)
@@ -4581,7 +4581,7 @@ struct ChartsDetailView: View {
                                 .frame(height: 32)
                         }
                         
-                        HStack(spacing: 8) {
+                        HStack(spacing: Spacing.xs) {
                             Text("Churn")
                                 .typography(Typography.body3)
                                 .foregroundColor(Colors.textSecondary)
@@ -4590,7 +4590,7 @@ struct ChartsDetailView: View {
                                 .frame(height: 32)
                         }
                         
-                        HStack(spacing: 8) {
+                        HStack(spacing: Spacing.xs) {
                             Text("Users")
                                 .typography(Typography.body3)
                                 .foregroundColor(Colors.textSecondary)
@@ -4603,8 +4603,8 @@ struct ChartsDetailView: View {
                 
                 // Bar Chart
                 chartSection(title: "Bar Chart", description: "Vertical and horizontal comparisons") {
-                    VStack(spacing: 32) {
-                        VStack(alignment: .leading, spacing: 8) {
+                    VStack(spacing: Spacing.xl) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Daily Activity")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
@@ -4621,7 +4621,7 @@ struct ChartsDetailView: View {
                             .frame(height: 180)
                         }
                         
-                        VStack(alignment: .leading, spacing: 8) {
+                        VStack(alignment: .leading, spacing: Spacing.xs) {
                             Text("Skills")
                                 .typography(Typography.caption1)
                                 .foregroundColor(Colors.textSecondary)
@@ -4653,7 +4653,7 @@ struct ChartsDetailView: View {
                 
                 // Donut Chart
                 chartSection(title: "Donut Chart", description: "Proportional breakdowns") {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Spacing.md) {
                         PDSDonutChart(
                             data: [
                                 PDSDonutChartData(label: "Food", value: 450, color: Colors.accent),
@@ -4665,7 +4665,7 @@ struct ChartsDetailView: View {
                             centerValue: "$1.2K"
                         )
                         
-                        VStack(spacing: 8) {
+                        VStack(spacing: Spacing.xs) {
                             legendRow(color: Colors.accent, label: "Food", value: "$450")
                             legendRow(color: Colors.positive, label: "Transport", value: "$280")
                             legendRow(color: Colors.warning, label: "Shopping", value: "$320")
@@ -4674,7 +4674,7 @@ struct ChartsDetailView: View {
                     }
                 }
             }
-            .padding(20)
+            .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
         .navigationTitle("Charts")
@@ -4682,7 +4682,7 @@ struct ChartsDetailView: View {
     }
     
     private func legendRow(color: Color, label: String, value: String) -> some View {
-        HStack(spacing: 8) {
+        HStack(spacing: Spacing.xs) {
             Circle()
                 .fill(color)
                 .frame(width: 10, height: 10)
@@ -4706,7 +4706,7 @@ struct ChartsDetailView: View {
         description: String,
         @ViewBuilder content: () -> Content
     ) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: PDSTextScale.content.lineSpacing) {
                 Text(title)
                     .typography(PDSTextScale.content.headline)

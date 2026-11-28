@@ -50,19 +50,19 @@ public struct PDSPermissionPrompt: View {
     }
 
     public var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: Spacing.md) {
             ZStack {
                 Circle()
                     .fill(Colors.accentSubtle)
                     .frame(width: 56, height: 56)
 
                 Image(systemName: icon)
-                    .font(.system(size: 24, weight: .medium))
+                    .font(.system(size: IconSize.xLarge, weight: .medium))
                     .foregroundColor(Colors.accent)
             }
             .accessibilityHidden(true)
 
-            VStack(spacing: 4) {
+            VStack(spacing: Spacing.xxs) {
                 Text(title)
                     .typography(Typography.headline3Emphasized)
                     .foregroundColor(Colors.textPrimary)
@@ -76,7 +76,7 @@ public struct PDSPermissionPrompt: View {
             }
             .accessibilityElement(children: .combine)
 
-            VStack(spacing: 8) {
+            VStack(spacing: Spacing.xs) {
                 Button(allowTitle) { onAllow?() }
                     .pdsButton(variant: .primary, width: .fullWidth)
 
@@ -84,7 +84,7 @@ public struct PDSPermissionPrompt: View {
                     .pdsButton(variant: .secondary, width: .fullWidth)
             }
         }
-        .padding(24)
+        .padding(Spacing.lg)
         .background(Colors.backgroundCard)
         .clipShape(RoundedRectangle(cornerRadius: CornerRadius.cardLarge))
         .shadow(Shadows.floating)
@@ -104,7 +104,7 @@ struct PDSPermissionPromptPreview: View {
             onAllow: { },
             onDismiss: { }
         )
-        .padding(24)
+        .padding(Spacing.lg)
         .frame(maxHeight: .infinity)
         .background(Colors.backgroundCanvas)
     }

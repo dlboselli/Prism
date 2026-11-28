@@ -60,7 +60,7 @@ public struct PDSStatTile: View {
     private var content: some View {
         switch style {
         case .plain:
-            VStack(spacing: 2) {
+            VStack(spacing: Spacing.xxxs) {
                 Text(value)
                     .typography(Typography.headline3Emphasized)
                     .foregroundColor(Colors.textPrimary)
@@ -71,7 +71,7 @@ public struct PDSStatTile: View {
             }
 
         case .card:
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(value)
                     .typography(Typography.headline1Emphasized)
                     .foregroundColor(Colors.textPrimary)
@@ -81,7 +81,7 @@ public struct PDSStatTile: View {
                     .foregroundColor(Colors.textSecondary)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(16)
+            .padding(Spacing.md)
             .background(Colors.backgroundCardMuted)
             .clipShape(RoundedRectangle(cornerRadius: CornerRadius.card))
         }
@@ -93,19 +93,19 @@ public struct PDSStatTile: View {
 /// Preview content, also rendered by the snapshot tests.
 struct PDSStatTilePreview: View {
     var body: some View {
-        VStack(spacing: 32) {
-            HStack(spacing: 32) {
+        VStack(spacing: Spacing.xl) {
+            HStack(spacing: Spacing.xl) {
                 PDSStatTile(value: "48", label: "Posts")
                 PDSStatTile(value: "12.5K", label: "Followers")
                 PDSStatTile(value: "892", label: "Following")
             }
 
-            HStack(spacing: 12) {
+            HStack(spacing: Spacing.sm) {
                 PDSStatTile(value: "1.2M", label: "Impressions", style: .card)
                 PDSStatTile(value: "+18%", label: "Engagement", style: .card)
             }
         }
-        .padding(20)
+        .padding(Spacing.mdPlus)
         .background(Colors.backgroundSurface)
     }
 }

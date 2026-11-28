@@ -23,9 +23,10 @@
 //
 //  // Threaded comments
 //  PDSCommentThread(
-//      comments: comments,
-//      onLike: { comment in },
-//      onReply: { comment in }
+//      comment: comment,
+//      replies: replies,
+//      showReplies: true,
+//      onToggleReplies: { }
 //  )
 //  ```
 //
@@ -78,7 +79,7 @@ public struct PDSComment: View {
     }
     
     public var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: Spacing.sm) {
             // Author avatar
             Button(action: { onAuthorTap?() }) {
                 PDSAvatar(
@@ -91,7 +92,7 @@ public struct PDSComment: View {
             
             VStack(alignment: .leading, spacing: PDSTextScale.compact.lineSpacing) {
                 // Author name and verified badge
-                HStack(spacing: 4) {
+                HStack(spacing: Spacing.xxs) {
                     Button(action: { onAuthorTap?() }) {
                         Text(authorName)
                             .typography(Typography.body4Link)
@@ -101,7 +102,7 @@ public struct PDSComment: View {
                     
                     if isVerified {
                         Image(systemName: "checkmark.seal.fill")
-                            .font(.system(size: 12))
+                            .font(.system(size: IconSize.xSmall))
                             .symbolRenderingMode(.palette)
                             .foregroundStyle(.white, Colors.accent)
                     }
@@ -130,17 +131,17 @@ public struct PDSComment: View {
                         .frame(maxWidth: .infinity)
                         .frame(maxHeight: 200)
                         .clipped()
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .padding(.top, 4)
+                        .clipShape(RoundedRectangle(cornerRadius: CornerRadius.large))
+                        .padding(.top, Spacing.xxs)
                 }
                 
                 // Actions
-                HStack(spacing: 16) {
+                HStack(spacing: Spacing.md) {
                     // Like button
                     Button(action: { onLike?() }) {
-                        HStack(spacing: 4) {
+                        HStack(spacing: Spacing.xxs) {
                             Image(systemName: isLiked ? "heart.fill" : "heart")
-                                .font(.system(size: 14))
+                                .font(.system(size: IconSize.small))
                                 .foregroundColor(isLiked ? Colors.negative : Colors.iconSecondary)
 
                             if likeCount > 0 {
@@ -156,9 +157,9 @@ public struct PDSComment: View {
                     
                     // Reply button
                     Button(action: { onReply?() }) {
-                        HStack(spacing: 4) {
+                        HStack(spacing: Spacing.xxs) {
                             Image(systemName: "arrowshape.turn.up.left")
-                                .font(.system(size: 14))
+                                .font(.system(size: IconSize.small))
                                 .foregroundColor(Colors.iconSecondary)
                             
                             Text("Reply")
@@ -170,7 +171,7 @@ public struct PDSComment: View {
                     
                     Spacer()
                 }
-                .padding(.top, 4)
+                .padding(.top, Spacing.xxs)
             }
         }
         .pdsTextPadding(.compact)

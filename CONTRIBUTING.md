@@ -25,6 +25,7 @@ Every component, new or changed, should ship with:
 - **Reduce Motion.** Looping or decorative animation must honor the setting.
 - **A gallery entry.** Add or update the component's detail view in the example app so every variant and state is visible.
 - **A snapshot test.** See Testing above.
+- **A reference page.** Add or update `Sources/Prism/Prism.docc/<Name>.md`, following the Button page, and link it from `Prism.md`. State known gaps plainly.
 - **A public API.** Mark the type, its initializer, and anything a caller sets as `public`.
 
 ## Conventions

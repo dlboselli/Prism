@@ -20,18 +20,37 @@ import SwiftUI
 public struct Spacing {
     
     // MARK: - Base Scale
-    
+    //
+    // Half steps sit between two base steps. Each is named for the
+    // smaller neighbor with a `Plus` suffix, so `xsPlus` is the step
+    // between `xs` and `sm`.
+
+    /// 2pt - Hairline gaps between tightly grouped elements
+    public static let xxxs: CGFloat = 2
+
     /// 4pt - Extra extra small spacing
     public static let xxs: CGFloat = 4
-    
+
+    /// 6pt - Half step between xxs and xs
+    public static let xxsPlus: CGFloat = 6
+
     /// 8pt - Extra small spacing
     public static let xs: CGFloat = 8
-    
+
+    /// 10pt - Half step between xs and sm
+    public static let xsPlus: CGFloat = 10
+
     /// 12pt - Small spacing
     public static let sm: CGFloat = 12
-    
+
+    /// 14pt - Half step between sm and md
+    public static let smPlus: CGFloat = 14
+
     /// 16pt - Medium spacing (default)
     public static let md: CGFloat = 16
+
+    /// 20pt - Half step between md and lg
+    public static let mdPlus: CGFloat = 20
     
     /// 24pt - Large spacing
     public static let lg: CGFloat = 24
