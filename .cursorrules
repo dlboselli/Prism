@@ -1,0 +1,116 @@
+# Prism: notes for AI coding tools
+
+Prism is an open-source SwiftUI design system. It ships as a Swift package with a token layer and 35 components, plus an example app that shows every component in a gallery. These notes describe how the code is organized and the conventions a change should follow. CONTRIBUTING.md holds the same bar for human contributors.
+
+## Requirements
+
+- Xcode 26 or later
+- iOS 18.5 or later
+- Swift 6 toolchain, built in the Swift 5 language mode
+
+The package has no dependencies. Do not add one without asking.
+
+## Layout
+
+```
+Package.swift
+Sources/Prism/
+  Tokens/        Colors, Typography, Spacing, Shape, Shadow, Motion
+  Components/    One file per component, named PDS<Name>.swift
+  Resources/     The Inter font files
+  Prism.docc/    Package documentation
+Tests/PrismTests/  Snapshot tests and their reference images
+Example/           The example app, which depends on the package
+```
+
+Library code lives in `Sources/Prism` and never imports anything from `Example`. Sample content and screens live in `Example/PrismExample`.
+
+## Tokens
+
+Every visual value comes from a token. Do not write a literal color, font, spacing value, corner radius, shadow, or animation in a component or a screen.
+
+```swift
+VStack(alignment: .leading, spacing: Spacing.xs) {
+    Text(title)
+        .typography(Typography.headline3Emphasized)
+        .foregroundColor(Colors.textPrimary)
+
+    Text(message)
+        .typography(Typography.body3)
+        .foregroundColor(Colors.textSecondary)
+}
+.padding(Spacing.cardPadding)
+.background(Colors.backgroundCard)
+.clipShape(RoundedRectangle(cornerRadius: CornerRadius.card))
+.shadow(Shadows.raised)
+```
+
+- **Color.** Use the semantic tokens in `Colors`, such as `Colors.textPrimary`, `Colors.backgroundCard`, and `Colors.accent`. Each one already carries a light and a dark value. Reach for a raw scale step only when defining a new semantic token.
+- **Type.** Apply a `Typography` style with `.typography(_:)`. Styles are anchored to system text styles and scale with Dynamic Type. Do not set a font size or add tracking by hand.
+- **Spacing.** Use `Spacing`. Prefer a semantic step such as `Spacing.pagePadding`, `Spacing.cardPadding`, or `Spacing.stackGap` over a raw one.
+- **Shape.** Use `CornerRadius`, and prefer a semantic radius such as `CornerRadius.card` or `CornerRadius.button`.
+- **Elevation.** Use `Shadows` with the `.shadow(_:)` overload that takes a Prism style.
+- **Motion.** Use `Motion`, for example `withAnimation(Motion.spring)`.
+
+If a value you need has no token, add the token first and say so in the change.
+
+## Components
+
+- One component per file, with the `PDS` prefix on every public type.
+- Start the file with a header comment that says what the component is and shows a usage example.
+- Mark the API `public`, including an explicit `public init`. Keep helpers `private`.
+- Do not bake outer horizontal padding into a component. The parent controls alignment.
+- Wrap a system control when one exists instead of rebuilding it.
+- Keep components free of the example app's data models. Take plain values such as `String`, `Int`, and closures.
+- End the file with a `PDS<Name>Preview` view and a `#Preview` that shows it. The snapshot tests render that same view.
+
+## State
+
+Use the Observation framework.
+
+- `@State` for state a view owns, including an `@Observable` model the view creates.
+- `@Binding` for a value the parent owns.
+- `@Observable` on a class that several views read. Pass it as a plain property, or with `@Bindable` when a view needs bindings into it.
+- `@Environment` for values and `@Observable` models shared down the tree.
+
+Do not add `ObservableObject`, `@Published`, `@StateObject`, `@ObservedObject`, or `@EnvironmentObject`.
+
+Use `NavigationStack` with typed `navigationDestination(for:)` routes.
+
+## Accessibility
+
+Every component must hold up in all of these:
+
+- **Both appearances.** Check light and dark.
+- **Dynamic Type.** Let text wrap and containers grow. Use minimum heights, not fixed ones.
+- **VoiceOver.** Label icon-only controls, combine composite views into sensible elements, hide decorative images, and add the selected trait to selected items.
+- **Reduce Motion.** Looping or decorative animation must stop when it is on.
+
+## Tests
+
+Each component has a snapshot test in `Tests/PrismTests/ComponentSnapshotTests.swift` that renders its preview in light and dark and compares it with a reference image.
+
+```bash
+xcodebuild test -scheme Prism -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
+A new component needs a new test. The first run records its reference images and fails once so the images get reviewed. After an intended visual change, record again:
+
+```bash
+TEST_RUNNER_PRISM_RECORD_SNAPSHOTS=1 xcodebuild test -scheme Prism -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
+## Example app
+
+Open `Example/PrismExample.xcodeproj` and run the `PrismExample` scheme.
+
+- Add a gallery entry in `Example/PrismExample/Tabs` for every new or changed component, showing each variant and state.
+- Sample content belongs in `Example/PrismExample/Data`.
+- A switch that changes how a prototype screen behaves goes in Prototype Settings, backed by `@AppStorage` with a key defined in `PrototypeSettings`.
+
+## Before finishing a change
+
+1. The package builds with no warnings.
+2. The tests pass.
+3. The example app builds and the affected screens look right in light and dark.
+4. CHANGELOG.md has a line for anything a user of the package would notice.

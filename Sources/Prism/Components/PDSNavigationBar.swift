@@ -1,0 +1,751 @@
+import SwiftUI
+
+// MARK: - Badge Configuration
+
+/// Badge configuration for navigation actions
+public enum PDSTabBadge {
+    case dot                    // Simple notification dot
+    case count(Int)             // Numeric badge
+    case text(String)           // Text badge (e.g., "NEW")
+    
+    public var displayText: String? {
+        switch self {
+        case .dot: return nil
+        case .count(let value): return value > 99 ? "99+" : "\(value)"
+        case .text(let text): return text
+        }
+    }
+}
+
+// MARK: - Navigation Bar Style
+
+/// Visual style variants for the navigation bar
+public enum PDSNavigationBarStyle {
+    case standard       // Solid background
+    case transparent    // Transparent with optional blur
+    case large          // Large title style
+}
+
+// MARK: - Navigation Bar Context
+
+/// Context for navigation bar colors
+public enum PDSNavigationBarContext {
+    case surface        // Standard surface background
+    case onImage        // Over images/video content
+    case onEmphasis        // Over colored backgrounds
+}
+
+// MARK: - Navigation Action
+
+/// Represents a navigation bar action button
+public struct PDSNavigationAction: Identifiable {
+    public let id: String
+    public let icon: String
+    public var badge: PDSTabBadge? = nil
+    public var accessibilityLabel: String
+    public var action: () -> Void
+    
+    public init(
+        id: String = UUID().uuidString,
+        icon: String,
+        badge: PDSTabBadge? = nil,
+        accessibilityLabel: String? = nil,
+        action: @escaping () -> Void
+    ) {
+        self.id = id
+        self.icon = icon
+        self.badge = badge
+        self.accessibilityLabel = accessibilityLabel ?? icon
+        self.action = action
+    }
+}
+
+// MARK: - Navigation Bar
+
+/// PDS Navigation Bar with full SF Symbol support
+public struct PDSNavigationBar<TitleContent: View, LeadingContent: View, TrailingContent: View>: View {
+    public var style: PDSNavigationBarStyle = .standard
+    public var context: PDSNavigationBarContext = .surface
+    public var showDivider: Bool = true
+    
+    @ViewBuilder public var title: () -> TitleContent
+    @ViewBuilder public var leading: () -> LeadingContent
+    @ViewBuilder public var trailing: () -> TrailingContent
+
+    public init(
+        style: PDSNavigationBarStyle = .standard,
+        context: PDSNavigationBarContext = .surface,
+        showDivider: Bool = true,
+        @ViewBuilder title: @escaping () -> TitleContent,
+        @ViewBuilder leading: @escaping () -> LeadingContent,
+        @ViewBuilder trailing: @escaping () -> TrailingContent
+    ) {
+        self.style = style
+        self.context = context
+        self.showDivider = showDivider
+        self.title = title
+        self.leading = leading
+        self.trailing = trailing
+    }
+    
+    public var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                // Leading content
+                HStack(spacing: 4) {
+                    leading()
+                }
+                .frame(minWidth: 44, alignment: .leading)
+                
+                Spacer()
+                
+                // Title
+                title()
+                    .foregroundStyle(titleColor)
+                
+                Spacer()
+                
+                // Trailing content
+                HStack(spacing: 4) {
+                    trailing()
+                }
+                .frame(minWidth: 44, alignment: .trailing)
+            }
+            .frame(height: style == .large ? 96 : 44)
+            .padding(.horizontal, 16)
+            .background(backgroundColor)
+            
+            if showDivider && style == .standard {
+                Rectangle()
+                    .fill(Colors.separator)
+                    .frame(height: 1)
+            }
+        }
+    }
+    
+    private var titleColor: Color {
+        switch context {
+        case .surface:
+            return Colors.textPrimary
+        case .onImage:
+            return Colors.textPrimaryOnImage
+        case .onEmphasis:
+            return Colors.textPrimaryOnEmphasis
+        }
+    }
+    
+    private var backgroundColor: some ShapeStyle {
+        switch (style, context) {
+        case (.standard, _):
+            return AnyShapeStyle(Colors.backgroundNavBar)
+        case (.transparent, .surface):
+            return AnyShapeStyle(Color.clear)
+        case (.transparent, .onImage), (.transparent, .onEmphasis):
+            return AnyShapeStyle(Color.clear)
+        case (.large, _):
+            return AnyShapeStyle(Colors.backgroundNavBar)
+        }
+    }
+}
+
+// MARK: - Simple Navigation Bar
+
+/// Simplified navigation bar with string title
+public struct PDSSimpleNavigationBar: View {
+    public let title: String
+    public var subtitle: String? = nil
+    public var style: PDSNavigationBarStyle = .standard
+    public var context: PDSNavigationBarContext = .surface
+    public var showBackButton: Bool = true
+    public var leadingActions: [PDSNavigationAction] = []
+    public var trailingActions: [PDSNavigationAction] = []
+    public var onBack: (() -> Void)? = nil
+
+    public init(
+        title: String,
+        subtitle: String? = nil,
+        style: PDSNavigationBarStyle = .standard,
+        context: PDSNavigationBarContext = .surface,
+        showBackButton: Bool = true,
+        leadingActions: [PDSNavigationAction] = [],
+        trailingActions: [PDSNavigationAction] = [],
+        onBack: (() -> Void)? = nil
+    ) {
+        self.title = title
+        self.subtitle = subtitle
+        self.style = style
+        self.context = context
+        self.showBackButton = showBackButton
+        self.leadingActions = leadingActions
+        self.trailingActions = trailingActions
+        self.onBack = onBack
+    }
+    
+    public var body: some View {
+        PDSNavigationBar(
+            style: style,
+            context: context,
+            title: {
+                VStack(spacing: 2) {
+                    Text(title)
+                        .typography(style == .large ? Typography.headline2 : Typography.headline4Emphasized)
+                        .lineLimit(1)
+                    
+                    if let subtitle = subtitle {
+                        Text(subtitle)
+                            .typography(Typography.caption1)
+                            .foregroundStyle(subtitleColor)
+                            .lineLimit(1)
+                    }
+                }
+            },
+            leading: {
+                if showBackButton {
+                    NavBarIconButton(
+                        icon: "chevron.left",
+                        context: context,
+                        accessibilityLabel: "Back",
+                        action: { onBack?() }
+                    )
+                }
+                
+                ForEach(leadingActions) { action in
+                    NavBarIconButton(
+                        icon: action.icon,
+                        badge: action.badge,
+                        context: context,
+                        accessibilityLabel: action.accessibilityLabel,
+                        action: action.action
+                    )
+                }
+            },
+            trailing: {
+                ForEach(trailingActions) { action in
+                    NavBarIconButton(
+                        icon: action.icon,
+                        badge: action.badge,
+                        context: context,
+                        accessibilityLabel: action.accessibilityLabel,
+                        action: action.action
+                    )
+                }
+            }
+        )
+    }
+    
+    private var subtitleColor: Color {
+        switch context {
+        case .surface:
+            return Colors.textSecondary
+        case .onImage:
+            return Colors.textSecondaryOnImage
+        case .onEmphasis:
+            return Colors.textSecondaryOnEmphasis
+        }
+    }
+}
+
+// MARK: - Navigation Bar Icon Button
+
+/// Icon button optimized for navigation bar use
+public struct NavBarIconButton: View {
+    public let icon: String
+    public var badge: PDSTabBadge? = nil
+    public var context: PDSNavigationBarContext = .surface
+    public var accessibilityLabel: String
+    public var action: () -> Void
+
+    public init(
+        icon: String,
+        badge: PDSTabBadge? = nil,
+        context: PDSNavigationBarContext = .surface,
+        accessibilityLabel: String,
+        action: @escaping () -> Void
+    ) {
+        self.icon = icon
+        self.badge = badge
+        self.context = context
+        self.accessibilityLabel = accessibilityLabel
+        self.action = action
+    }
+    
+    @State private var animationTrigger = false
+    
+    public var body: some View {
+        Button {
+            animationTrigger.toggle()
+            action()
+        } label: {
+            ZStack(alignment: .topTrailing) {
+                Image(systemName: icon)
+                    .font(.system(size: 20, weight: .medium))
+                    .foregroundStyle(iconColor)
+                    .symbolEffect(.bounce, value: animationTrigger)
+                    .frame(width: 44, height: 44)
+                
+                // Badge
+                if let badge = badge {
+                    badgeView(for: badge)
+                        .offset(x: 8, y: 4)
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(accessibilityLabel)
+    }
+    
+    private var iconColor: Color {
+        switch context {
+        case .surface:
+            return Colors.iconPrimary
+        case .onImage:
+            return Colors.iconPrimaryOnImage
+        case .onEmphasis:
+            return Colors.iconPrimaryOnEmphasis
+        }
+    }
+    
+    @ViewBuilder
+    private func badgeView(for badge: PDSTabBadge) -> some View {
+        switch badge {
+        case .dot:
+            Circle()
+                .fill(Colors.negative)
+                .frame(width: 8, height: 8)
+        case .count(let value) where value > 0:
+            Text(badge.displayText ?? "")
+                .font(.system(size: 10, weight: .bold))
+                .foregroundColor(.white)
+                .padding(.horizontal, 4)
+                .padding(.vertical, 2)
+                .background(
+                    Capsule()
+                        .fill(Colors.negative)
+                )
+                .fixedSize()
+        default:
+            EmptyView()
+        }
+    }
+}
+
+// MARK: - Search Navigation Bar
+
+/// Navigation bar with integrated search field
+public struct PDSSearchNavigationBar: View {
+    @Binding public var searchText: String
+    public var placeholder: String = "Search"
+    public var context: PDSNavigationBarContext = .surface
+    public var showCancelButton: Bool = true
+    public var leadingActions: [PDSNavigationAction] = []
+    public var trailingActions: [PDSNavigationAction] = []
+    public var onCancel: (() -> Void)? = nil
+    public var onSubmit: (() -> Void)? = nil
+    
+    @FocusState private var isSearchFocused: Bool
+
+    public init(
+        searchText: Binding<String>,
+        placeholder: String = "Search",
+        context: PDSNavigationBarContext = .surface,
+        showCancelButton: Bool = true,
+        leadingActions: [PDSNavigationAction] = [],
+        trailingActions: [PDSNavigationAction] = [],
+        onCancel: (() -> Void)? = nil,
+        onSubmit: (() -> Void)? = nil
+    ) {
+        self._searchText = searchText
+        self.placeholder = placeholder
+        self.context = context
+        self.showCancelButton = showCancelButton
+        self.leadingActions = leadingActions
+        self.trailingActions = trailingActions
+        self.onCancel = onCancel
+        self.onSubmit = onSubmit
+    }
+    
+    public var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                // Leading actions
+                ForEach(leadingActions) { action in
+                    NavBarIconButton(
+                        icon: action.icon,
+                        badge: action.badge,
+                        context: context,
+                        accessibilityLabel: action.accessibilityLabel,
+                        action: action.action
+                    )
+                }
+                
+                // Search field
+                HStack(spacing: 8) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 16, weight: .medium))
+                        .foregroundStyle(Colors.iconSecondary)
+                    
+                    TextField(placeholder, text: $searchText)
+                        .typography(Typography.body2)
+                        .foregroundStyle(Colors.textPrimary)
+                        .focused($isSearchFocused)
+                        .submitLabel(.search)
+                        .onSubmit {
+                            onSubmit?()
+                        }
+                    
+                    if !searchText.isEmpty {
+                        Button {
+                            searchText = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 16))
+                                .foregroundStyle(Colors.iconSecondary)
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(
+                    Capsule()
+                        .fill(Colors.backgroundSubtle)
+                )
+                
+                // Trailing actions or Cancel
+                if showCancelButton && isSearchFocused {
+                    Button("Cancel") {
+                        isSearchFocused = false
+                        searchText = ""
+                        onCancel?()
+                    }
+                    .typography(Typography.button2)
+                    .foregroundStyle(Colors.textAccent)
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                } else {
+                    ForEach(trailingActions) { action in
+                        NavBarIconButton(
+                            icon: action.icon,
+                            badge: action.badge,
+                            context: context,
+                            accessibilityLabel: action.accessibilityLabel,
+                            action: action.action
+                        )
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .frame(height: 52)
+            .background(Colors.backgroundNavBar)
+            .animation(.easeInOut(duration: 0.2), value: isSearchFocused)
+            
+            Rectangle()
+                .fill(Colors.separator)
+                .frame(height: 1)
+        }
+    }
+}
+
+// MARK: - Profile Navigation Bar
+
+/// Navigation bar with profile avatar and title
+public struct PDSProfileNavigationBar: View {
+    public let title: String
+    public var subtitle: String? = nil
+    public var avatarImage: Image? = nil
+    public var showBackButton: Bool = true
+    public var trailingActions: [PDSNavigationAction] = []
+    public var onBack: (() -> Void)? = nil
+    public var onAvatarTap: (() -> Void)? = nil
+
+    public init(
+        title: String,
+        subtitle: String? = nil,
+        avatarImage: Image? = nil,
+        showBackButton: Bool = true,
+        trailingActions: [PDSNavigationAction] = [],
+        onBack: (() -> Void)? = nil,
+        onAvatarTap: (() -> Void)? = nil
+    ) {
+        self.title = title
+        self.subtitle = subtitle
+        self.avatarImage = avatarImage
+        self.showBackButton = showBackButton
+        self.trailingActions = trailingActions
+        self.onBack = onBack
+        self.onAvatarTap = onAvatarTap
+    }
+    
+    public var body: some View {
+        PDSNavigationBar(
+            style: .standard,
+            context: .surface,
+            title: {
+                Button {
+                    onAvatarTap?()
+                } label: {
+                    HStack(spacing: 12) {
+                        // Avatar
+                        Group {
+                            if let image = avatarImage {
+                                image
+                                    .resizable()
+                                    .scaledToFill()
+                            } else {
+                                Image(systemName: "person.circle.fill")
+                                    .resizable()
+                                    .foregroundStyle(Colors.iconSecondary)
+                            }
+                        }
+                        .frame(width: 32, height: 32)
+                        .clipShape(Circle())
+                        
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(title)
+                                .typography(PDSTextScale.content.headline)
+                                .foregroundStyle(Colors.textPrimary)
+                            
+                            if let subtitle = subtitle {
+                                Text(subtitle)
+                                    .typography(Typography.caption2)
+                                    .foregroundStyle(Colors.textSecondary)
+                            }
+                        }
+                        
+                        Image(systemName: "chevron.down")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Colors.iconSecondary)
+                    }
+                }
+                .buttonStyle(.plain)
+            },
+            leading: {
+                if showBackButton {
+                    NavBarIconButton(
+                        icon: "chevron.left",
+                        accessibilityLabel: "Back",
+                        action: { onBack?() }
+                    )
+                }
+            },
+            trailing: {
+                ForEach(trailingActions) { action in
+                    NavBarIconButton(
+                        icon: action.icon,
+                        badge: action.badge,
+                        accessibilityLabel: action.accessibilityLabel,
+                        action: action.action
+                    )
+                }
+            }
+        )
+    }
+}
+
+// MARK: - View Extension
+
+extension View {
+    /// Applies a PDS navigation bar at the top of the view
+    public func pdsNavigationBar(
+        title: String,
+        subtitle: String? = nil,
+        style: PDSNavigationBarStyle = .standard,
+        showBackButton: Bool = true,
+        leadingActions: [PDSNavigationAction] = [],
+        trailingActions: [PDSNavigationAction] = [],
+        onBack: (() -> Void)? = nil
+    ) -> some View {
+        VStack(spacing: 0) {
+            PDSSimpleNavigationBar(
+                title: title,
+                subtitle: subtitle,
+                style: style,
+                showBackButton: showBackButton,
+                leadingActions: leadingActions,
+                trailingActions: trailingActions,
+                onBack: onBack
+            )
+            
+            self
+        }
+    }
+}
+
+// MARK: - Preview
+
+/// Preview content, also rendered by the snapshot tests.
+struct PDSNavigationBarPreview: View {
+    var body: some View {
+        NavigationBarPreview()
+    }
+}
+
+#Preview("Navigation Bar Variants") {
+    PDSNavigationBarPreview()
+}
+
+struct NavigationBarPreview: View {
+    @State private var searchText = ""
+    
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 32) {
+                // Standard Navigation Bar
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Standard")
+                        .typography(Typography.headline4Emphasized)
+                        .foregroundColor(Colors.textPrimary)
+                        .padding(.horizontal, 24)
+                    
+                    PDSSimpleNavigationBar(
+                        title: "Messages",
+                        trailingActions: [
+                            PDSNavigationAction(icon: "square.and.pencil", accessibilityLabel: "Compose") {},
+                            PDSNavigationAction(icon: "ellipsis", accessibilityLabel: "More") {}
+                        ]
+                    )
+                }
+                
+                // With Subtitle
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("With Subtitle")
+                        .typography(Typography.headline4Emphasized)
+                        .foregroundColor(Colors.textPrimary)
+                        .padding(.horizontal, 24)
+                    
+                    PDSSimpleNavigationBar(
+                        title: "Settings",
+                        subtitle: "Account & Privacy",
+                        trailingActions: [
+                            PDSNavigationAction(icon: "questionmark.circle", accessibilityLabel: "Help") {}
+                        ]
+                    )
+                }
+                
+                // With Badges
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("With Badges")
+                        .typography(Typography.headline4Emphasized)
+                        .foregroundColor(Colors.textPrimary)
+                        .padding(.horizontal, 24)
+                    
+                    PDSSimpleNavigationBar(
+                        title: "Home",
+                        showBackButton: false,
+                        trailingActions: [
+                            PDSNavigationAction(icon: "bell", badge: .count(5), accessibilityLabel: "Notifications") {},
+                            PDSNavigationAction(icon: "message", badge: .dot, accessibilityLabel: "Messages") {}
+                        ]
+                    )
+                }
+                
+                // Search Navigation Bar
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Search Bar")
+                        .typography(Typography.headline4Emphasized)
+                        .foregroundColor(Colors.textPrimary)
+                        .padding(.horizontal, 24)
+                    
+                    PDSSearchNavigationBar(
+                        searchText: $searchText,
+                        placeholder: "Search messages..."
+                    )
+                }
+                
+                // Profile Navigation Bar
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Profile Header")
+                        .typography(Typography.headline4Emphasized)
+                        .foregroundColor(Colors.textPrimary)
+                        .padding(.horizontal, 24)
+                    
+                    PDSProfileNavigationBar(
+                        title: "Jane Doe",
+                        subtitle: "Online",
+                        showBackButton: true,
+                        trailingActions: [
+                            PDSNavigationAction(icon: "phone", accessibilityLabel: "Call") {},
+                            PDSNavigationAction(icon: "video", accessibilityLabel: "Video") {},
+                            PDSNavigationAction(icon: "info.circle", accessibilityLabel: "Info") {}
+                        ]
+                    )
+                }
+                
+                // On Image Context
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("On Image")
+                        .typography(Typography.headline4Emphasized)
+                        .foregroundColor(Colors.textPrimary)
+                        .padding(.horizontal, 24)
+                    
+                    ZStack(alignment: .top) {
+                        LinearGradient(
+                            colors: [Colors.gray700, Colors.gray400],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                        .frame(height: 120)
+                        
+                        PDSSimpleNavigationBar(
+                            title: "Photo",
+                            style: .transparent,
+                            context: .onImage,
+                            trailingActions: [
+                                PDSNavigationAction(icon: "square.and.arrow.up", accessibilityLabel: "Share") {},
+                                PDSNavigationAction(icon: "trash", accessibilityLabel: "Delete") {}
+                            ]
+                        )
+                    }
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                    .padding(.horizontal, 24)
+                }
+                
+                // Common Icon Examples
+                VStack(alignment: .leading, spacing: 16) {
+                    Text("Common Nav Icons")
+                        .typography(Typography.headline4Emphasized)
+                        .foregroundColor(Colors.textPrimary)
+                        .padding(.horizontal, 24)
+                    
+                    LazyVGrid(columns: [
+                        GridItem(.flexible()),
+                        GridItem(.flexible()),
+                        GridItem(.flexible()),
+                        GridItem(.flexible()),
+                        GridItem(.flexible())
+                    ], spacing: 16) {
+                        ForEach([
+                            ("chevron.left", "Back"),
+                            ("xmark", "Close"),
+                            ("ellipsis", "More"),
+                            ("gear", "Settings"),
+                            ("bell", "Alerts"),
+                            ("magnifyingglass", "Search"),
+                            ("plus", "Add"),
+                            ("square.and.pencil", "Edit"),
+                            ("square.and.arrow.up", "Share"),
+                            ("trash", "Delete")
+                        ], id: \.0) { icon, label in
+                            VStack(spacing: 8) {
+                                Image(systemName: icon)
+                                    .font(.system(size: 20, weight: .medium))
+                                    .foregroundStyle(Colors.iconPrimary)
+                                    .frame(width: 44, height: 44)
+                                    .background(
+                                        Circle()
+                                            .fill(Colors.backgroundSubtle)
+                                    )
+                                
+                                Text(label)
+                                    .typography(Typography.caption2)
+                                    .foregroundColor(Colors.textSecondary)
+                            }
+                        }
+                    }
+                    .padding(.horizontal, 24)
+                }
+            }
+            .padding(.vertical, 24)
+        }
+        .background(Colors.backgroundSurface)
+    }
+}
