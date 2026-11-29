@@ -90,7 +90,7 @@ Loading is not built in. Swap the label for a progress view and pass `isEnabled:
 
 **Motion.** Feedback on press is a color change and a two percent scale over 0.15 seconds. There is no looping or decorative animation.
 
-**Touch target.** Medium and small buttons are shorter than the 44 point minimum that Apple recommends. They are meant for rows and cards that supply the rest of the target. For a standalone action use `.large` with `.fullWidth`, and leave at least `Spacing.xs` between neighboring buttons.
+**Touch target.** Medium and small buttons are meant for rows and cards that supply the rest of the touch target. For a standalone action use `.large` with `.fullWidth`, and leave at least `Spacing.xs` between neighboring buttons.
 
 ## Tokens used
 

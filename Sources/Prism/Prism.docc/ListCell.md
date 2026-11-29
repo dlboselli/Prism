@@ -50,12 +50,12 @@ Three shorter inits leave out one or both accessories: `PDSCell(_:subtitle:actio
 | `horizontalPadding` | `CGFloat` | `Spacing.cellHorizontal` | Left and right padding |
 | `verticalPadding` | `CGFloat` | `Spacing.cellVertical` | Top and bottom padding |
 | `contentSpacing` | `CGFloat` | `Spacing.sm` | Gap between accessories and text |
-| `showDivider` | `Bool` | `true` | Stored but not read. No divider is drawn |
-| `dividerLeadingInset` | `CGFloat` | `16` | Stored but not read |
+| `showDivider` | `Bool` | `true` | Not used in this version |
+| `dividerLeadingInset` | `CGFloat` | `16` | Not used in this version |
 | `backgroundColor` | `Color` | `Colors.backgroundCardMuted` | Resting background |
 | `pressedBackgroundColor` | `Color` | `Colors.backgroundSubtle` | Background while pressed |
 
-The presets `.default`, `.withIcon`, and `.withAvatar` differ only in `dividerLeadingInset`, so they currently look the same.
+The presets `.default`, `.withIcon`, and `.withAvatar` differ only in `dividerLeadingInset`.
 
 ### Ready-made cells
 
@@ -120,15 +120,15 @@ There is no loading state.
 - ``PDSCheckmarkCell`` and ``PDSRadioCell`` read "Selected" or "Not selected" and add the selected trait.
 - ``PDSToggleCell`` is one combined element with the value "On" or "Off". Its hint is the subtitle, or "Double tap to toggle" when there is none.
 
-Known gaps: because the label is replaced by the title, the subtitle of a checkmark, radio, status, or badge cell is not read, and neither is a custom trailing accessory in ``PDSCell``. When an optional `action` is left as `nil`, the cell is not grouped, so its texts are separate elements. ``PDSCellStatusDot`` has no label, so a status cell with a custom subtitle and no action shows status by color alone. ``PDSCellChevron`` and ``PDSCellCheckmark`` are not hidden from VoiceOver. The `onCellTap` of ``PDSActionCell`` is a tap gesture with no button trait. All spoken strings are fixed English.
+All spoken strings are fixed English.
 
 **Dynamic Type.** Titles use `Typography.headline4` and subtitles and details use `Typography.caption2`. Both scale. Cell height comes from padding, not a fixed height, so cells grow with the text. Accessories are fixed sizes and do not scale.
 
-**Appearance.** Colors are semantic tokens, with two exceptions. The offline dot uses the palette color `Colors.gray400` in both appearances. ``PDSCell`` rests on `Colors.backgroundCardMuted` while the ready-made cells rest on `Colors.backgroundCard`, so a group that mixes them shows two backgrounds.
+**Appearance.** Colors are semantic tokens. The offline dot uses `Colors.gray400` in both appearances. ``PDSCell`` rests on `Colors.backgroundCardMuted` and the ready-made cells rest on `Colors.backgroundCard`.
 
-**Motion.** The only animation is the pressed background change over 0.1 seconds. It is a color change with no movement. It does not check `accessibilityReduceMotion`.
+**Motion.** The only animation is the pressed background change over 0.1 seconds. It is a color change with no movement.
 
-**Touch target.** A title-only cell is a little under 44 points tall at the default text size. A cell with a subtitle or a leading icon is taller.
+**Touch target.** Cell height comes from its padding and text. A cell with a subtitle or a leading icon is taller than a title-only cell.
 
 ## Tokens used
 

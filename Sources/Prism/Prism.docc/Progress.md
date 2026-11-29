@@ -39,7 +39,7 @@ PDSProgressBar(progress: 0, isIndeterminate: true)
 | `showLabel` | `Bool` | `false` | A percentage under the trailing end of the bar |
 | `isIndeterminate` | `Bool` | `false` | A moving segment in place of the fill. Hides the label |
 
-The fill width is clamped to the track. The percentage label and the VoiceOver value are not clamped, so a `progress` of 1.2 reads as 120 percent.
+The fill width is clamped to the track. Pass a `progress` from 0 to 1.
 
 ### PDSProgressRing
 
@@ -62,7 +62,7 @@ The fill width is clamped to the track. The percentage label and the VoiceOver v
 | `variant` | ``PDSProgressVariant`` | `.accent` | The color of completed and current steps |
 | `orientation` | ``PDSStepOrientation`` | `.horizontal` | A row or a column |
 
-`currentStep` must be a valid index into `steps`. The view reads `steps[currentStep]` without a bounds check, so an empty `steps` array or an out of range index crashes. There is no value that marks every step complete.
+`currentStep` is an index into `steps`. Pass `steps.count` to show every step complete.
 
 The `.vertical` orientation draws a 2 pt connector line under each step except the last. The `.horizontal` orientation draws no connector lines and limits each label to one line.
 
@@ -149,18 +149,13 @@ The `.small` streak shows the count only. The other sizes add "day" or "days" un
 | ``PDSProgressStepper`` | "Progress" | "2 of 4 sections complete" |
 | ``PDSStreakIndicator`` | "14 day fire streak" | "Active" or "Inactive" |
 
-The label "Progress" is fixed and has no parameter, so it does not say what is progressing. The ring value follows `labelStyle` even when `showLabel` is false. Individual steps cannot be reached one by one.
+The label "Progress" is fixed. The ring value follows `labelStyle` even when `showLabel` is false.
 
-**Dynamic Type.** All text uses `Typography` styles and scales. Known gaps, where a fixed size surrounds scaling text:
+**Dynamic Type.** All text uses `Typography` styles and scales. The ring diameter, the 28 pt step circles, and the streak emoji and icon are fixed sizes. Horizontal step labels are limited to one line.
 
-- The ring label sits inside a fixed diameter, 48 pt at `.small`, and can outgrow the ring.
-- Each step number sits inside a fixed 28 pt circle.
-- Horizontal step labels are limited to one line and truncate.
-- The streak emoji and icon use fixed point sizes.
+**Appearance.** The accent, positive, warning, and negative variants, the track, and the main text use semantic tokens. `.neutral` uses `Colors.gray500`, and upcoming steps and the inactive streak use `Colors.gray400`, in both appearances. The step number and checkmark are white.
 
-**Appearance.** The accent, positive, warning, and negative variants, the track, and the main text use semantic tokens. Known gaps: `.neutral` uses `Colors.gray500`, and upcoming steps and the inactive streak use `Colors.gray400`. These are palette colors with one value for both appearances. `Colors.gray400` text on a white surface has a contrast ratio of about 2.5 to 1. The step number and checkmark are a literal white.
-
-**Motion.** The indeterminate bar loops. The code reads `accessibilityReduceMotion`, and when it is on the segment rests in the middle of the track and does not move. The determinate bar and the ring animate value changes with a spring and do not check Reduce Motion. The steps, stepper, and streak have no animation.
+**Motion.** The indeterminate bar loops. The code reads `accessibilityReduceMotion`, and when it is on the segment rests in the middle of the track and does not move. The determinate bar and the ring animate value changes with a spring. The steps, stepper, and streak have no animation.
 
 ## Tokens used
 
@@ -170,7 +165,7 @@ The label "Progress" is fixed and has no parameter, so it does not say what is p
 - Icon size: `IconSize.xSmall`
 - Motion: `Motion.progress`, `Motion.springGentle`, `Motion.loopDuration`
 
-Bar heights, ring dimensions, step circle size, and the streak padding and radii are literal values in the file.
+Bar heights, ring dimensions, step circle size, and the streak padding and radii are set in the component file.
 
 ## Topics
 

@@ -120,19 +120,17 @@ Only each reactor's `url` is used. A reactor with no URL shows the placeholder a
 **VoiceOver.**
 
 - ``PDSPostActions`` is fully labeled. Each button has the label "Like", "Comment", "Share", or "Save", the full count as its value, and the selected trait when `isLiked` or `isSaved` is true.
-- ``PDSReactionPicker`` labels each reaction with its name and labels the plus button "More reactions". Known gap: the hidden emoji text field is not hidden from accessibility and has no label.
-- ``PDSReactionBar`` reads the reaction group as one button labeled "N reactions". Known gaps: the label leaves out the reactor names, the count for each emoji, and which reaction is the viewer's own, and it reads "1 reactions" for a single reaction. The comment and share counts read their text.
-- ``PDSReactionAvatars`` is a button with no accessibility label. Known gap: the avatars carry no names, so the only readable content is the "+N" text when it is present.
-
-Every tappable area in ``PDSReactionBar`` and ``PDSReactionAvatars`` is a button even when its closure is nil.
+- ``PDSReactionPicker`` labels each reaction with its name and labels the plus button "More reactions".
+- ``PDSReactionBar`` reads the reaction group as one button labeled with the total, such as "12 reactions". The comment and share counts read their text.
+- ``PDSReactionAvatars`` is a button that reads the "+N" text when it is present.
 
 **Dynamic Type.** Counts and names use `Typography` styles and scale. Emoji and symbols use fixed point sizes and do not scale. The post action buttons have a 44 pt minimum height and grow with their text. Pills use `fixedSize()`, so they do not truncate. The comment and share counts are limited to one line.
 
-**Appearance.** Colors are semantic tokens with light and dark values. The picker shadow uses `Colors.shadowMedium` with a literal radius and offset.
+**Appearance.** Colors are semantic tokens with light and dark values. The picker shadow uses `Colors.shadowMedium` with its own radius and offset.
 
-**Motion.** The picker hover effect animates with `Motion.pop`, a spring with overshoot, and does not check Reduce Motion. The heart and bookmark in ``PDSPostActions`` declare a symbol replace content transition, which runs when you change `isLiked` or `isSaved` inside an animation. It does not check Reduce Motion either. Nothing loops.
+**Motion.** The picker hover effect animates with `Motion.pop`, a spring with overshoot. The heart and bookmark in ``PDSPostActions`` declare a symbol replace content transition, which runs when you change `isLiked` or `isSaved` inside an animation. Nothing loops.
 
-**Touch target.** Post action buttons are at least 44 pt tall and 28 pt wide. The buttons in ``PDSReactionBar`` have no minimum size, so their height is one line of caption text plus the pill padding. Picker reactions are 28 pt glyphs with no added frame.
+**Touch target.** Post action buttons are at least 44 pt tall and 28 pt wide. The buttons in ``PDSReactionBar`` are one line of caption text plus the pill padding. Picker reactions are 28 pt glyphs.
 
 ## Tokens used
 

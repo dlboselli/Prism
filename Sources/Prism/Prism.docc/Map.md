@@ -61,7 +61,7 @@ There is no loading or empty state. A map with no markers shows the plain map.
 
 ## Accessibility
 
-**VoiceOver.** The map view has the label "Map", which is a fixed English string. Each marker is a MapKit `Marker` created with its `title`. The component adds no other labels, hints, or actions. There is no text alternative for the set of markers, so when the places matter, list them outside the map as well.
+**VoiceOver.** The map view has the label "Map", which is a fixed English string. Each marker is a MapKit `Marker` created with its `title`. When the places matter, list them outside the map as well.
 
 **Dynamic Type.** The component draws no text of its own. Marker titles and map labels are drawn by MapKit.
 

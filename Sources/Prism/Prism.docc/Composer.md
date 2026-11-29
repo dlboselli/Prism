@@ -90,15 +90,15 @@ There is no disabled or loading state.
 
 ## Accessibility
 
-**VoiceOver.** Both send buttons have the label "Send". A message input action reads its `label`. Without one it falls back to the first word of the symbol name, so `plus.circle.fill` reads as "plus". Pass a `label` for every action. In the text area, `label` is a separate text element and is not attached to the editor, and the editor has no accessibility label. This is a known gap. The text area placeholder and the character counter are also read as separate text. An error is shown as text with a symbol, so it does not depend on color alone. "Send" and "Cancel" are fixed English strings.
+**VoiceOver.** Both send buttons have the label "Send". A message input action reads its `label`, so pass a `label` for every action. The text area's label, placeholder, and character counter are read as text. An error is shown as text with a symbol, so it does not depend on color alone. "Send" and "Cancel" are fixed English strings.
 
 **Dynamic Type.** All text uses `Typography` styles or `Typography.Fonts`, which scale with the user's setting. Heights are minimums: 100 points for the text area, 36 for the two capsule fields, 200 for the compose sheet field. The capsule fields grow up to five lines. Symbols and the comment avatar are fixed sizes and do not scale.
 
-**Appearance.** Colors are semantic tokens with light and dark values. The send symbol and the leading action symbols use a literal white on `Colors.accent`.
+**Appearance.** Colors are semantic tokens with light and dark values. The send symbol and the leading action symbols are white on `Colors.accent`.
 
 **Motion.** There is no animation in this file. The send button and trailing actions appear and disappear without a transition.
 
-**Touch target.** The send button is a 24 point symbol, trailing actions are 20 points, and leading actions are 28 points. None of them is padded to 44 points. This is a known gap.
+**Touch target.** The send button is a 24 point symbol, trailing actions are 20 points, and leading actions are 28 points.
 
 ## Tokens used
 

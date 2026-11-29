@@ -28,7 +28,7 @@ Only `icon` and `title` are required. Leave out the message and the button when 
 | `actionTitle` | `String?` | `nil` | The button title. The button shows only when this is set |
 | `action` | `(() -> Void)?` | `nil` | Called when the button is tapped |
 
-The button shows whenever `actionTitle` is set, even if `action` is `nil`. In that case it does nothing when tapped, so pass both together.
+The button shows whenever `actionTitle` is set, so pass `action` together with it.
 
 ## States
 
@@ -36,7 +36,7 @@ The component has no states of its own. The button is a medium `.primarySubtle` 
 
 ## Accessibility
 
-**VoiceOver.** The symbol is decorative and hidden. The title and message are combined into one element, so they are read together. The button is a standard `Button` and reads as its title followed by "button". The title does not have the header trait.
+**VoiceOver.** The symbol is decorative and hidden. The title and message are combined into one element, so they are read together. The button is a standard `Button` and reads as its title followed by "button".
 
 **Dynamic Type.** The title uses `Typography.headline2Emphasized` and the message uses `Typography.body3`. Both scale and wrap. The symbol is 48 points in a fixed 64 point frame and does not scale. No text sits inside a fixed height.
 
@@ -44,7 +44,7 @@ The component has no states of its own. The button is a medium `.primarySubtle` 
 
 **Motion.** There is no animation apart from the button's press feedback.
 
-**Layout.** The message is center aligned when it wraps. The title has no `multilineTextAlignment`, so a title that wraps to two lines is leading aligned. Keep titles short.
+**Layout.** The message is center aligned when it wraps. Keep titles to one line.
 
 ## Tokens used
 

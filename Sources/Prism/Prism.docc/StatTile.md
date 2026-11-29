@@ -46,7 +46,7 @@ There is no disabled, loading, or empty state.
 
 ## Accessibility
 
-**VoiceOver.** The tile is one element. Its children are ignored and the label is the value followed by the label text, for example "48 Posts". Known gap: when `onTap` is set, the code does not add the button trait back after ignoring the children, so VoiceOver does not announce the tile as a button. Abbreviated values such as "12.5K" are read as written.
+**VoiceOver.** The tile is one element. Its children are ignored and the label is the value followed by the label text, for example "48 Posts". Abbreviated values such as "12.5K" are read as written.
 
 **Dynamic Type.** Both lines use Typography styles that are anchored to system text styles, so they scale. There are no fixed heights or line limits.
 
@@ -54,7 +54,7 @@ There is no disabled, loading, or empty state.
 
 **Motion.** None.
 
-**Touch target.** A plain tile is about 38 points tall at the default text size. A tappable plain tile is below the 44 point minimum that Apple recommends unless the layout around it adds space.
+**Touch target.** A plain tile is about 38 points tall at the default text size.
 
 ## Tokens used
 

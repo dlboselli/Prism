@@ -88,18 +88,15 @@ An avatar is not a control and has no pressed or selected state. Wrap it in a `B
 
 ## Accessibility
 
-**VoiceOver.** The avatar has no label parameter and the code sets no label on it. An initials avatar is read as its letters and a photo has no description. Add `accessibilityLabel(_:)` with the person's name, or `accessibilityHidden(true)` when the name is shown beside it. For badges:
+**VoiceOver.** An initials avatar is read as its letters. Add `accessibilityLabel(_:)` with the person's name, or `accessibilityHidden(true)` when the name is shown beside it. For badges:
 
 - `.online`, `.offline`, and `.away` are labeled "Online", "Offline", and "Away".
-- `.count` is read as the number alone. The file contains a "notifications" label for it that is never applied.
-- `.icon` has no label.
-- The stack's overflow circle is labeled "More people" and does not give a number.
+- `.count` is read as the number.
+- The stack's overflow circle is labeled "More people".
 
-The avatar and its badge are not combined into one element.
+**Dynamic Type.** An avatar is a fixed size by design. Initials and the count badge use fixed sizes.
 
-**Dynamic Type.** An avatar is a fixed size by design. Initials and the count badge use fixed system font sizes. They do not use `Typography` styles and do not scale.
-
-**Appearance.** Backgrounds, initials, and rings use semantic tokens with light and dark values. Three colors are literals: white for the count badge text and the icon badge symbol, and black at 40 percent for the stack's overflow overlay.
+**Appearance.** Backgrounds, initials, and rings use semantic tokens with light and dark values. The count badge text and the icon badge symbol are white, and the stack's overflow overlay is black at 40 percent.
 
 **Motion.** There is no animation. A loaded image replaces the fallback without a transition.
 

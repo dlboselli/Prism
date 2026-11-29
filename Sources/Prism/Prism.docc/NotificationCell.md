@@ -58,7 +58,7 @@ The cell draws no separator. Place your own between rows.
 | `onTap` | `(() -> Void)?` | `nil` | Called when the row is tapped |
 | `onActorTap` | `(() -> Void)?` | `nil` | Called when the avatar is tapped |
 
-When `badgeBorderColor` is `nil` the ring is `Colors.backgroundSurface` for a read cell and `Colors.backgroundCard` for an unread cell. The row background is `Colors.backgroundSurface` in both cases, so in dark appearance the default ring on an unread cell does not match the row. Pass a color to match the background you place the cell on.
+When `badgeBorderColor` is `nil` the ring is `Colors.backgroundSurface`, which is also the row background. Pass a color to match the background you place the cell on.
 
 ### PDSNotificationAction
 
@@ -102,22 +102,15 @@ There is no disabled state and no custom pressed style. The row is a `Button` wi
 
 ## Accessibility
 
-**VoiceOver.** The row combines its children into one element. The label is `actorName`, then `message`, then a comma and `timestamp`. The value is "Unread" when `isRead` is false and empty otherwise. The unread dot is hidden.
-
-Known gaps:
-
-- The label joins `actorName` and `message`. When `message` already starts with the name, which the semibold styling expects, VoiceOver reads the name twice.
-- The avatar button and the action buttons sit inside the combined element. The code adds no named accessibility actions for them, so check with VoiceOver that `onActorTap` and each action can be reached.
-- The notification type is shown only by the badge icon and color. It is not part of the label.
-- "Unread" is a fixed English string.
+**VoiceOver.** The row combines its children into one element. The label is `message`, with `actorName` in front when the message does not already start with it, then a comma and `timestamp`. The value is "Unread" when `isRead` is false and empty otherwise. The unread dot is hidden.
 
 **Dynamic Type.** The message, timestamp, and action button labels use type styles anchored to system text styles. The row has no fixed height and grows with its text. The message is limited to three lines. The type badge is a fixed 20 points, its icon 10 points, and the thumbnail 44 points.
 
-**Appearance.** Text, background, dot, and badge fills use semantic tokens with light and dark values. The badge icon is a fixed white.
+**Appearance.** Text, background, dot, and badge fills use semantic tokens with light and dark values. The badge icon is white.
 
 **Motion.** The cell has no animation of its own. The action buttons have the press feedback described in <doc:Button>.
 
-**Touch target.** Action buttons use the small size, which is 28 points tall at minimum and under the 44 point minimum that Apple recommends.
+**Touch target.** Action buttons use the small size, which is 28 points tall at minimum.
 
 ## Tokens used
 

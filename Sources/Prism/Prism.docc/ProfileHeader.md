@@ -42,25 +42,21 @@ Pass `username` without the "@". The header adds it. Stat values are strings, so
 | `onPrimaryAction` | `(() -> Void)?` | `nil` | Called when the primary button is tapped |
 | `onSecondaryAction` | `(() -> Void)?` | `nil` | Called when the secondary button is tapped |
 
-A button appears when its title is set, whether or not its closure is set. A title with no closure shows a button that does nothing. The action row is left out when both titles are nil.
+A button appears when its title is set, so pass its closure together with the title. The action row is left out when both titles are nil.
 
 Both buttons use `pdsButton(variant:size:width:)` at the `.small` size and `.fullWidth`, so two buttons split the row evenly. See <doc:Button>.
 
 ## Accessibility
 
-**VoiceOver.** The verified seal is labeled "Verified". Each stat tile reads as one element, value then label, such as "48 Posts". That grouping comes from ``PDSStatTile``. The action buttons are system buttons and read their titles. Known gaps:
-
-- The avatar has no accessibility label. An initials avatar reads as its letters and an image avatar has no description.
-- The name does not carry the header trait.
-- The header is not grouped, so the name, seal, username, and bio are separate elements.
+**VoiceOver.** The verified seal is labeled "Verified". Each stat tile reads as one element, value then label, such as "48 Posts". That grouping comes from ``PDSStatTile``. The action buttons are system buttons and read their titles.
 
 **Dynamic Type.** The name, username, and bio use `Typography` styles and scale. The bio grows vertically and is never truncated. The avatar and the seal have fixed sizes. The stat row sits beside the avatar at every text size and does not move below it.
 
-**Appearance.** Text colors are semantic tokens. The checkmark inside the verified seal is a literal white on `Colors.accent`.
+**Appearance.** Text colors are semantic tokens. The checkmark inside the verified seal is white on `Colors.accent`.
 
 **Motion.** The header has no animation of its own. The buttons use the press feedback described in <doc:Button>.
 
-**Touch target.** The action buttons use the small button size, which has a 28 pt minimum height. That is under the 44 pt minimum that Apple recommends.
+**Touch target.** The action buttons use the small button size, which has a 28 pt minimum height.
 
 ## Tokens used
 

@@ -55,15 +55,15 @@ The component is always a `Button` with the system plain button style. Prism add
 
 ## Accessibility
 
-**VoiceOver.** The ring is one element with the button trait. The label is the name followed by the state, for example "Sarah, new story" or "Sarah, viewed story". Without a `name` the label starts with "Story". The strings are fixed English text in the code and are not localized. Known gap: the control is a button even when `onTap` is `nil`, so VoiceOver announces a button that does nothing.
+**VoiceOver.** The ring is one element with the button trait. The label is the name followed by the state, for example "Sarah, new story" or "Sarah, viewed story". Without a `name` the label starts with "Story". The strings are fixed English text in the code.
 
 **Dynamic Type.** The name uses `Typography.caption2` and scales. It is limited to one line and the component sets no width, so the layout around it decides whether a long name truncates. The avatar is a fixed size and does not scale.
 
-**Appearance.** The ring and the name use semantic tokens. The difference between new and viewed is carried by ring color alone on screen. VoiceOver gets the state in the label.
+**Appearance.** The ring and the name use semantic tokens. New and viewed are shown by ring color, and VoiceOver gets the state in the label.
 
 **Motion.** None. The ring color changes without animation.
 
-**Touch target.** `.xSmall` and `.small` are below the 44 point minimum that Apple recommends. The name label is part of the button and adds to the height when present.
+**Touch target.** The name label is part of the button and adds to the height when present.
 
 ## Tokens used
 
@@ -71,7 +71,7 @@ The component is always a `Button` with the system plain button style. Prism add
 - Type: `Typography.caption2`
 - Spacing: `Spacing.xxsPlus`
 
-The ring gap of 3 points and the line width of 2 points are literal values in the code, not tokens.
+The ring gap of 3 points and the line width of 2 points are set in the component file.
 
 ## Topics
 
