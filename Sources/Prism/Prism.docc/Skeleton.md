@@ -2,21 +2,41 @@
 
 Placeholder shapes that pulse while content loads.
 
-## Overview
-
-``PDSSkeleton`` draws one filled shape. It has no size of its own, so give it a frame that matches the content it stands in for. ``PDSSkeletonTextLines`` draws a stack of text-height bars.
-
-```swift
-HStack(spacing: Spacing.sm) {
-    PDSSkeleton(.circle)
-        .frame(width: 40, height: 40)
-
-    PDSSkeletonTextLines(lines: 2)
+@Metadata {
+    @TitleHeading("Feedback and status")
 }
 
-PDSSkeleton(.rect(CornerRadius.skeletonLarge))
-    .frame(height: 180)
-```
+## Overview
+
+@TabNavigator {
+    @Tab("Preview") {
+        ![Skeleton placeholders for an avatar row, an image, and lines of text.](skeleton-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        HStack(spacing: Spacing.sm) {
+            PDSSkeleton(.circle)
+                .frame(width: 40, height: 40)
+
+            PDSSkeletonTextLines(lines: 2)
+        }
+
+        PDSSkeleton(.rect(CornerRadius.skeletonLarge))
+            .frame(height: 180)
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSSkeleton`` draws one filled shape. It has no size of its own, so give it a frame that matches the content it stands in for. ``PDSSkeletonTextLines`` draws a stack of text-height bars.
 
 Replace the skeleton with the real view when the data arrives. The component does not manage that swap.
 

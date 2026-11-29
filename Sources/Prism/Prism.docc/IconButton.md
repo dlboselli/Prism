@@ -2,16 +2,36 @@
 
 A button whose label is one SF Symbol, in eight color variants and four sizes, plus a two-state toggle version.
 
+@Metadata {
+    @TitleHeading("Actions")
+}
+
 ## Overview
 
-An icon button is a SwiftUI `Button` with an `Image` label and ``PDSIconButtonStyle`` applied. The style sets the symbol size, color, hit area, and press feedback.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Icon buttons in four sizes and four color variants.](iconbutton-preview)
+    }
 
-```swift
-Button { share() } label: {
-    Image(systemName: "square.and.arrow.up")
+    @Tab("Usage") {
+        ```swift
+        Button { share() } label: {
+            Image(systemName: "square.and.arrow.up")
+        }
+        .pdsIconButtonStyle(accessibilityLabel: "Share")
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
 }
-.pdsIconButtonStyle(accessibilityLabel: "Share")
-```
+
+An icon button is a SwiftUI `Button` with an `Image` label and ``PDSIconButtonStyle`` applied. The style sets the symbol size, color, hit area, and press feedback.
 
 For a control that switches between two symbols, use ``PDSToggleIconButton``:
 

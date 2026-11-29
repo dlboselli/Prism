@@ -2,20 +2,40 @@
 
 A labeled text input with help and error text, plus a password field and a search field.
 
+@Metadata {
+    @TitleHeading("Navigation and input")
+}
+
 ## Overview
 
+@TabNavigator {
+    @Tab("Preview") {
+        ![Text fields for email, a password with help text, a username with an error, and search.](textfield-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        @State private var email = ""
+
+        PDSTextField(
+            label: "Email",
+            placeholder: "you@example.com",
+            text: $email,
+            helpText: "Used to sign in"
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
 ``PDSTextField`` wraps the system `TextField` (or `SecureField`) in a bordered container with an optional label above and help or error text below.
-
-```swift
-@State private var email = ""
-
-PDSTextField(
-    label: "Email",
-    placeholder: "you@example.com",
-    text: $email,
-    helpText: "Used to sign in"
-)
-```
 
 The file also declares ``PDSPasswordField``, which adds a show and hide button, and ``PDSSearchField``, a capsule field with a clear button. The fields do not validate input. Set `errorText` yourself when a value is wrong.
 

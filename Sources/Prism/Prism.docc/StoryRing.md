@@ -2,20 +2,40 @@
 
 An avatar with a ring that shows whether a story is new or viewed, with an optional name below.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-A story ring wraps a ``PDSAvatar`` in a 2 point ring. The ring uses the accent color while the story is new and a muted color once it has been viewed.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Four avatars with story rings and names underneath.](storyring-preview)
+    }
 
-```swift
-ScrollView(.horizontal, showsIndicators: false) {
-    HStack(spacing: Spacing.md) {
-        PDSStoryRing(initials: "SC", name: "Sarah", isViewed: false) {
-            openStory()
+    @Tab("Usage") {
+        ```swift
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: Spacing.md) {
+                PDSStoryRing(initials: "SC", name: "Sarah", isViewed: false) {
+                    openStory()
+                }
+                PDSStoryRing(image: "emily_profile", name: "Emily", isViewed: true)
+            }
         }
-        PDSStoryRing(image: "emily_profile", name: "Emily", isViewed: true)
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
     }
 }
-```
+
+A story ring wraps a ``PDSAvatar`` in a 2 point ring. The ring uses the accent color while the story is new and a muted color once it has been viewed.
 
 The ring does not track viewing. Keep that state yourself and pass it in `isViewed`.
 

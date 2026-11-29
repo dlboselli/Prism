@@ -2,24 +2,44 @@
 
 Five indicators for progress: a bar, a ring, labeled steps, a segmented stepper, and a streak count.
 
+@Metadata {
+    @TitleHeading("Feedback and status")
+}
+
 ## Overview
 
+@TabNavigator {
+    @Tab("Preview") {
+        ![Progress bars in five color variants and three sizes.](progress-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        PDSProgressBar(progress: 0.72, showLabel: true)
+
+        PDSProgressRing(
+            progress: 0.6,
+            size: .large,
+            labelStyle: .fraction(current: 6, total: 10)
+        )
+
+        PDSProgressSteps(
+            steps: ["Account", "Profile", "Preferences", "Done"],
+            currentStep: 1
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
 All five views are display only. You pass the current value and the view draws it. ``PDSProgressBar`` is the default choice for a task with a known fraction complete.
-
-```swift
-PDSProgressBar(progress: 0.72, showLabel: true)
-
-PDSProgressRing(
-    progress: 0.6,
-    size: .large,
-    labelStyle: .fraction(current: 6, total: 10)
-)
-
-PDSProgressSteps(
-    steps: ["Account", "Profile", "Preferences", "Done"],
-    currentStep: 1
-)
-```
 
 Use the bar's indeterminate mode when the amount of work is unknown.
 

@@ -2,18 +2,38 @@
 
 A styled field that opens a system menu, with related wrappers for pickers, action sheets, and multi-select lists.
 
+@Metadata {
+    @TitleHeading("Actions")
+}
+
 ## Overview
 
-``PDSSelectMenu`` wraps a SwiftUI `Menu`. Prism draws the field, the label above it, and the help or error text below it. The system draws the menu itself. The view does not store a selection. You pass the text to show as `displayValue` and update it from the menu's buttons.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Select menus: a native menu, and picker styles that include a segmented control.](selectmenu-preview)
+    }
 
-```swift
-@State private var sortOrder = "Newest"
+    @Tab("Usage") {
+        ```swift
+        @State private var sortOrder = "Newest"
 
-PDSSelectMenu(label: "Sort by", displayValue: sortOrder) {
-    Button("Newest") { sortOrder = "Newest" }
-    Button("Most liked") { sortOrder = "Most liked" }
+        PDSSelectMenu(label: "Sort by", displayValue: sortOrder) {
+            Button("Newest") { sortOrder = "Newest" }
+            Button("Most liked") { sortOrder = "Most liked" }
+        }
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
 }
-```
+
+``PDSSelectMenu`` wraps a SwiftUI `Menu`. Prism draws the field, the label above it, and the help or error text below it. The system draws the menu itself. The view does not store a selection. You pass the text to show as `displayValue` and update it from the menu's buttons.
 
 The same file has three more pieces. ``PDSPicker`` wraps a system `Picker` bound to a value. The `pdsActionSheetSelection(title:options:selection:isPresented:optionLabel:)` modifier presents the options in a confirmation dialog. ``PDSMultiSelectList`` is a list of checkbox rows bound to a set of IDs.
 

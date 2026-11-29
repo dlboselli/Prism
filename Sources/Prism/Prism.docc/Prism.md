@@ -1,6 +1,6 @@
 # ``Prism``
 
-A SwiftUI design system: semantic tokens and 35 components for iOS.
+A SwiftUI design system: semantic tokens and components for iOS.
 
 ## Overview
 
@@ -28,6 +28,11 @@ Every component has a reference page that covers its API, variants, states, acce
 
 ## Topics
 
+### Get started
+
+- <doc:Introduction>
+- <doc:Installation>
+
 ### Tokens
 
 - ``Colors``
@@ -38,6 +43,8 @@ Every component has a reference page that covers its API, variants, states, acce
 - ``Shadows``
 - ``Motion``
 - ``PrismFonts``
+- ``IconWeight``
+- ``PDSTextScale``
 
 ### Actions
 
@@ -57,7 +64,7 @@ Every component has a reference page that covers its API, variants, states, acce
 - <doc:PostCard>
 - <doc:PostHeader>
 - <doc:Comment>
-- <doc:ReactionBar>
+- <doc:PostActions>
 - <doc:ProfileHeader>
 - <doc:StatTile>
 - <doc:StoryRing>

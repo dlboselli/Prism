@@ -1,0 +1,259 @@
+/* Styles added to every page of the published docs site.
+   Many rules use !important because the renderer's own styles are more specific. */
+
+:root {
+  --prism-line: rgba(128, 128, 128, 0.3);
+  --prism-line-soft: rgba(128, 128, 128, 0.22);
+  --prism-muted: var(--color-secondary-label, #8a8a8e);
+  --prism-radius: 14px;       /* panels: previews, tables, code blocks, notes */
+  --prism-radius-small: 8px;  /* rows and small controls */
+  --prism-panel: #FFFFFF;
+}
+body[data-color-scheme="dark"] { --prism-panel: #1C1C1C; }
+@media (prefers-color-scheme: dark) {
+  body[data-color-scheme="auto"] { --prism-panel: #1C1C1C; }
+}
+
+/* ---------- Top bar ---------- */
+
+/* Show the app icon and the library name where the renderer prints "Documentation". */
+.documentation-nav .nav-title h2.nav-title {
+  font-size: 0;
+  display: flex;
+  align-items: center;
+}
+.documentation-nav .nav-title h2.nav-title::before {
+  content: "";
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border-radius: 5.5px;
+  background: #000 url("data:image/png;base64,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") center / auto 56% no-repeat;
+  /* Drawn inside the tile. An outer ring gets clipped on the left by the top bar. */
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.45);
+}
+.documentation-nav .nav-title h2.nav-title::after {
+  content: "Prism";
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* Light, Dark, Auto: moved from the page footer into the top bar, as a segmented control. */
+.documentation-nav .nav-menu { visibility: hidden !important; pointer-events: none; }   /* "Language: Swift", the only language */
+.footer {
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.footer .row { height: 0; margin: 0 !important; padding: 0 !important; }
+.color-scheme-toggle {
+  position: fixed;
+  top: 10px;
+  right: 22px;
+  z-index: 9998;
+  display: inline-flex !important;
+  gap: 2px;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 3px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: rgba(128, 128, 128, 0.18) !important;
+}
+.color-scheme-toggle label { margin: 0 !important; }
+.color-scheme-toggle .text {
+  min-width: 0 !important;
+  padding: 5px 12px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--prism-muted) !important;
+  background: transparent !important;
+}
+.color-scheme-toggle input:checked + .text {
+  background: var(--color-fill, #000) !important;
+  color: var(--color-text, #fff) !important;
+}
+
+/* ---------- Sidebar ---------- */
+
+/* Plain text rows under small group labels. */
+.navigator-card-item .navigator-icon-wrapper { display: none; }
+.navigator-card-item .leaf-link { font-weight: 400; }
+.navigator-card-item .leaf-link.bolded { font-weight: 500; }
+.navigator-card-item.is-group .leaf-link p {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+/* Filter and search: a rounded filter field for the sidebar list, and a round "/" button
+   beside it that opens the renderer's search. */
+.navigator-filter { align-items: center !important; gap: 8px; }
+.navigator-filter .input-wrapper { flex: 1; }
+.navigator-filter .filter__wrapper {
+  border-radius: 999px !important;
+  padding: 0 10px 0 6px !important;
+}
+.navigator-filter .filter.focus .filter__wrapper {
+  box-shadow: none !important;
+  --input-border-color: var(--color-focus-border-color, #1B8A45) !important;
+  border-color: var(--color-focus-border-color, #1B8A45) !important;
+}
+/* The renderer offers tag suggestions above the field when it has focus. Keep it to one line. */
+.navigator-filter .filter__suggested-tags,
+.navigator-filter .filter__selected-tags { display: none !important; }
+.navigator-filter .quick-navigation-open {
+  flex: none;
+  width: 40px !important;
+  height: 40px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+}
+
+/* ---------- Page header ---------- */
+
+/* No placeholder graphic behind the title. */
+.documentation-hero .icon { display: none !important; }
+
+/* Top level pages show their group above the title, so the breadcrumb is only kept on deeper pages. */
+.documentation-hero .hierarchy:not(:has(.hierarchy-item + .hierarchy-item + .hierarchy-item)) { display: none !important; }
+/* Where the breadcrumb is kept, always show the page names. The renderer folds them into a "..." menu on narrower windows. */
+.documentation-hero .hierarchy .hierarchy-item.collapsed { display: flex !important; }
+.documentation-hero .hierarchy .hierarchy-collapsed-items { display: none !important; }
+.documentation-hero .hierarchy a[aria-current="page"] { text-decoration: none; pointer-events: none; }
+
+.documentation-hero .eyebrow {
+  display: block !important;
+  margin-bottom: 10px !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  color: var(--prism-muted) !important;
+}
+.documentation-hero h1.title {
+  font-size: 44px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+}
+.documentation-hero .abstract {
+  margin-top: 14px !important;
+  font-size: 19px !important;
+  line-height: 1.5 !important;
+  color: var(--prism-muted) !important;
+}
+.documentation-hero__content { padding-bottom: 8px !important; }
+
+/* ---------- Page body ---------- */
+
+.primary-content h2 { font-size: 26px !important; font-weight: 650 !important; letter-spacing: -0.01em; }
+.primary-content h3 { font-size: 19px !important; font-weight: 600 !important; }
+
+/* When a page opens with tabs, the tabs sit directly under the summary. */
+.primary-content h2#Overview:has(+ .TabNavigator) { display: none !important; }
+
+/* Tabs as a rounded segmented control. */
+.TabNavigator .tabnav { margin: 0 0 16px !important; }
+.TabNavigator .tabnav-items {
+  display: inline-flex !important;
+  gap: 2px;
+  margin: 0 !important;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.18);
+}
+.TabNavigator .tabnav-item { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+.TabNavigator .tabnav-link {
+  padding: 7px 16px !important;
+  border: 0 !important;
+  border-radius: 999px;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: var(--prism-muted) !important;
+}
+.TabNavigator .tabnav-link::before,
+.TabNavigator .tabnav-link::after { display: none !important; }
+.TabNavigator .tabnav-link.active {
+  background: var(--color-fill, #000) !important;
+  color: var(--color-text, #fff) !important;
+}
+
+/* Preview container: a bordered panel behind component pictures, in tabs and in rows.
+   The panel color matches the background of the snapshot images. */
+.tab-container .inline-image-container,
+.row .column .inline-image-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 36px 24px;
+  border: 1px solid var(--prism-line);
+  border-radius: var(--prism-radius);
+  background: var(--prism-panel);
+}
+.tab-container .inline-image-container { min-height: 300px; }
+.row .column .inline-image-container { height: 100%; padding: 20px 12px; }
+
+/* Tables: one rounded panel, a tinted header row, lines between rows only. */
+.primary-content .table-wrapper {
+  border: 1px solid var(--prism-line);
+  border-radius: var(--prism-radius);
+  overflow-x: auto;
+}
+.primary-content .table-wrapper table { width: 100% !important; margin: 0 !important; border: 0 !important; }
+.primary-content .table-wrapper th,
+.primary-content .table-wrapper td {
+  border: 0 !important;
+  border-bottom: 1px solid var(--prism-line-soft) !important;
+  padding: 14px 16px !important;
+  font-size: 15px !important;
+  text-align: left;
+  vertical-align: top;
+  color: var(--prism-muted);
+}
+.primary-content .table-wrapper th {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  background: rgba(128, 128, 128, 0.1) !important;
+}
+.primary-content .table-wrapper tr:last-child td { border-bottom: 0 !important; }
+.primary-content .table-wrapper td:first-child { color: var(--color-text, #fff); }
+.primary-content .table-wrapper td:first-child code { font-weight: 600; }
+
+/* One corner radius for every panel, and a smaller one for rows. */
+.code-listing,
+.source,
+.primary-content aside,
+.declaration-group pre {
+  border-radius: var(--prism-radius) !important;
+  border-color: var(--prism-line) !important;
+}
+.code-listing { overflow: hidden; }
+.navigator-card-item .head-wrapper { border-radius: var(--prism-radius-small) !important; }
+
+/* No rules between sections. Spacing and headings separate them. */
+.doc-topic h2.title,
+.contenttable h2.title,
+.contenttable-section,
+.topics-container,
+.primary-content + *,
+.navigator .filter-wrapper,
+.navigator-card .filter-wrapper { border-top: 0 !important; }
+.doc-topic hr { display: none !important; }
+.navigator-filter { border-top: 0 !important; }
+/* The line under a type's declaration is drawn by a pseudo element. */
+.primary-content.with-border::before { display: none !important; border: 0 !important; }
+/* A picture whose own background differs from the panel (the map callout, say) reads as a rounded tile. */
+.tab-container .inline-image-container img,
+.row .column .inline-image-container img { border-radius: var(--prism-radius-small); }

@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
     name: "Prism",
     platforms: [
-        .iOS("18.5")
+        .iOS("26.0")
     ],
     products: [
         .library(name: "Prism", targets: ["Prism"])

@@ -2,21 +2,41 @@
 
 A comment row with the author's avatar and name, a timestamp, text, an optional image, and like and reply actions.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSComment`` lays out one comment. It holds no state. Pass `isLiked` and `likeCount` from your model and update them in the callbacks. The timestamp is a string you format yourself.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Three comments, each with an avatar, a name, a time, text, and like and reply actions.](comment-preview)
+    }
 
-```swift
-PDSComment(
-    authorName: "John Doe",
-    authorInitials: "JD",
-    text: "Great post!",
-    timestamp: "2h",
-    likeCount: 5,
-    onLike: { toggleLike() },
-    onReply: { startReply() }
-)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSComment(
+            authorName: "John Doe",
+            authorInitials: "JD",
+            text: "Great post!",
+            timestamp: "2h",
+            likeCount: 5,
+            onLike: { toggleLike() },
+            onReply: { startReply() }
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSComment`` lays out one comment. It holds no state. Pass `isLiked` and `likeCount` from your model and update them in the callbacks. The timestamp is a string you format yourself.
 
 Use ``PDSCommentThread`` to show a comment with its replies indented below it.
 

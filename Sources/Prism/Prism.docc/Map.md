@@ -2,19 +2,35 @@
 
 A MapKit map with a rounded frame and accent colored markers.
 
+@Metadata {
+    @TitleHeading("Maps")
+}
+
 ## Overview
 
+@TabNavigator {
+    @Tab("Usage") {
+        ```swift
+        let markers = [
+            PDSMapMarker(id: "ferry", title: "Ferry Building", latitude: 37.7955, longitude: -122.3937),
+            PDSMapMarker(id: "coit", title: "Coit Tower", latitude: 37.8024, longitude: -122.4058)
+        ]
+
+        PDSMap(markers: markers)
+            .frame(height: 260)
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
 ``PDSMap`` wraps the SwiftUI `Map` view. It clips the map to a corner radius, tints its markers with `Colors.accent`, and can bind the selected marker. It does not show or request the user's location, so it needs no location permission.
-
-```swift
-let markers = [
-    PDSMapMarker(id: "ferry", title: "Ferry Building", latitude: 37.7955, longitude: -122.3937),
-    PDSMapMarker(id: "coit", title: "Coit Tower", latitude: 37.8024, longitude: -122.4058)
-]
-
-PDSMap(markers: markers)
-    .frame(height: 260)
-```
 
 The map has no height of its own. Give it a frame, or let it fill the screen:
 

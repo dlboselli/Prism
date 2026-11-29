@@ -156,8 +156,7 @@ public struct PDSCommentInput: View {
             .padding(.leading, Spacing.sm)
             .padding(.trailing, Spacing.xs)
             .frame(minHeight: 36)
-            .background(Colors.textInputBarBackground)
-            .clipShape(Capsule())
+            .pdsGlass(in: Capsule(), interactive: true)
         }
         .padding(.horizontal, Spacing.xs)
         .padding(.vertical, Spacing.xs)
@@ -246,8 +245,7 @@ public struct PDSMessageInput: View {
             .padding(.leading, Spacing.sm)
             .padding(.trailing, Spacing.xs)
             .frame(minHeight: 36)
-            .background(Colors.textInputBarBackground)
-            .clipShape(Capsule())
+            .pdsGlass(in: Capsule(), interactive: true)
         }
         .padding(.horizontal, Spacing.xs)
         .padding(.vertical, Spacing.xs)

@@ -2,16 +2,36 @@
 
 A container that holds an image or any view at a fixed aspect ratio with rounded corners.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSMedia`` takes the width its parent offers, sets its height from the ratio, scales its content to fill that frame, and clips the result to a rounded rectangle.
+@TabNavigator {
+    @Tab("Preview") {
+        ![A media placeholder in a 16 by 9 frame.](media-preview)
+    }
 
-```swift
-PDSMedia(ratio: .ratio4x5) {
-    Image("beach")
-        .resizable()
+    @Tab("Usage") {
+        ```swift
+        PDSMedia(ratio: .ratio4x5) {
+            Image("beach")
+                .resizable()
+        }
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
 }
-```
+
+``PDSMedia`` takes the width its parent offers, sets its height from the ratio, scales its content to fill that frame, and clips the result to a rounded rectangle.
 
 Three wrappers cover the common cases. ``PDSMediaImage`` takes an `Image` or an SF Symbol name. ``PDSAsyncMedia`` loads a remote image and shows loading and failure states. ``PDSMediaPlaceholder`` shows an icon on a neutral fill when there is nothing to display.
 

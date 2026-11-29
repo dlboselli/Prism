@@ -2,24 +2,44 @@
 
 Four text inputs for writing: a text area, a comment input, a message input, and a compose sheet.
 
+@Metadata {
+    @TitleHeading("Navigation and input")
+}
+
 ## Overview
 
+@TabNavigator {
+    @Tab("Preview") {
+        ![A text area with a character count, and an inline comment input with an avatar.](composer-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        @State private var draft = ""
+
+        PDSMessageInput(
+            text: $draft,
+            onSend: {
+                send(draft)
+                draft = ""
+            },
+            leadingActions: [
+                .init(icon: "plus.circle.fill", label: "Add attachment", action: { showPicker() })
+            ]
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
 `PDSComposer.swift` holds four separate views. Each one binds to a `String` that you own. None of them clears the text after a submit, so reset the binding in your own handler.
-
-```swift
-@State private var draft = ""
-
-PDSMessageInput(
-    text: $draft,
-    onSend: {
-        send(draft)
-        draft = ""
-    },
-    leadingActions: [
-        .init(icon: "plus.circle.fill", label: "Add attachment", action: { showPicker() })
-    ]
-)
-```
 
 Use ``PDSTextArea`` inside a form, ``PDSCommentInput`` under a post, ``PDSMessageInput`` at the bottom of a chat, and ``PDSComposeSheet`` as the content of a `sheet`.
 
@@ -41,7 +61,7 @@ A labeled multi-line field built on `TextEditor`.
 
 ### PDSCommentInput
 
-A capsule field with an optional avatar. A send button appears when the text is not empty.
+A Liquid Glass capsule field with an optional avatar. A send button appears when the text is not empty.
 
 | Parameter | Type | Default | What it controls |
 |---|---|---|---|
@@ -52,7 +72,7 @@ A capsule field with an optional avatar. A send button appears when the text is 
 
 ### PDSMessageInput
 
-A capsule field with action buttons. Leading actions sit outside the capsule. Trailing actions sit inside it and are replaced by the send button once there is text.
+A Liquid Glass capsule field with action buttons. Leading actions sit outside the capsule. Trailing actions sit inside it and are replaced by the send button once there is text.
 
 | Parameter | Type | Default | What it controls |
 |---|---|---|---|
@@ -102,7 +122,7 @@ There is no disabled or loading state.
 
 ## Tokens used
 
-- Color: `Colors.textPrimary`, `textSecondary`, `textPlaceholder`, `negative`, `accent`, `iconSecondary`, `backgroundCard`, `backgroundSurface`, `textInputBarBackground`, `textInputActiveInnerBorder`, `textInputInactiveInnerBorder`
+- Color: `Colors.textPrimary`, `textSecondary`, `textPlaceholder`, `negative`, `accent`, `iconSecondary`, `backgroundCard`, `backgroundSurface`, `textInputActiveInnerBorder`, `textInputInactiveInnerBorder`
 - Type: `Typography.body2`, `body3`, `caption1`, `headline4Emphasized`, `Typography.Fonts.body1`, `Typography.Fonts.body3`
 - Spacing: `Spacing.xxs`, `xxsPlus`, `xs`, `sm`, `md`
 - Shape: `CornerRadius.small`, `IconSize.large`, `xLarge`, `xxLarge`

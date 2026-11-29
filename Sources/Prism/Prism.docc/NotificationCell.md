@@ -2,20 +2,40 @@
 
 A row for one activity notification, with the actor's avatar, a type badge, a message, a timestamp, and optional thumbnail and action buttons.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSNotificationCell`` is a full width row. The avatar sits at the leading edge with a small colored badge that shows the notification type. The message, timestamp, and any action buttons stack beside it. The whole row is one button that calls `onTap`.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Five notification rows with avatars, messages, times, and unread dots. One has accept and decline buttons.](notificationcell-preview)
+    }
 
-```swift
-PDSNotificationCell(
-    type: .like,
-    actorName: "John Doe",
-    actorInitials: "JD",
-    message: "John Doe liked your photo.",
-    timestamp: "2h",
-    onTap: { openPost() }
-)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSNotificationCell(
+            type: .like,
+            actorName: "John Doe",
+            actorInitials: "JD",
+            message: "John Doe liked your photo.",
+            timestamp: "2h",
+            onTap: { openPost() }
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSNotificationCell`` is a full width row. The avatar sits at the leading edge with a small colored badge that shows the notification type. The message, timestamp, and any action buttons stack beside it. The whole row is one button that calls `onTap`.
 
 Only `message` is drawn as text. Include the actor's name in it. When `message` starts with `actorName`, that part of the message is set in semibold.
 

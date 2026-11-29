@@ -1,6 +1,6 @@
 # Prism
 
-Prism is a SwiftUI design system. It ships as a Swift package with a complete token layer and 35 components. An example app shows every one of them in a gallery and uses them in a small social app: a home feed, a map, an activity feed, and a profile.
+Prism is a SwiftUI design system. It ships as a Swift package with a complete token layer and components. An example app shows every one of them in a gallery and uses them in a small social app: a home feed, a map, an activity feed, and a profile.
 
 | Home | Explore | Components |
 |---|---|---|
@@ -10,14 +10,14 @@ Prism is a SwiftUI design system. It ships as a Swift package with a complete to
 
 **Foundations.** Semantic, appearance-aware tokens for color, typography, spacing, corner radius, icon size, elevation, and motion. Colors are built as raw scales with a semantic layer on top, so light and dark mode come for free. Typography is anchored to the system text styles and scales with Dynamic Type.
 
-**Components.** 35 `PDS` components, from primitives (buttons, chips, badges, avatars, text fields) through composites (post cards, notification cells, profile headers, maps, bottom sheets, toasts, skeletons). Each ships with VoiceOver labels and traits, both appearances, and an entry in the gallery showing its variants and states.
+**Components.** `PDS` components, from primitives (buttons, chips, badges, avatars, text fields) through composites (post cards, notification cells, profile headers, maps, bottom sheets, toasts, skeletons). Each ships with VoiceOver labels and traits, both appearances, and an entry in the gallery showing its variants and states.
 
 **The example app.** Run it and tap the cube button in the top right. Every token and component is showcased there, with an appearance switcher for checking light and dark. Prototype Settings holds AppStorage-backed toggles for customizing individual views.
 
 ## Requirements
 
 - Xcode 26 or later
-- iOS 18.5 or later
+- iOS 26 or later
 
 ## Installation
 

@@ -1,11 +1,11 @@
 # Prism: notes for AI coding tools
 
-Prism is an open-source SwiftUI design system. It ships as a Swift package with a token layer and 35 components, plus an example app that shows every component in a gallery. These notes describe how the code is organized and the conventions a change should follow. CONTRIBUTING.md holds the same bar for human contributors.
+Prism is an open-source SwiftUI design system. It ships as a Swift package with a token layer and components, plus an example app that shows every component in a gallery. These notes describe how the code is organized and the conventions a change should follow. CONTRIBUTING.md holds the same bar for human contributors.
 
 ## Requirements
 
 - Xcode 26 or later
-- iOS 18.5 or later
+- iOS 26 or later
 - Swift 6 toolchain, built in the Swift 5 language mode
 
 The package has no dependencies. Do not add one without asking.

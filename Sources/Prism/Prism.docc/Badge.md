@@ -2,13 +2,33 @@
 
 A small capsule label for status, counts, and categories, in five variants and three sizes.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSBadge`` shows a short piece of text with an optional SF Symbol in front of it. It is a label and has no action.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Badges in tinted and solid color variants, in three sizes, and with icons.](badge-preview)
+    }
 
-```swift
-PDSBadge("Verified", icon: "checkmark.seal.fill", variant: .accent)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSBadge("Verified", icon: "checkmark.seal.fill", variant: .accent)
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSBadge`` shows a short piece of text with an optional SF Symbol in front of it. It is a label and has no action.
 
 Static factories cover three other shapes: a count, a dot, and an icon with no text.
 

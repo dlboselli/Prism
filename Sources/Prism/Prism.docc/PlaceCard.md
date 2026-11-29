@@ -2,20 +2,36 @@
 
 A tappable row for a map place, with a map thumbnail, a name, an optional subtitle, and an optional distance.
 
+@Metadata {
+    @TitleHeading("Maps")
+}
+
 ## Overview
 
-``PDSPlaceCard`` shows a 64 point square map centered on a coordinate, the place text beside it, and a chevron at the trailing edge. The whole card is one button.
+@TabNavigator {
+    @Tab("Usage") {
+        ```swift
+        PDSPlaceCard(
+            name: "Coit Tower",
+            subtitle: "Landmark",
+            distance: "1.2 mi",
+            latitude: 37.8024,
+            longitude: -122.4058,
+            onTap: { showPlace() }
+        )
+        ```
+    }
 
-```swift
-PDSPlaceCard(
-    name: "Coit Tower",
-    subtitle: "Landmark",
-    distance: "1.2 mi",
-    latitude: 37.8024,
-    longitude: -122.4058,
-    onTap: { showPlace() }
-)
-```
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSPlaceCard`` shows a 64 point square map centered on a coordinate, the place text beside it, and a chevron at the trailing edge. The whole card is one button.
 
 The thumbnail is a live ``PDSMap`` with a span of 0.008 degrees, interaction turned off, and hit testing disabled. It is not a snapshot image, so each card on screen holds a map view. There is no parameter for a photo in place of the map.
 

@@ -331,12 +331,13 @@ public struct PDSIconOnlyButtonStyle: ButtonStyle {
             .font(.system(size: iconSize, weight: .semibold))
             .foregroundColor(foregroundColor(isPressed: configuration.isPressed))
             .frame(width: buttonSize, height: buttonSize)
-            .background(
-                Circle()
-                    .fill(backgroundColor(isPressed: configuration.isPressed))
+            // A round button floats over content, so it sits on glass tinted with the
+            // variant's color. The secondary variant is plain glass.
+            .pdsGlass(
+                in: Circle(),
+                tint: variant == .secondary ? nil : backgroundColor(isPressed: false),
+                interactive: isEnabled
             )
-            .scaleEffect(configuration.isPressed ? 0.95 : 1.0)
-            .animation(Motion.quick, value: configuration.isPressed)
     }
     
     private var iconSize: CGFloat {

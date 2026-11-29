@@ -2,17 +2,37 @@
 
 A title for a group of list or feed content, with an optional action on the trailing side.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSSectionHeader`` is one row. The title sits at the leading edge. If you pass an action title, a text button sits at the trailing edge.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Two section headers. One has a See all link.](sectionheader-preview)
+    }
 
-```swift
-PDSSectionHeader("Today")
+    @Tab("Usage") {
+        ```swift
+        PDSSectionHeader("Today")
 
-PDSSectionHeader("Suggested for you", actionTitle: "See all") {
-    showAllSuggestions()
+        PDSSectionHeader("Suggested for you", actionTitle: "See all") {
+            showAllSuggestions()
+        }
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
 }
-```
+
+``PDSSectionHeader`` is one row. The title sits at the leading edge. If you pass an action title, a text button sits at the trailing edge.
 
 The header adds its own padding, `Spacing.md` on the sides and `Spacing.xs` above and below. It has no background.
 

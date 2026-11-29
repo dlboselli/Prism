@@ -2,25 +2,45 @@
 
 A top bar with a title, leading and trailing icon actions, and ready made versions for a text title, search, and a profile.
 
+@Metadata {
+    @TitleHeading("Navigation and input")
+}
+
 ## Overview
 
-These bars are plain SwiftUI views. They do not configure the system navigation bar, so you place them at the top of your own layout and handle back navigation in `onBack`.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Navigation bars: standard, with a subtitle, with badges, and a search bar.](navigationbar-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        PDSSimpleNavigationBar(
+            title: "Messages",
+            trailingActions: [
+                PDSNavigationAction(icon: "square.and.pencil", accessibilityLabel: "Compose") {
+                    compose()
+                }
+            ],
+            onBack: { dismiss() }
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+These bars are plain SwiftUI views. They do not configure the system navigation bar, so you place them at the top of your own layout and handle back navigation in `onBack`. A bar has no background. Its buttons float on Liquid Glass, with the buttons on each side grouped into one capsule.
 
 Most screens use ``PDSSimpleNavigationBar``, which takes a string title and arrays of actions.
 
-```swift
-PDSSimpleNavigationBar(
-    title: "Messages",
-    trailingActions: [
-        PDSNavigationAction(icon: "square.and.pencil", accessibilityLabel: "Compose") {
-            compose()
-        }
-    ],
-    onBack: { dismiss() }
-)
-```
-
-The `pdsNavigationBar(title:subtitle:style:showBackButton:leadingActions:trailingActions:onBack:)` modifier puts the same bar above any view in a `VStack`.
+The `pdsNavigationBar(title:subtitle:style:showBackButton:leadingActions:trailingActions:onBack:)` modifier places the same bar over the top of any view. The view's content scrolls beneath the bar, and the system softens it under the bar's edge.
 
 ```swift
 MessageList()
@@ -39,7 +59,7 @@ Use ``PDSNavigationBar`` directly when the title or either side needs custom con
 |---|---|---|---|
 | `title` | `String` | required | Title text, one line |
 | `subtitle` | `String?` | `nil` | A caption line under the title, one line |
-| `style` | ``PDSNavigationBarStyle`` | `.standard` | Height, background, and divider |
+| `style` | ``PDSNavigationBarStyle`` | `.standard` | Height, and whether the buttons sit on glass |
 | `context` | ``PDSNavigationBarContext`` | `.surface` | Title, subtitle, and icon colors |
 | `showBackButton` | `Bool` | `true` | Shows a `chevron.left` button before the leading actions |
 | `leadingActions` | `[PDSNavigationAction]` | `[]` | Icon buttons after the back button |
@@ -50,13 +70,12 @@ The modifier takes the same parameters except `context`, which stays `.surface`.
 
 ### PDSNavigationBar
 
-`PDSNavigationBar(style:context:showDivider:title:leading:trailing:)` is generic over three view builders.
+`PDSNavigationBar(style:context:title:leading:trailing:)` is generic over three view builders.
 
 | Parameter | Type | Default | What it controls |
 |---|---|---|---|
-| `style` | ``PDSNavigationBarStyle`` | `.standard` | Height, background, and divider |
+| `style` | ``PDSNavigationBarStyle`` | `.standard` | Height, and whether the buttons sit on glass |
 | `context` | ``PDSNavigationBarContext`` | `.surface` | Foreground color applied to the title content |
-| `showDivider` | `Bool` | `true` | The 1 point `Colors.separator` line under the bar. Drawn only for `.standard` |
 | `title` | `() -> TitleContent` | required | Content placed between the two sides |
 | `leading` | `() -> LeadingContent` | required | Content at the leading edge, at least 44 points wide |
 | `trailing` | `() -> TrailingContent` | required | Content at the trailing edge, at least 44 points wide |
@@ -77,11 +96,11 @@ The title sits between two spacers, so it is centered in the space left between 
 
 ### NavBarIconButton
 
-`NavBarIconButton(icon:badge:context:accessibilityLabel:action:)` is the 44 point icon button the bars use for every action. Use it inside the `leading` and `trailing` builders of ``PDSNavigationBar``. Here `accessibilityLabel` is a required `String`.
+`NavBarIconButton(icon:badge:context:accessibilityLabel:action:)` is the 44 point icon button the bars use for every action. Use it inside the `leading` and `trailing` builders of ``PDSNavigationBar``, where it joins that side's glass capsule. On its own it sits on a glass circle. Here `accessibilityLabel` is a required `String`.
 
 ### PDSSearchNavigationBar
 
-`PDSSearchNavigationBar(searchText:placeholder:context:showCancelButton:leadingActions:trailingActions:onCancel:onSubmit:)` is a 52 point bar with a capsule search field and a divider.
+`PDSSearchNavigationBar(searchText:placeholder:context:showCancelButton:leadingActions:trailingActions:onCancel:onSubmit:)` is a 52 point bar with a glass capsule search field.
 
 | Parameter | Type | Default | What it controls |
 |---|---|---|---|
@@ -102,11 +121,11 @@ The title sits between two spacers, so it is centered in the space left between 
 
 ``PDSNavigationBarStyle``
 
-| Style | Height | Background | Divider |
-|---|---|---|---|
-| `.standard` | 44 pt | `Colors.backgroundNavBar` | Shown when `showDivider` is true |
-| `.transparent` | 44 pt | Clear | None |
-| `.large` | 96 pt | `Colors.backgroundNavBar` | None |
+| Style | Height | Buttons |
+|---|---|---|
+| `.standard` | 44 pt | On glass |
+| `.transparent` | 44 pt | Bare icons, no glass |
+| `.large` | 96 pt | On glass |
 
 In ``PDSSimpleNavigationBar`` the `.large` style also changes the title from `Typography.headline4Emphasized` to `Typography.headline2`. The title stays centered in the taller bar.
 
@@ -118,7 +137,7 @@ In ``PDSSimpleNavigationBar`` the `.large` style also changes the title from `Ty
 | `.onImage` | A photo or video | `Colors.textPrimaryOnImage`, `Colors.iconPrimaryOnImage` | `Colors.textSecondaryOnImage` |
 | `.onEmphasis` | A saturated color | `Colors.textPrimaryOnEmphasis`, `Colors.iconPrimaryOnEmphasis` | `Colors.textSecondaryOnEmphasis` |
 
-The context changes foreground colors only. Pair `.onImage` and `.onEmphasis` with the `.transparent` style, because the other styles keep the `Colors.backgroundNavBar` fill.
+The context changes foreground colors only. Use `.onImage` or `.onEmphasis` when the bar sits over a photo or a saturated color.
 
 ``PDSTabBadge``
 
@@ -141,7 +160,7 @@ Icon buttons have no disabled or selected state.
 
 **Dynamic Type.** Titles and subtitles use type styles anchored to system text styles, so the text scales. The row height is fixed at 44 points, 96 points for `.large`, and 52 points for the search bar. Icons and the count badge use fixed point sizes.
 
-**Appearance.** Text, icon, background, and divider colors are semantic tokens with light and dark values. The count badge text is white.
+**Appearance.** Text and icon colors are semantic tokens with light and dark values. The system draws the glass and adapts it to the appearance and to the Reduce Transparency and Increase Contrast settings. The count badge text is white.
 
 **Motion.** ``PDSSearchNavigationBar`` animates the Cancel button with `Motion.standard`. It reads `accessibilityReduceMotion` and uses a fade in place of the slide from the trailing edge when Reduce Motion is on. `NavBarIconButton` plays a bounce symbol effect on every tap.
 
@@ -149,7 +168,7 @@ Icon buttons have no disabled or selected state.
 
 ## Tokens used
 
-- Color: `Colors.backgroundNavBar`, `Colors.backgroundSubtle`, `Colors.separator`, `Colors.negative`, `Colors.textAccent`, `Colors.textPrimary`, `Colors.textSecondary`, `Colors.iconPrimary`, `Colors.iconSecondary`, and the `OnImage` and `OnEmphasis` forms of the text and icon colors
+- Color: `Colors.negative`, `Colors.textAccent`, `Colors.textPrimary`, `Colors.textSecondary`, `Colors.iconPrimary`, `Colors.iconSecondary`, and the `OnImage` and `OnEmphasis` forms of the text and icon colors
 - Type: `Typography.headline2`, `Typography.headline4Emphasized`, `Typography.body2`, `Typography.button2`, `Typography.caption1`, `Typography.caption2`, `PDSTextScale.content`
 - Spacing: `Spacing.xxxs`, `Spacing.xxs`, `Spacing.xs`, `Spacing.sm`, `Spacing.md`
 - Shape: `IconSize.xxSmall`, `IconSize.xSmall`, `IconSize.medium`, `IconSize.large`

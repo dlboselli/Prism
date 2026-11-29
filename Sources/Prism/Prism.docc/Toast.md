@@ -2,16 +2,36 @@
 
 A short message that appears at the bottom of a view and dismisses itself.
 
+@Metadata {
+    @TitleHeading("Feedback and status")
+}
+
 ## Overview
 
+@TabNavigator {
+    @Tab("Preview") {
+        ![A toast that reads Friend request sent, with a check icon.](toast-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        @State private var showToast = false
+
+        content
+            .pdsToast(isPresented: $showToast, variant: .positive, message: "Request sent")
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
 Present a toast with the `pdsToast(isPresented:variant:message:duration:)` modifier. Set the binding to `true` to show it. The modifier sets it back to `false` after `duration` seconds.
-
-```swift
-@State private var showToast = false
-
-content
-    .pdsToast(isPresented: $showToast, variant: .positive, message: "Request sent")
-```
 
 The toast is an overlay aligned to the bottom of the view you attach the modifier to, with `Spacing.lg` below it. Attach the modifier to a view that fills the screen. The modifier adds no horizontal margin, so a long message can reach the side edges of that view.
 
@@ -32,7 +52,7 @@ To place the toast view yourself, use `PDSToast(variant:message:)`. It has no de
 
 ## Variants
 
-The variant changes only the icon and the icon color. The text and the background are the same for all four.
+The variant changes only the icon and the icon color. The text and the glass are the same for all four.
 
 | Variant | SF Symbol | Icon color | Use it for |
 |---|---|---|---|
@@ -49,17 +69,16 @@ The variant changes only the icon and the icon color. The text and the backgroun
 
 **Dynamic Type.** The message uses `Typography.headline4` and scales. There is no fixed height, but the two line limit truncates long messages, sooner at large text sizes. The icon is a fixed 16 point system font and does not scale.
 
-**Appearance.** Text, background, and icon colors are semantic tokens with light and dark values. The variant is shown by both icon shape and color.
+**Appearance.** Text and icon colors are semantic tokens with light and dark values. The toast sits on a Liquid Glass capsule, which the system adapts to the appearance and to the Reduce Transparency and Increase Contrast settings. The variant is shown by both icon shape and color.
 
 **Motion.** The modifier reads `accessibilityReduceMotion`. By default the toast slides up from the bottom edge with a fade, using `Motion.springGentle`. With Reduce Motion on, it fades only, using `Motion.quick`.
 
 ## Tokens used
 
-- Color: `Colors.textPrimary`, `Colors.backgroundPopover`, `Colors.iconSecondary`, `Colors.positive`, `Colors.negative`, `Colors.warning`
+- Color: `Colors.textPrimary`, `Colors.iconSecondary`, `Colors.positive`, `Colors.negative`, `Colors.warning`
 - Type: `Typography.headline4`
 - Spacing: `Spacing.xs`, `Spacing.sm`, `Spacing.md`, `Spacing.lg`
 - Shape: `IconSize.medium`
-- Shadow: `Shadows.raised`
 - Motion: `Motion.springGentle`, `Motion.quick`
 
 ## Topics

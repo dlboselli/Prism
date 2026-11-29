@@ -2,19 +2,35 @@
 
 A brief message that appears over content to confirm the result of an action.
 
+@Metadata {
+    @TitleHeading("Feedback and status")
+}
+
 ## Overview
 
-A banner is a dark card at the bottom or top edge of a view. It shows a message with an optional icon or avatar and an optional action. By default it dismisses itself after three seconds, and it can be swiped away.
+@TabNavigator {
+    @Tab("Usage") {
+        ```swift
+        FeedView()
+            .pdsBanner(
+                message: "Post deleted",
+                actionText: "Undo",
+                action: { restorePost() },
+                isPresented: $showBanner
+            )
+        ```
+    }
 
-```swift
-FeedView()
-    .pdsBanner(
-        message: "Post deleted",
-        actionText: "Undo",
-        action: { restorePost() },
-        isPresented: $showBanner
-    )
-```
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+A banner is a Liquid Glass card at the bottom or top edge of a view. It shows a message with an optional icon or avatar and an optional action. By default it dismisses itself after three seconds, and it can be swiped away.
 
 To show banners from code without a binding per message, own a ``PDSBannerManager`` and wrap your content in a ``PDSBannerContainer``.
 
@@ -40,7 +56,7 @@ Present a banner with `pdsBanner(message:type:icon:avatarURL:avatarInitials:acti
 |---|---|---|---|
 | `message` | `String` | Required | The text, limited to two lines |
 | `type` | ``PDSBannerType`` | `.neutral` | The default icon and its color |
-| `icon` | `String?` | `nil` | An SF Symbol name that replaces the type's icon, drawn in `Colors.iconPrimaryOnEmphasis` |
+| `icon` | `String?` | `nil` | An SF Symbol name that replaces the type's icon, drawn in `Colors.iconPrimary` |
 | `avatarURL` | `URL?` | `nil` | A small avatar shown in place of the icon |
 | `avatarInitials` | `String?` | `nil` | An initials avatar, used when there is no URL |
 | `actionText` | `String?` | `nil` | The title of a trailing text button |
@@ -68,7 +84,7 @@ Present a banner with `pdsBanner(message:type:icon:avatarURL:avatarInitials:acti
 | `.error` | `exclamationmark.circle.fill` | `Colors.negative` |
 | `.warning` | `exclamationmark.triangle.fill` | `Colors.warning` |
 
-The card background and the text color are the same for every type. Only the icon changes.
+The glass and the text color are the same for every type. Only the icon changes.
 
 ## States
 
@@ -82,17 +98,16 @@ The card background and the text color are the same for every type. Only the ico
 
 **Dynamic Type.** The message uses `Typography.body3` and the action uses `Typography.button3`, which scale with the user's setting. There is no fixed height. The message is limited to two lines, so long text truncates at large sizes. The icon is a fixed 18 points.
 
-**Appearance.** The banner forces the dark color scheme on its content and uses `Colors.backgroundCardInverse`, so it looks the same in light and dark appearance.
+**Appearance.** Text and icon colors are semantic tokens with light and dark values, so the banner follows the appearance. The system draws the glass and adapts it to the Reduce Transparency and Increase Contrast settings.
 
 **Motion.** The banner slides in from its edge and fades, and leaves the same way. The file animates these changes with `Motion.move` and `Motion.collapse`, which are short springs. The code checks `accessibilityReduceMotion`. When it is on, the transition is a fade with no slide. A drag still moves the banner with the finger.
 
 ## Tokens used
 
-- Color: `Colors.backgroundCardInverse`, `textPrimaryOnEmphasis`, `iconPrimaryOnEmphasis`, `textAccent`, `positive`, `negative`, `warning`
+- Color: `Colors.textPrimary`, `iconPrimary`, `textAccent`, `positive`, `negative`, `warning`
 - Type: `Typography.body3`, `button3`
 - Spacing: `Spacing.sm`, `smPlus`, `md`
 - Shape: `CornerRadius.card`
-- Shadow: `Shadows.floating`
 - Motion: `Motion.move`, `Motion.collapse`
 
 ## Topics

@@ -46,14 +46,17 @@ public struct PDSSubNavigationBar: View {
     
     public var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Spacing.xs) {
-                ForEach(items) { item in
-                    subNavButton(for: item)
+            GlassEffectContainer(spacing: Spacing.xxs) {
+                HStack(spacing: Spacing.xs) {
+                    ForEach(items) { item in
+                        subNavButton(for: item)
+                    }
                 }
+                .padding(.horizontal, Spacing.md)
+                .padding(.vertical, Spacing.xs)
             }
-            .padding(.horizontal, Spacing.md)
-            .padding(.vertical, Spacing.xs)
         }
+        .scrollClipDisabled()
     }
     
     @ViewBuilder
@@ -99,37 +102,34 @@ public struct PDSSubNavigationBar: View {
         .foregroundColor(standardForegroundColor(isSelected: isSelected))
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.xs)
-        .background(
-            Capsule()
-                .fill(standardBackgroundColor(isSelected: isSelected))
-        )
+        .pdsGlass(in: Capsule(), tint: glassTint(isSelected: isSelected), interactive: true)
     }
     
     private func standardForegroundColor(isSelected: Bool) -> Color {
         switch context {
         case .surface:
-            return isSelected ? Colors.Button.primarySubtleText : Colors.textPrimary
+            return isSelected ? Colors.textPrimaryOnEmphasis : Colors.textPrimary
         case .onImage:
             // On media: active uses black text on white bg, inactive uses white text
             return isSelected ? Colors.gray950 : Colors.textPrimaryOnImage
         }
     }
     
-    private func standardBackgroundColor(isSelected: Bool) -> Color {
+    /// Every item sits on glass. The selected one is tinted.
+    private func glassTint(isSelected: Bool) -> Color? {
+        guard isSelected else { return nil }
         switch context {
         case .surface:
-            // Surface: primary subtle bg for active, transparent for inactive
-            return isSelected ? Colors.Button.primarySubtleBackground : Color.clear
+            return Colors.accent
         case .onImage:
-            // On media: white for active, transparent for inactive
-            return isSelected ? Colors.white : Color.clear
+            return Colors.white
         }
     }
-    
+
     private func badgeTextColor(isSelected: Bool) -> Color {
         switch context {
         case .surface:
-            return isSelected ? Colors.Button.primarySubtleText : Colors.textPrimary
+            return isSelected ? Colors.textPrimaryOnEmphasis : Colors.textPrimary
         case .onImage:
             // On media: active uses black text on white bg, inactive uses white text
             return isSelected ? Colors.gray950 : Colors.textPrimaryOnImage
@@ -139,7 +139,7 @@ public struct PDSSubNavigationBar: View {
     private func badgeBackgroundColor(isSelected: Bool) -> Color {
         switch context {
         case .surface:
-            return isSelected ? Colors.accentSubtle : Colors.backgroundCard
+            return isSelected ? Colors.whiteAlpha20 : Colors.backgroundSubtle
         case .onImage:
             // On media: active uses light gray on white bg, inactive uses translucent white
             return isSelected ? Colors.gray200 : Colors.white.opacity(0.1)

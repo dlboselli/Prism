@@ -72,9 +72,7 @@ public struct PDSToast: View {
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)
-        .background(Colors.backgroundPopover)
-        .clipShape(Capsule())
-        .shadow(Shadows.raised)
+        .pdsGlass(in: Capsule())
         .accessibilityElement(children: .combine)
     }
 }

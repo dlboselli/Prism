@@ -2,36 +2,34 @@ import SwiftUI
 
 // MARK: - Toggle Style
 
-/// PDS Toggle style - custom switch appearance
+/// PDS toggle style: the label in Prism type, with the system switch tinted in the accent color.
+///
+/// The switch is the system one, so it follows the look of the iOS version it runs on.
 public struct PDSToggleStyle: ToggleStyle {
     public var isEnabled: Bool = true
 
     public init(isEnabled: Bool = true) {
         self.isEnabled = isEnabled
     }
-    
+
     public func makeBody(configuration: Configuration) -> some View {
-        HStack {
+        Toggle(isOn: configuration.$isOn) {
             configuration.label
                 .typography(Typography.body2)
                 .foregroundColor(isEnabled ? Colors.textPrimary : Colors.textDisabled)
-            
-            Spacer()
-            
-            PDSSwitch(isOn: configuration.$isOn, isEnabled: isEnabled)
         }
+        .toggleStyle(.switch)
+        .tint(Colors.accent)
+        .disabled(!isEnabled)
     }
 }
 
-/// Standalone PDS Switch component
+/// The system switch on its own, tinted in the accent color.
+///
+/// It has no visible label. Add `accessibilityLabel(_:)` so VoiceOver can name it.
 public struct PDSSwitch: View {
     @Binding public var isOn: Bool
     public var isEnabled: Bool = true
-    
-    private let trackWidth: CGFloat = 51
-    private let trackHeight: CGFloat = 31
-    private let thumbSize: CGFloat = 27
-    private let thumbPadding: CGFloat = 2
 
     public init(
         isOn: Binding<Bool>,
@@ -40,59 +38,13 @@ public struct PDSSwitch: View {
         self._isOn = isOn
         self.isEnabled = isEnabled
     }
-    
+
     public var body: some View {
-        Button {
-            if isEnabled {
-                isOn.toggle()
-            }
-        } label: {
-            ZStack(alignment: isOn ? .trailing : .leading) {
-                // Track
-                RoundedRectangle(cornerRadius: trackHeight / 2)
-                    .fill(trackColor)
-                    .frame(width: trackWidth, height: trackHeight)
-                
-                // Thumb
-                thumbView
-                    .padding(thumbPadding)
-            }
-            .animation(Motion.standard, value: isOn)
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Toggle")
-        .accessibilityValue(isOn ? "On" : "Off")
-        .accessibilityAddTraits(isEnabled ? .isButton : [.isButton, .isStaticText])
-        .accessibilityHint(isEnabled ? "Double tap to toggle" : "Disabled")
-    }
-    
-    private var trackColor: Color {
-        if !isEnabled {
-            return Colors.switchDisabledBackground
-        }
-        return isOn ? Colors.switchOnBackground : Colors.switchOffBackground
-    }
-    
-    private var thumbColor: Color {
-        if !isEnabled {
-            return Colors.switchDisabledHandle
-        }
-        return isOn ? Colors.switchOnHandle : Colors.switchOffHandle
-    }
-    
-    @ViewBuilder
-    private var thumbView: some View {
-        if isEnabled {
-            Circle()
-                .fill(thumbColor)
-                .frame(width: thumbSize, height: thumbSize)
-                .shadow(Shadows.raised)
-        } else {
-            Circle()
-                .fill(thumbColor)
-                .frame(width: thumbSize, height: thumbSize)
-        }
+        Toggle(isOn: $isOn) { EmptyView() }
+            .labelsHidden()
+            .toggleStyle(.switch)
+            .tint(Colors.accent)
+            .disabled(!isEnabled)
     }
 }
 
@@ -110,38 +62,41 @@ public struct PDSToggleWithDescriptionStyle: ToggleStyle {
         self.description = description
         self.isEnabled = isEnabled
     }
-    
+
     public func makeBody(configuration: Configuration) -> some View {
-        HStack(alignment: .top) {
+        Toggle(isOn: configuration.$isOn) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 configuration.label
                     .typography(Typography.body2)
                     .foregroundColor(isEnabled ? Colors.textPrimary : Colors.textDisabled)
-                
+
                 Text(description)
                     .typography(Typography.body4)
                     .foregroundColor(isEnabled ? Colors.textSecondary : Colors.textDisabled)
             }
-            
-            Spacer()
-            
-            PDSSwitch(isOn: configuration.$isOn, isEnabled: isEnabled)
         }
+        .toggleStyle(.switch)
+        .tint(Colors.accent)
+        .disabled(!isEnabled)
     }
 }
 
 // MARK: - Compact Toggle Style
 
-/// Compact toggle style without label
+/// Compact toggle style: the switch only. The label is hidden but still read by VoiceOver.
 public struct PDSCompactToggleStyle: ToggleStyle {
     public var isEnabled: Bool = true
 
     public init(isEnabled: Bool = true) {
         self.isEnabled = isEnabled
     }
-    
+
     public func makeBody(configuration: Configuration) -> some View {
-        PDSSwitch(isOn: configuration.$isOn, isEnabled: isEnabled)
+        Toggle(isOn: configuration.$isOn) { configuration.label }
+            .labelsHidden()
+            .toggleStyle(.switch)
+            .tint(Colors.accent)
+            .disabled(!isEnabled)
     }
 }
 

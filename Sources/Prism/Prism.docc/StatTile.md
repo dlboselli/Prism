@@ -2,18 +2,38 @@
 
 A value and a label shown together, as a plain pair or inside a card.
 
-## Overview
-
-A stat tile shows one number or short value above a caption. Use the plain style in a row of profile stats and the card style in a grid of metrics.
-
-```swift
-HStack(spacing: Spacing.xl) {
-    PDSStatTile(value: "48", label: "Posts")
-    PDSStatTile(value: "12.5K", label: "Followers")
+@Metadata {
+    @TitleHeading("Content")
 }
 
-PDSStatTile(value: "1.2M", label: "Impressions", style: .card)
-```
+## Overview
+
+@TabNavigator {
+    @Tab("Preview") {
+        ![Stat tiles for posts, followers, and following, and two larger tiles.](stattile-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        HStack(spacing: Spacing.xl) {
+            PDSStatTile(value: "48", label: "Posts")
+            PDSStatTile(value: "12.5K", label: "Followers")
+        }
+
+        PDSStatTile(value: "1.2M", label: "Impressions", style: .card)
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+A stat tile shows one number or short value above a caption. Use the plain style in a row of profile stats and the card style in a grid of metrics.
 
 The tile does not format numbers. Pass `value` as the string you want shown.
 

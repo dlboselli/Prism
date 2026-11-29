@@ -2,17 +2,37 @@
 
 Rows for settings screens and lists: a composable base cell, ten ready-made cells, accessories, and a group container.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-Use a ready-made cell when one fits, and wrap related cells in ``PDSCellGroup`` to get the rounded card shape.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Basic cells for profile, account, and language, and navigation cells with chevrons.](listcell-preview)
+    }
 
-```swift
-PDSCellGroup {
-    PDSNavigationCell(title: "Privacy") { showPrivacy() }
-    PDSToggleCell(title: "Notifications", isOn: $notificationsOn)
-    PDSDetailCell(title: "Version", detail: "2.4.1")
+    @Tab("Usage") {
+        ```swift
+        PDSCellGroup {
+            PDSNavigationCell(title: "Privacy") { showPrivacy() }
+            PDSToggleCell(title: "Notifications", isOn: $notificationsOn)
+            PDSDetailCell(title: "Version", detail: "2.4.1")
+        }
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
 }
-```
+
+Use a ready-made cell when one fits, and wrap related cells in ``PDSCellGroup`` to get the rounded card shape.
 
 Build your own row with ``PDSCell``, which takes a title, an optional subtitle, and a view on each side.
 

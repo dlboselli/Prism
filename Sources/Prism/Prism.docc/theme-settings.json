@@ -1,0 +1,33 @@
+{
+  "theme": {
+    "color": {
+      "documentation-intro-fill": {
+        "light": "#FFFFFF",
+        "dark": "#000000"
+      },
+      "documentation-intro-accent": {
+        "light": "#1B8A45",
+        "dark": "#3CC46E"
+      },
+      "documentation-intro-eyebrow": {
+        "light": "#1B8A45",
+        "dark": "#3CC46E"
+      },
+      "link": {
+        "light": "#1B8A45",
+        "dark": "#3CC46E"
+      },
+      "focus-color": {
+        "light": "rgba(27, 138, 69, 0.35)",
+        "dark": "rgba(60, 196, 110, 0.35)"
+      },
+      "focus-border-color": {
+        "light": "#1B8A45",
+        "dark": "#3CC46E"
+      }
+    },
+    "typography": {
+      "html-font": "Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif"
+    }
+  }
+}

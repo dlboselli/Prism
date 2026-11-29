@@ -5,7 +5,7 @@
 //  Created by David Boselli on 11/22/25.
 //
 
-import Prism
+@_spi(Catalog) import Prism
 import SwiftUI
 
 @main
@@ -35,10 +35,24 @@ struct PrismApp: App {
         (AppearanceMode(rawValue: appearanceMode) ?? .auto).colorScheme
     }
     
+    /// Set by `docs-site/capture.sh`: `-PrismCapture Toggle` shows that component's
+    /// preview on its own, so the script can take a picture of it for the docs.
+    private var captureName: String? {
+        UserDefaults.standard.string(forKey: "PrismCapture")
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .preferredColorScheme(colorScheme)
+            if let captureName {
+                PrismCatalog.preview(captureName)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Colors.backgroundSurface)
+                    .statusBarHidden()
+                    .persistentSystemOverlays(.hidden)
+            } else {
+                ContentView()
+                    .preferredColorScheme(colorScheme)
+            }
         }
     }
 }

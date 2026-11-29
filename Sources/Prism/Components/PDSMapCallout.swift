@@ -30,30 +30,26 @@ public struct PDSMapCallout: View {
 
     public var body: some View {
         Button(action: { onTap?() }) {
-            VStack(spacing: 0) {
-                VStack(spacing: 1) {
-                    Text(title)
-                        .typography(Typography.headline4)
-                        .foregroundColor(Colors.textPrimary)
+            VStack(spacing: 1) {
+                Text(title)
+                    .typography(Typography.headline4)
+                    .foregroundColor(Colors.textPrimary)
+                    .lineLimit(1)
+
+                if let subtitle = subtitle {
+                    Text(subtitle)
+                        .typography(Typography.caption2)
+                        .foregroundColor(Colors.textSecondary)
                         .lineLimit(1)
-
-                    if let subtitle = subtitle {
-                        Text(subtitle)
-                            .typography(Typography.caption2)
-                            .foregroundColor(Colors.textSecondary)
-                            .lineLimit(1)
-                    }
                 }
-                .padding(.horizontal, Spacing.sm)
-                .padding(.vertical, Spacing.xs)
-                .background(Colors.backgroundPopover)
-                .clipShape(RoundedRectangle(cornerRadius: CornerRadius.medium))
-
-                Triangle()
-                    .fill(Colors.backgroundPopover)
-                    .frame(width: 14, height: 7)
             }
-            .shadow(Shadows.raised)
+            .padding(.horizontal, Spacing.sm)
+            .padding(.vertical, Spacing.xs)
+            .padding(.bottom, CalloutShape.pointerHeight)
+            .pdsGlass(
+                in: CalloutShape(cornerRadius: CornerRadius.medium),
+                interactive: onTap != nil
+            )
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
@@ -61,15 +57,29 @@ public struct PDSMapCallout: View {
     }
 }
 
-// MARK: - Pointer
+// MARK: - Shape
 
-private struct Triangle: Shape {
+/// A rounded bubble with a pointer under its center, drawn as one outline so the glass covers both.
+private struct CalloutShape: Shape {
+    static let pointerWidth: CGFloat = 14
+    static let pointerHeight: CGFloat = 7
+
+    let cornerRadius: CGFloat
+
     func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.minX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-        path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-        path.closeSubpath()
+        let bubble = CGRect(
+            x: rect.minX,
+            y: rect.minY,
+            width: rect.width,
+            height: rect.height - Self.pointerHeight
+        )
+        var path = Path(roundedRect: bubble, cornerRadius: cornerRadius, style: .continuous)
+        var pointer = Path()
+        pointer.move(to: CGPoint(x: bubble.midX - Self.pointerWidth / 2, y: bubble.maxY))
+        pointer.addLine(to: CGPoint(x: bubble.midX + Self.pointerWidth / 2, y: bubble.maxY))
+        pointer.addLine(to: CGPoint(x: bubble.midX, y: rect.maxY))
+        pointer.closeSubpath()
+        path.addPath(pointer)
         return path
     }
 }

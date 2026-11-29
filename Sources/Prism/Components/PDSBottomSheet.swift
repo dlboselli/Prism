@@ -86,8 +86,8 @@ public struct PDSBottomSheetModifier<SheetContent: View>: ViewModifier {
                 sheetContentView
                     .presentationDetents(Set(detents.map { $0.presentationDetent }))
                     .presentationDragIndicator(showDragIndicator ? .visible : .hidden)
-                    .presentationCornerRadius(CornerRadius.sheet)
-                    .presentationBackground(Colors.backgroundBottomSheet)
+                    // No custom background or corner radius: the system draws the sheet
+                    // in Liquid Glass and matches its corners to the device.
             }
     }
     
@@ -113,9 +113,9 @@ public struct PDSBottomSheetModifier<SheetContent: View>: ViewModifier {
                                 .font(.system(size: IconSize.small, weight: .semibold))
                                 .foregroundColor(Colors.iconSecondary)
                                 .frame(width: 32, height: 32)
-                                .background(Colors.backgroundSubtle)
-                                .clipShape(Circle())
+                                .pdsGlass(in: Circle(), interactive: true)
                         }
+                        .buttonStyle(.plain)
                         .accessibilityLabel("Close")
                     }
                 }
@@ -162,13 +162,6 @@ extension View {
             sheetContent: content
         ))
     }
-}
-
-// MARK: - Corner Radius Extension
-
-extension CornerRadius {
-    /// Corner radius for bottom sheets (28pt)
-    public static let sheet: CGFloat = 28
 }
 
 // MARK: - Preview

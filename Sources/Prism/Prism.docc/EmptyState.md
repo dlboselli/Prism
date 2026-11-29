@@ -2,19 +2,39 @@
 
 A centered symbol, title, and optional message and button for a view with nothing to show.
 
+@Metadata {
+    @TitleHeading("Feedback and status")
+}
+
 ## Overview
 
-``PDSEmptyState`` fills the available width and stacks its parts vertically. It does not set its own height, so place it in a container that centers it.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Two empty states. One has an icon, a title, a message, and a button. The other has an icon and a title.](emptystate-preview)
+    }
 
-```swift
-PDSEmptyState(
-    icon: "bell",
-    title: "No activity yet",
-    message: "When people interact with you, it shows up here.",
-    actionTitle: "Find friends",
-    action: { showFriendSearch() }
-)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSEmptyState(
+            icon: "bell",
+            title: "No activity yet",
+            message: "When people interact with you, it shows up here.",
+            actionTitle: "Find friends",
+            action: { showFriendSearch() }
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSEmptyState`` fills the available width and stacks its parts vertically. It does not set its own height, so place it in a container that centers it.
 
 Only `icon` and `title` are required. Leave out the message and the button when the title says enough.
 

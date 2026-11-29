@@ -2,22 +2,42 @@
 
 The author row at the top of a post, in a standard and a compact layout.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSPostHeader`` shows an avatar, the author name, an optional subtitle, a timestamp line, and optional more and close buttons. ``PDSPostHeaderCompact`` is a single line with a small avatar, the name, and the timestamp.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Post headers with an avatar, a name, and a time, and a compact variant.](postheader-preview)
+    }
 
-```swift
-PDSPostHeader(
-    authorName: "Jane Smith",
-    authorInitials: "JS",
-    subtitle: "is at San Francisco, CA",
-    timestamp: "5h",
-    privacy: .friends,
-    isVerified: true,
-    onAuthorTap: { showProfile() },
-    onMoreTap: { showMenu() }
-)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSPostHeader(
+            authorName: "Jane Smith",
+            authorInitials: "JS",
+            subtitle: "is at San Francisco, CA",
+            timestamp: "5h",
+            privacy: .friends,
+            isVerified: true,
+            onAuthorTap: { showProfile() },
+            onMoreTap: { showMenu() }
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSPostHeader`` shows an avatar, the author name, an optional subtitle, a timestamp line, and optional more and close buttons. ``PDSPostHeaderCompact`` is a single line with a small avatar, the name, and the timestamp.
 
 The header does not format dates. Pass `timestamp` as the text you want shown. The standard header adds its own padding, `Spacing.md` on the sides and `Spacing.sm` above and below. The compact header adds none.
 

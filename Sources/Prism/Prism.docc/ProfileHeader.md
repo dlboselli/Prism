@@ -2,27 +2,47 @@
 
 The top of a profile page, with an avatar, stats, name, username, bio, and up to two actions.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSProfileHeader`` stacks three rows. The first holds an 80 pt avatar and a row of stat tiles. The second holds the name, the username, and the bio. The third holds the action buttons.
+@TabNavigator {
+    @Tab("Preview") {
+        ![A profile header with an avatar, three stats, a name, a bio, and follow and message buttons.](profileheader-preview)
+    }
 
-```swift
-PDSProfileHeader(
-    name: "Sarah Chen",
-    username: "sarahchen",
-    bio: "Product designer. Coffee enthusiast.",
-    isVerified: true,
-    stats: [
-        (value: "48", label: "Posts"),
-        (value: "12.5K", label: "Followers"),
-        (value: "892", label: "Following")
-    ],
-    primaryActionTitle: "Follow",
-    secondaryActionTitle: "Message",
-    onPrimaryAction: { follow() },
-    onSecondaryAction: { message() }
-)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSProfileHeader(
+            name: "Sarah Chen",
+            username: "sarahchen",
+            bio: "Product designer. Coffee enthusiast.",
+            isVerified: true,
+            stats: [
+                (value: "48", label: "Posts"),
+                (value: "12.5K", label: "Followers"),
+                (value: "892", label: "Following")
+            ],
+            primaryActionTitle: "Follow",
+            secondaryActionTitle: "Message",
+            onPrimaryAction: { follow() },
+            onSecondaryAction: { message() }
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSProfileHeader`` stacks three rows. The first holds an 80 pt avatar and a row of stat tiles. The second holds the name, the username, and the bio. The third holds the action buttons.
 
 Pass `username` without the "@". The header adds it. Stat values are strings, so format the numbers before you pass them. The header adds `Spacing.md` of padding on every side.
 

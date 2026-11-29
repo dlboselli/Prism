@@ -81,7 +81,6 @@ extension PDSPostCard {
         onAuthorTap: (() -> Void)? = nil,
         onLike: (() -> Void)? = nil,
         onComment: (() -> Void)? = nil,
-        onShare: (() -> Void)? = nil,
         onSave: (() -> Void)? = nil
     ) {
         let liked = isLiked ?? post.isLiked
@@ -98,13 +97,11 @@ extension PDSPostCard {
             mediaImage: post.mediaImages.first,
             likeCount: likeCount,
             commentCount: post.commentCount,
-            shareCount: post.shareCount,
             isLiked: liked,
             isSaved: isSaved ?? post.isSaved,
             onAuthorTap: onAuthorTap,
             onLike: onLike,
             onComment: onComment,
-            onShare: onShare,
             onSave: onSave
         )
     }

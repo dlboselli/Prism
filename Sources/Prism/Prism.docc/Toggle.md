@@ -2,14 +2,34 @@
 
 A switch for an on or off setting, in three layouts.
 
+@Metadata {
+    @TitleHeading("Actions")
+}
+
 ## Overview
 
-A Prism toggle is a SwiftUI `Toggle` with a style applied. The style lays out the label and draws a custom switch, ``PDSSwitch``, in place of the system one.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Toggles: standard, with a description, and switch only.](toggle-preview)
+    }
 
-```swift
-Toggle("Notifications", isOn: $notificationsOn)
-    .pdsToggle()
-```
+    @Tab("Usage") {
+        ```swift
+        Toggle("Notifications", isOn: $notificationsOn)
+            .pdsToggle()
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+A Prism toggle is a SwiftUI `Toggle` with a style applied. The style sets the label's type and color and tints the system switch with the accent color. Because the switch is the system one, it follows the look of the iOS version it runs on.
 
 Only the switch responds to taps. The label is not part of the tap area.
 
@@ -26,7 +46,7 @@ Three modifiers apply the three styles. Each takes `isEnabled`, which defaults t
 | Parameter | Type | Default | What it controls |
 |---|---|---|---|
 | `description` | `String` | Required | Secondary text under the label. Only on `pdsToggle(description:isEnabled:)` |
-| `isEnabled` | `Bool` | `true` | Disabled colors and behavior when false |
+| `isEnabled` | `Bool` | `true` | Disables the switch and dims the label when false |
 
 ```swift
 Toggle("Push Notifications", isOn: $pushOn)
@@ -35,46 +55,42 @@ Toggle("Push Notifications", isOn: $pushOn)
 
 ### Switch
 
-`PDSSwitch(isOn:isEnabled:)` is the switch by itself, for layouts where you place the label yourself.
+`PDSSwitch(isOn:isEnabled:)` is the system switch by itself, tinted with the accent color, for layouts where you place the label yourself.
 
 | Parameter | Type | Default | What it controls |
 |---|---|---|---|
 | `isOn` | `Binding<Bool>` | Required | The value. A tap flips it |
-| `isEnabled` | `Bool` | `true` | Disabled colors, and whether a tap changes the value |
+| `isEnabled` | `Bool` | `true` | Whether the switch can be changed |
 
-The switch is a fixed size: a 51 by 31 point track with a 27 point thumb.
+The size of the switch is the system's.
 
 ## States
 
-- **Off.** Track in `Colors.switchOffBackground`, thumb on the leading side.
-- **On.** Track in `Colors.switchOnBackground`, thumb on the trailing side. The thumb slides with `Motion.standard`.
-- **Disabled.** `isEnabled: false` uses `Colors.switchDisabledBackground` and `Colors.switchDisabledHandle`, removes the thumb shadow, turns the label and description `Colors.textDisabled`, and ignores taps. The thumb still shows the on or off position.
+- **Off.** The system's off track, with the thumb on the leading side.
+- **On.** The track is tinted with `Colors.accent`, with the thumb on the trailing side. The system animates the change.
+- **Disabled.** `isEnabled: false` disables the switch, which the system dims, and turns the label and description `Colors.textDisabled`. The thumb still shows the on or off position.
 
-Use `isEnabled: false` to disable a toggle. It applies the disabled colors and ignores taps. `disabled(true)` on the `Toggle` blocks the tap without changing the colors.
+Use `isEnabled: false` to disable a toggle. `disabled(true)` on the `Toggle` disables the switch without changing the label color.
 
-The switch responds to taps only. It cannot be dragged.
+The switch responds to taps and to dragging the thumb.
 
 ## Accessibility
 
-**VoiceOver.** The switch is one element with the label "Toggle", the value "On" or "Off", the button trait, and the hint "Double tap to toggle". When disabled, the hint is "Disabled". These strings are fixed English text.
+**VoiceOver.** The system switch reads the toggle's label, its value, and its trait in the user's language. The compact style hides the label on screen and still reads it. ``PDSSwitch`` has no label of its own, so add `accessibilityLabel(_:)` to it.
 
-**Dynamic Type.** The label uses `Typography.body2` and the description uses `Typography.body4`. Both scale and can wrap. The switch stays a fixed size, like the system switch.
+**Dynamic Type.** The label uses `Typography.body2` and the description uses `Typography.body4`. Both scale and can wrap. The switch stays the system's size.
 
-**Appearance.** Track, thumb, and text colors are semantic tokens. On and off are shown by thumb position as well as track color.
+**Appearance.** Text colors are semantic tokens. The system draws the switch in both appearances. On and off are shown by thumb position as well as track color.
 
-**Motion.** The thumb moves 20 points over 0.2 seconds when the value changes.
+**Motion.** The system animates the thumb and follows the Reduce Motion setting.
 
-**Touch target.** The tap area is the 51 by 31 point switch.
+**Touch target.** The tap area is the system switch.
 
 ## Tokens used
 
-- Color: `Colors.switchOnBackground`, `Colors.switchOnHandle`, `Colors.switchOffBackground`, `Colors.switchOffHandle`, `Colors.switchDisabledBackground`, `Colors.switchDisabledHandle`, `Colors.textPrimary`, `Colors.textSecondary`, `Colors.textDisabled`
+- Color: `Colors.accent`, `Colors.textPrimary`, `Colors.textSecondary`, `Colors.textDisabled`
 - Type: `Typography.body2`, `Typography.body4`
 - Spacing: `Spacing.xxs`
-- Shadow: `Shadows.raised`
-- Motion: `Motion.standard`
-
-The track and thumb dimensions are set in the component file.
 
 ## Topics
 
