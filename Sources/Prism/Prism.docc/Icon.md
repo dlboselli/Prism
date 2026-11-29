@@ -2,13 +2,33 @@
 
 SF Symbols in six sizes and twelve color variants, with animated, variable value, and tab bar versions.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSIcon`` draws one SF Symbol with a Prism size and a Prism color. Use it instead of a bare `Image(systemName:)` so symbols share the same sizes, weights, and colors.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Icons in six sizes and eight color variants.](icon-preview)
+    }
 
-```swift
-PDSIcon(systemName: "heart.fill", size: .medium, variant: .accent)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSIcon(systemName: "heart.fill", size: .medium, variant: .accent)
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSIcon`` draws one SF Symbol with a Prism size and a Prism color. Use it instead of a bare `Image(systemName:)` so symbols share the same sizes, weights, and colors.
 
 Symbol effects are added with `pdsSymbolEffect(_:isActive:)`:
 

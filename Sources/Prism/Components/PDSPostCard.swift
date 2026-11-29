@@ -31,13 +31,11 @@ public struct PDSPostCard: View {
     public let mediaImage: String?
     public let likeCount: Int
     public let commentCount: Int
-    public let shareCount: Int
     public let isLiked: Bool
     public let isSaved: Bool
     public let onAuthorTap: (() -> Void)?
     public let onLike: (() -> Void)?
     public let onComment: (() -> Void)?
-    public let onShare: (() -> Void)?
     public let onSave: (() -> Void)?
 
     public init(
@@ -49,13 +47,11 @@ public struct PDSPostCard: View {
         mediaImage: String? = nil,
         likeCount: Int = 0,
         commentCount: Int = 0,
-        shareCount: Int = 0,
         isLiked: Bool = false,
         isSaved: Bool = false,
         onAuthorTap: (() -> Void)? = nil,
         onLike: (() -> Void)? = nil,
         onComment: (() -> Void)? = nil,
-        onShare: (() -> Void)? = nil,
         onSave: (() -> Void)? = nil
     ) {
         self.authorName = authorName
@@ -66,13 +62,11 @@ public struct PDSPostCard: View {
         self.mediaImage = mediaImage
         self.likeCount = likeCount
         self.commentCount = commentCount
-        self.shareCount = shareCount
         self.isLiked = isLiked
         self.isSaved = isSaved
         self.onAuthorTap = onAuthorTap
         self.onLike = onLike
         self.onComment = onComment
-        self.onShare = onShare
         self.onSave = onSave
     }
 
@@ -106,11 +100,9 @@ public struct PDSPostCard: View {
                 isLiked: isLiked,
                 likeCount: likeCount,
                 commentCount: commentCount,
-                shareCount: shareCount,
                 isSaved: isSaved,
                 onLike: { onLike?() },
                 onComment: { onComment?() },
-                onShare: { onShare?() },
                 onSave: onSave
             )
         }
@@ -138,7 +130,6 @@ struct PDSPostCardPreview: View {
                     content: "Just finished a morning walk on the beach. Nothing beats watching the sunrise!",
                     likeCount: 85,
                     commentCount: 12,
-                    shareCount: 3,
                     isLiked: true,
                 onSave: { }
                 )
@@ -148,8 +139,7 @@ struct PDSPostCardPreview: View {
                     timestamp: "4 hr. ago",
                     content: "Shipped a major feature today. So proud of our team for making this happen.",
                     likeCount: 490,
-                    commentCount: 45,
-                    shareCount: 8
+                    commentCount: 45
                 )
             }
             .padding(.vertical, Spacing.sm)

@@ -2,28 +2,48 @@
 
 A full feed post in an outlined card, with an author header, body text, optional media, and an action row.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSPostCard`` composes three other components. ``PDSPostHeader`` shows the author and timestamp, ``PDSMedia`` holds the optional image at a 3:2 ratio, and ``PDSPostActions`` is the row of like, comment, share, and save buttons.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Two post cards, each with an author, text, like and comment counts, and a save button.](postcard-preview)
+    }
 
-```swift
-PDSPostCard(
-    authorName: "Sarah Chen",
-    authorInitials: "SC",
-    timestamp: "1 hr. ago",
-    content: "Morning walk on the beach.",
-    likeCount: 85,
-    commentCount: 12,
-    isLiked: post.isLiked,
-    onLike: { toggleLike() }
-)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSPostCard(
+            authorName: "Sarah Chen",
+            authorInitials: "SC",
+            timestamp: "1 hr. ago",
+            content: "Morning walk on the beach.",
+            likeCount: 85,
+            commentCount: 12,
+            isLiked: post.isLiked,
+            onLike: { toggleLike() }
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSPostCard`` composes three other components. ``PDSPostHeader`` shows the author and timestamp, ``PDSMedia`` holds the optional image at a 3:2 ratio, and ``PDSPostActions`` is the row of like, comment, and save buttons.
 
 The card holds no state. Keep `isLiked`, `isSaved`, and the counts in your model and update them from the closures.
 
 ## API
 
-`PDSPostCard(authorName:authorInitials:isVerified:timestamp:content:mediaImage:likeCount:commentCount:shareCount:isLiked:isSaved:onAuthorTap:onLike:onComment:onShare:onSave:)`
+`PDSPostCard(authorName:authorInitials:isVerified:timestamp:content:mediaImage:likeCount:commentCount:isLiked:isSaved:onAuthorTap:onLike:onComment:onSave:)`
 
 | Parameter | Type | Default | What it controls |
 |---|---|---|---|
@@ -35,16 +55,14 @@ The card holds no state. Keep `isLiked`, `isSaved`, and the counts in your model
 | `mediaImage` | `String?` | `nil` | Name of an image asset, loaded with `Image(_:)`. No media is shown when `nil` |
 | `likeCount` | `Int` | `0` | Count beside the like icon |
 | `commentCount` | `Int` | `0` | Count beside the comment icon |
-| `shareCount` | `Int` | `0` | Count beside the share icon |
 | `isLiked` | `Bool` | `false` | Selected state of the like button |
 | `isSaved` | `Bool` | `false` | Selected state of the save button |
 | `onAuthorTap` | `(() -> Void)?` | `nil` | Called when the avatar or name is tapped |
 | `onLike` | `(() -> Void)?` | `nil` | Called when like is tapped |
 | `onComment` | `(() -> Void)?` | `nil` | Called when comment is tapped |
-| `onShare` | `(() -> Void)?` | `nil` | Called when share is tapped |
 | `onSave` | `(() -> Void)?` | `nil` | Called when save is tapped |
 
-The like, comment, and share buttons are always shown. The save button shows when `onSave` is set.
+The like and comment buttons are always shown. The save button shows when `onSave` is set.
 
 The card does not take an avatar URL, a remote media URL, or a handler for the header's more button. Compose ``PDSPostHeader``, ``PDSMedia``, and ``PDSPostActions`` yourself when you need those.
 
@@ -60,7 +78,7 @@ There is no loading, disabled, or pressed state on the card itself.
 
 ## Accessibility
 
-**VoiceOver.** The card sets no accessibility properties of its own, so its parts are read as separate elements in order: header, body text, media, then the action buttons. Each action button is labeled "Like", "Comment", "Share", or "Save" by ``PDSPostActions``, with the count as its value and the selected trait when liked or saved. The labels are fixed English strings.
+**VoiceOver.** The card sets no accessibility properties of its own, so its parts are read as separate elements in order: header, body text, media, then the action buttons. Each action button is labeled "Like", "Comment", or "Save" by ``PDSPostActions``, with the count as its value and the selected trait when liked or saved. The labels are fixed English strings.
 
 **Dynamic Type.** The body text uses `Typography.body3`, which scales, and it wraps without a line limit. The card has no fixed height. Action icons are a fixed 20 points.
 

@@ -2,22 +2,42 @@
 
 A horizontally scrolling row of chips where one chip is selected at a time.
 
+@Metadata {
+    @TitleHeading("Actions")
+}
+
 ## Overview
 
+@TabNavigator {
+    @Tab("Preview") {
+        ![A row of filter chips with All selected.](filterbar-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        @State private var filter = "all"
+
+        PDSFilterBar(
+            items: [
+                PDSFilterItem(id: "all", title: "All"),
+                PDSFilterItem(id: "places", title: "Places", icon: "mappin"),
+                PDSFilterItem(id: "people", title: "People", icon: "person")
+            ],
+            selection: $filter
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
 ``PDSFilterBar`` takes a list of ``PDSFilterItem`` values and a binding to the selected item's `id`. Each item becomes a `Button` styled with `pdsActionChip(isSelected:icon:context:)`.
-
-```swift
-@State private var filter = "all"
-
-PDSFilterBar(
-    items: [
-        PDSFilterItem(id: "all", title: "All"),
-        PDSFilterItem(id: "places", title: "Places", icon: "mappin"),
-        PDSFilterItem(id: "people", title: "People", icon: "person")
-    ],
-    selection: $filter
-)
-```
 
 The bar adds `Spacing.md` of horizontal padding inside the scroll view, so place it edge to edge and let the chips scroll under the screen edges.
 

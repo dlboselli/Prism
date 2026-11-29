@@ -167,14 +167,14 @@ public struct PDSBanner: View {
                 // Icon (only shown if no avatar)
                 Image(systemName: iconName)
                     .font(.system(size: 18, weight: .medium))
-                    .foregroundColor(icon != nil ? Colors.iconPrimaryOnEmphasis : type.iconColor)
+                    .foregroundColor(icon != nil ? Colors.iconPrimary : type.iconColor)
                     .accessibilityHidden(true)
             }
             
             // Message
             Text(message)
                 .typography(Typography.body3)
-                .foregroundColor(Colors.textPrimaryOnEmphasis)
+                .foregroundColor(Colors.textPrimary)
                 .lineLimit(2)
                 .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -195,11 +195,7 @@ public struct PDSBanner: View {
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.smPlus)
         .frame(maxWidth: .infinity)
-        .background(
-            RoundedRectangle(cornerRadius: CornerRadius.card)
-                .fill(Colors.backgroundCardInverse)
-                .shadow(Shadows.floating)
-        )
+        .pdsGlass(in: RoundedRectangle(cornerRadius: CornerRadius.card, style: .continuous))
         .padding(.horizontal, Spacing.md)
         .gesture(
             DragGesture()
@@ -221,7 +217,6 @@ public struct PDSBanner: View {
                 }
         )
         .offset(y: offset)
-        .environment(\.colorScheme, .dark) // Force dark mode colors on dark card background
     }
     
     // MARK: - Actions

@@ -1,21 +1,37 @@
 # Bottom Sheet
 
-A modifier that presents the system sheet with Prism's corner radius, background, detents, and an optional header.
+A modifier that presents the system sheet with detents and an optional header.
+
+@Metadata {
+    @TitleHeading("Feedback and status")
+}
 
 ## Overview
 
-A Prism bottom sheet is SwiftUI's `sheet(isPresented:onDismiss:content:)` with presentation settings applied. Dragging, dimming, and dismissal are the system's. Prism supplies the 28 point corner radius, the background color, the detents, and a header with a title and a close button when you ask for them.
-
-```swift
-FeedView()
-    .pdsBottomSheet(
-        isPresented: $showFilters,
-        showCloseButton: true,
-        title: "Filters"
-    ) {
-        FilterList()
+@TabNavigator {
+    @Tab("Usage") {
+        ```swift
+        FeedView()
+            .pdsBottomSheet(
+                isPresented: $showFilters,
+                showCloseButton: true,
+                title: "Filters"
+            ) {
+                FilterList()
+            }
+        ```
     }
-```
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+A Prism bottom sheet is SwiftUI's `sheet(isPresented:onDismiss:content:)` with presentation settings applied. Dragging, dimming, dismissal, the Liquid Glass background, and the corner radius are the system's. Prism supplies the detents, and a header with a title and a glass close button when you ask for them.
 
 The modifier adds no padding around your content. The header, when shown, has its own padding.
 
@@ -59,7 +75,7 @@ The header is drawn only when `title` is set or `showCloseButton` is true. Witho
 
 **Dynamic Type.** The title uses `Typography.headline2` and scales with the user's setting. The `.small`, `.fraction`, and `.height` detents do not grow with text. Content that does not scroll can be cut off at large sizes, so put it in a `ScrollView` or include `.large` in `detents`. The close symbol is a fixed size.
 
-**Appearance.** The background is `Colors.backgroundBottomSheet` and the header colors are semantic tokens, each with a light and a dark value.
+**Appearance.** The system draws the sheet's background in both appearances. The header colors are semantic tokens, each with a light and a dark value.
 
 **Motion.** The file adds no animation of its own. Presentation and dragging are animated by the system.
 
@@ -67,13 +83,10 @@ The header is drawn only when `title` is set or `showCloseButton` is true. Witho
 
 ## Tokens used
 
-- Color: `Colors.backgroundBottomSheet`, `textPrimary`, `iconSecondary`, `backgroundSubtle`
+- Color: `Colors.textPrimary`, `iconSecondary`
 - Type: `Typography.headline2`
 - Spacing: `Spacing.lg`, `md`
 - Icon size: `IconSize.small`
-- Shape: `CornerRadius.sheet`
-
-`CornerRadius.sheet` is 28 points and is declared in this component's file as an extension of ``CornerRadius``.
 
 ## Topics
 

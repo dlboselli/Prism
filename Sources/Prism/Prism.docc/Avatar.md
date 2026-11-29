@@ -2,17 +2,37 @@
 
 A circular profile image in five sizes, with five image sources, an optional status badge, and a stacked group view.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
-``PDSAvatar`` draws a circle filled by a remote image, a local image, an SF Symbol, initials, or a placeholder. A remote image falls back to initials or the placeholder while it loads and when it fails.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Avatars in five sizes, and four source types: placeholder, symbol, initials, and fallback.](avatar-preview)
+    }
 
-```swift
-PDSAvatar(
-    source: .url(profileURL, fallback: "JD"),
-    size: .medium,
-    badge: .online
-)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSAvatar(
+            source: .url(profileURL, fallback: "JD"),
+            size: .medium,
+            badge: .online
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSAvatar`` draws a circle filled by a remote image, a local image, an SF Symbol, initials, or a placeholder. A remote image falls back to initials or the placeholder while it loads and when it fails.
 
 Use ``PDSAvatarStack`` to show several people in one overlapping row.
 

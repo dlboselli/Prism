@@ -2,14 +2,34 @@
 
 Pill-shaped button styles for filters, removable tags, authors, and emoji reactions.
 
+@Metadata {
+    @TitleHeading("Actions")
+}
+
 ## Overview
 
-An action chip is a SwiftUI `Button` with a chip style applied. The button keeps its action and its label, and Prism supplies the capsule shape, the colors, and the press feedback.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Action chips in four styles: plain, with icons, dismissible, and emoji reactions.](actionchip-preview)
+    }
 
-```swift
-Button("Photos") { filter = .photos }
-    .pdsActionChip(isSelected: filter == .photos)
-```
+    @Tab("Usage") {
+        ```swift
+        Button("Photos") { filter = .photos }
+            .pdsActionChip(isSelected: filter == .photos)
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+An action chip is a SwiftUI `Button` with a chip style applied. The button keeps its action and its label, and Prism supplies the capsule shape, the colors, and the press feedback.
 
 A chip does not store selection. Keep the selected value in your own state and pass `isSelected` each time the view updates.
 

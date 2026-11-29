@@ -9,6 +9,12 @@
 //  PDSMap and PDSPlaceCard are not covered: both draw live MapKit tiles,
 //  which load over the network and differ from run to run.
 //
+//  Liquid Glass and the system switch's thumb do not appear in these images.
+//  The tests draw the layer tree without a screen, and glass is drawn by the
+//  system's compositor. The references still catch changes to layout, text,
+//  and color in the glass components. Pictures of the glass itself come from
+//  the running example app: see docs-site/capture.sh.
+//
 
 import XCTest
 @testable import Prism
@@ -107,8 +113,8 @@ final class ComponentSnapshotTests: XCTestCase {
         assertSnapshot(of: PDSProgressPreview(), named: "PDSProgress")
     }
 
-    func testReactionBar() {
-        assertSnapshot(of: PDSReactionBarPreview(), named: "PDSReactionBar")
+    func testPostActions() {
+        assertSnapshot(of: PDSPostActionsPreview(), named: "PDSPostActions")
     }
 
     func testSectionHeader() {

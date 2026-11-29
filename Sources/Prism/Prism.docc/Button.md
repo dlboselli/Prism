@@ -2,14 +2,34 @@
 
 Text buttons in seven variants, three contexts, and three sizes.
 
+@Metadata {
+    @TitleHeading("Actions")
+}
+
 ## Overview
 
-A Prism button is a SwiftUI `Button` with a style applied. You keep the system button, its action, its role, and its accessibility behavior, and Prism supplies the look.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Four buttons stacked: primary, primary subtle, secondary, and destructive.](button-variants)
+    }
 
-```swift
-Button("Save") { save() }
-    .pdsButton()
-```
+    @Tab("Usage") {
+        ```swift
+        Button("Save") { save() }
+            .pdsButton()
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+A Prism button is a SwiftUI `Button` with a style applied. You keep the system button, its action, its role, and its accessibility behavior, and Prism supplies the look.
 
 Use one primary button for the main action in a view. Give every other action a quieter variant so the main one stays obvious.
 
@@ -29,7 +49,7 @@ Apply the style with `pdsButton(variant:context:size:width:icon:iconPosition:isE
 
 Shorthand modifiers cover the common cases: `pdsPrimaryButton(size:isEnabled:)`, `pdsPrimarySubtleButton(size:isEnabled:)`, `pdsSecondaryButton(size:isEnabled:)`, `pdsDestructiveButton(size:isEnabled:)`, `pdsLargeButton(_:isEnabled:)`, and `pdsSmallButton(_:isEnabled:)`.
 
-For a round, icon-only button use `pdsCircularButton(variant:context:size:isEnabled:)`, which applies ``PDSIconOnlyButtonStyle``.
+For a round, icon-only button use `pdsCircularButton(variant:context:size:isEnabled:)`, which applies ``PDSIconOnlyButtonStyle``. A round button floats over content, so it sits on Liquid Glass tinted with the variant's color. The secondary variant is plain glass.
 
 ## Variants
 
@@ -56,6 +76,16 @@ HStack(spacing: Spacing.xs) {
 ## Contexts
 
 The context swaps the color set so a button stays legible on its background.
+
+@Row {
+    @Column {
+        ![Primary and secondary buttons on an accent colored card.](button-on-emphasis)
+    }
+
+    @Column {
+        ![Primary and secondary buttons on a photo.](button-on-image)
+    }
+}
 
 | Context | Background | Applies to |
 |---|---|---|

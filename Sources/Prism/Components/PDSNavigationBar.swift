@@ -21,9 +21,51 @@ public enum PDSTabBadge {
 
 /// Visual style variants for the navigation bar
 public enum PDSNavigationBarStyle {
-    case standard       // Solid background
-    case transparent    // Transparent with optional blur
-    case large          // Large title style
+    case standard       // Buttons sit on Liquid Glass
+    case transparent    // Bare icons with no glass behind them
+    case large          // Large title style, with glass buttons
+}
+
+// MARK: - Glass Grouping
+
+/// How a ``NavBarIconButton`` draws its glass. A navigation bar sets this for its buttons.
+enum PDSNavBarGlass {
+    /// No glass behind the icon.
+    case none
+    /// One glass circle for this button.
+    case single
+    /// One glass capsule shared with the other buttons that carry the same id.
+    case group(id: String, namespace: Namespace.ID)
+}
+
+private struct PDSNavBarGlassKey: EnvironmentKey {
+    static let defaultValue: PDSNavBarGlass = .single
+}
+
+extension EnvironmentValues {
+    var pdsNavBarGlass: PDSNavBarGlass {
+        get { self[PDSNavBarGlassKey.self] }
+        set { self[PDSNavBarGlassKey.self] = newValue }
+    }
+}
+
+private struct PDSNavBarGlassModifier: ViewModifier {
+    let glass: PDSNavBarGlass
+
+    func body(content: Content) -> some View {
+        switch glass {
+        case .none:
+            content
+        case .single:
+            content.pdsGlass(in: Capsule(), interactive: true)
+        case .group(let id, let namespace):
+            // The union draws one shape over the combined frame of the group, so the
+            // shape has to be a capsule. A circle would sit in the middle of the group.
+            content
+                .pdsGlass(in: Capsule(), interactive: true)
+                .glassEffectUnion(id: id, namespace: namespace)
+        }
+    }
 }
 
 // MARK: - Navigation Bar Context
@@ -62,11 +104,15 @@ public struct PDSNavigationAction: Identifiable {
 
 // MARK: - Navigation Bar
 
-/// PDS Navigation Bar with full SF Symbol support
+/// PDS Navigation Bar with full SF Symbol support.
+///
+/// The bar has no background of its own. Its leading and trailing buttons float on
+/// Liquid Glass, grouped into one capsule per side, and content can scroll beneath it.
 public struct PDSNavigationBar<TitleContent: View, LeadingContent: View, TrailingContent: View>: View {
     public var style: PDSNavigationBarStyle = .standard
     public var context: PDSNavigationBarContext = .surface
-    public var showDivider: Bool = true
+
+    @Namespace private var glassNamespace
     
     @ViewBuilder public var title: () -> TitleContent
     @ViewBuilder public var leading: () -> LeadingContent
@@ -75,54 +121,51 @@ public struct PDSNavigationBar<TitleContent: View, LeadingContent: View, Trailin
     public init(
         style: PDSNavigationBarStyle = .standard,
         context: PDSNavigationBarContext = .surface,
-        showDivider: Bool = true,
         @ViewBuilder title: @escaping () -> TitleContent,
         @ViewBuilder leading: @escaping () -> LeadingContent,
         @ViewBuilder trailing: @escaping () -> TrailingContent
     ) {
         self.style = style
         self.context = context
-        self.showDivider = showDivider
         self.title = title
         self.leading = leading
         self.trailing = trailing
     }
     
     public var body: some View {
-        VStack(spacing: 0) {
+        GlassEffectContainer(spacing: Spacing.xs) {
             HStack(spacing: Spacing.xs) {
                 // Leading content
-                HStack(spacing: Spacing.xxs) {
+                HStack(spacing: 0) {
                     leading()
                 }
+                .environment(\.pdsNavBarGlass, glass(for: "leading"))
                 .frame(minWidth: 44, alignment: .leading)
-                
+
                 Spacer()
-                
+
                 // Title
                 title()
                     .foregroundStyle(titleColor)
-                
+
                 Spacer()
-                
+
                 // Trailing content
-                HStack(spacing: Spacing.xxs) {
+                HStack(spacing: 0) {
                     trailing()
                 }
+                .environment(\.pdsNavBarGlass, glass(for: "trailing"))
                 .frame(minWidth: 44, alignment: .trailing)
             }
             .frame(height: style == .large ? 96 : 44)
             .padding(.horizontal, Spacing.md)
-            .background(backgroundColor)
-            
-            if showDivider && style == .standard {
-                Rectangle()
-                    .fill(Colors.separator)
-                    .frame(height: 1)
-            }
         }
     }
-    
+
+    private func glass(for side: String) -> PDSNavBarGlass {
+        style == .transparent ? .none : .group(id: side, namespace: glassNamespace)
+    }
+
     private var titleColor: Color {
         switch context {
         case .surface:
@@ -131,19 +174,6 @@ public struct PDSNavigationBar<TitleContent: View, LeadingContent: View, Trailin
             return Colors.textPrimaryOnImage
         case .onEmphasis:
             return Colors.textPrimaryOnEmphasis
-        }
-    }
-    
-    private var backgroundColor: some ShapeStyle {
-        switch (style, context) {
-        case (.standard, _):
-            return AnyShapeStyle(Colors.backgroundNavBar)
-        case (.transparent, .surface):
-            return AnyShapeStyle(Color.clear)
-        case (.transparent, .onImage), (.transparent, .onEmphasis):
-            return AnyShapeStyle(Color.clear)
-        case (.large, _):
-            return AnyShapeStyle(Colors.backgroundNavBar)
         }
     }
 }
@@ -270,25 +300,28 @@ public struct NavBarIconButton: View {
     }
     
     @State private var animationTrigger = false
-    
+    @Environment(\.pdsNavBarGlass) private var glass
+
     public var body: some View {
         Button {
             animationTrigger.toggle()
             action()
         } label: {
-            ZStack(alignment: .topTrailing) {
-                Image(systemName: icon)
-                    .font(.system(size: IconSize.large, weight: .medium))
-                    .foregroundStyle(iconColor)
-                    .symbolEffect(.bounce, value: animationTrigger)
-                    .frame(width: 44, height: 44)
-                
-                // Badge
-                if let badge = badge {
-                    badgeView(for: badge)
-                        .offset(x: 8, y: 4)
+            Image(systemName: icon)
+                .font(.system(size: IconSize.large, weight: .medium))
+                .foregroundStyle(iconColor)
+                .symbolEffect(.bounce, value: animationTrigger)
+                .frame(width: 44, height: 44)
+                .contentShape(Circle())
+                // The badge is part of the content the glass sits behind. Added after the
+                // glass, a grouped button's badge ends up blurred under its neighbor's glass.
+                .overlay(alignment: .topTrailing) {
+                    if let badge = badge {
+                        badgeView(for: badge)
+                            .offset(badgeOffset(for: badge))
+                    }
                 }
-            }
+                .modifier(PDSNavBarGlassModifier(glass: glass))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)
@@ -305,6 +338,15 @@ public struct NavBarIconButton: View {
         }
     }
     
+    /// Moves a badge from the corner of the 44 point frame onto the corner of the symbol,
+    /// so it stays inside the glass, including at the rounded end of a group.
+    private func badgeOffset(for badge: PDSTabBadge) -> CGSize {
+        switch badge {
+        case .dot: return CGSize(width: -8, height: 8)
+        default: return CGSize(width: -3, height: 4)
+        }
+    }
+
     @ViewBuilder
     private func badgeView(for badge: PDSTabBadge) -> some View {
         switch badge {
@@ -367,7 +409,7 @@ public struct PDSSearchNavigationBar: View {
     }
     
     public var body: some View {
-        VStack(spacing: 0) {
+        GlassEffectContainer(spacing: Spacing.xs) {
             HStack(spacing: Spacing.xs) {
                 // Leading actions
                 ForEach(leadingActions) { action in
@@ -407,12 +449,9 @@ public struct PDSSearchNavigationBar: View {
                     }
                 }
                 .padding(.horizontal, Spacing.sm)
-                .padding(.vertical, Spacing.xs)
-                .background(
-                    Capsule()
-                        .fill(Colors.backgroundSubtle)
-                )
-                
+                .frame(height: 44)
+                .pdsGlass(in: Capsule(), interactive: true)
+
                 // Trailing actions or Cancel
                 if showCancelButton && isSearchFocused {
                     Button("Cancel") {
@@ -437,12 +476,7 @@ public struct PDSSearchNavigationBar: View {
             }
             .padding(.horizontal, Spacing.md)
             .frame(height: 52)
-            .background(Colors.backgroundNavBar)
             .animation(Motion.standard, value: isSearchFocused)
-            
-            Rectangle()
-                .fill(Colors.separator)
-                .frame(height: 1)
         }
     }
 }
@@ -546,7 +580,9 @@ public struct PDSProfileNavigationBar: View {
 // MARK: - View Extension
 
 extension View {
-    /// Applies a PDS navigation bar at the top of the view
+    /// Places a PDS navigation bar over the top of the view.
+    ///
+    /// The view's content scrolls beneath the bar, and the system softens it under the bar's edge.
     public func pdsNavigationBar(
         title: String,
         subtitle: String? = nil,
@@ -556,7 +592,7 @@ extension View {
         trailingActions: [PDSNavigationAction] = [],
         onBack: (() -> Void)? = nil
     ) -> some View {
-        VStack(spacing: 0) {
+        safeAreaBar(edge: .top, spacing: 0) {
             PDSSimpleNavigationBar(
                 title: title,
                 subtitle: subtitle,
@@ -566,8 +602,6 @@ extension View {
                 trailingActions: trailingActions,
                 onBack: onBack
             )
-            
-            self
         }
     }
 }

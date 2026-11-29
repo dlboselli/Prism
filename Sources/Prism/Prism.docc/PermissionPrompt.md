@@ -2,20 +2,40 @@
 
 A card that explains why the app needs a permission, shown before the system permission dialog.
 
+@Metadata {
+    @TitleHeading("Feedback and status")
+}
+
 ## Overview
 
-``PDSPermissionPrompt`` stacks an icon in a tinted circle, a title, a message, and two full width buttons. It is a plain view. You decide where it appears, and you request the permission yourself in `onAllow`.
+@TabNavigator {
+    @Tab("Preview") {
+        ![A location permission prompt with an icon, a title, a message, and two buttons.](permissionprompt-preview)
+    }
 
-```swift
-PDSPermissionPrompt(
-    icon: "location.fill",
-    title: "See what's nearby",
-    message: "Prism uses your location to show places around you.",
-    allowTitle: "Allow location",
-    onAllow: { requestLocation() },
-    onDismiss: { isShowingPrompt = false }
-)
-```
+    @Tab("Usage") {
+        ```swift
+        PDSPermissionPrompt(
+            icon: "location.fill",
+            title: "See what's nearby",
+            message: "Prism uses your location to show places around you.",
+            allowTitle: "Allow location",
+            onAllow: { requestLocation() },
+            onDismiss: { isShowingPrompt = false }
+        )
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
+``PDSPermissionPrompt`` stacks an icon in a tinted circle, a title, a message, and two full width buttons. It is a plain view. You decide where it appears, and you request the permission yourself in `onAllow`.
 
 The card does not dismiss itself. Hide it from both closures.
 

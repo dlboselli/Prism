@@ -284,6 +284,12 @@ struct ComponentsView: View {
                 }
 
                 NavigationLink {
+                    PostActionsDetailView()
+                } label: {
+                    Text("Post Actions")
+                }
+
+                NavigationLink {
                     PostCardDetailView()
                 } label: {
                     HStack {
@@ -313,12 +319,6 @@ struct ComponentsView: View {
                     ProgressDetailView()
                 } label: {
                     Text("Progress")
-                }
-                
-                NavigationLink {
-                    ReactionBarDetailView()
-                } label: {
-                    Text("Reaction Bar")
                 }
                 
                 NavigationLink {
@@ -3533,9 +3533,9 @@ struct PostHeaderDetailView: View {
     }
 }
 
-// MARK: - Reaction Bar Detail View
+// MARK: - Post Actions Detail View
 
-struct ReactionBarDetailView: View {
+struct PostActionsDetailView: View {
     // Post Actions state (independent)
     @State private var postActionsLiked = false
     @State private var postActionsSaved = false
@@ -3547,52 +3547,15 @@ struct ReactionBarDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.xxl) {
-                // Reaction Bar
-                reactionSection(title: "Reaction Bar", description: "Reaction pills with counts, plus comments and shares") {
-                    VStack(spacing: Spacing.md) {
-                        PDSReactionBar(
-                            summary: PDSReactionSummary(
-                                reactions: [
-                                    .like: 45,
-                                    .love: 23,
-                                    .laugh: 12
-                                ]
-                            ),
-                            commentCount: 15,
-                            shareCount: 3
-                        )
-                        .background(Colors.backgroundCard)
-                        .cornerRadius(CornerRadius.medium)
-                        
-                        PDSReactionBar(
-                            summary: PDSReactionSummary(
-                                reactions: [
-                                    .love: 3,
-                                    .like: 2
-                                ],
-                                topReactors: [
-                                    PDSReactorInfo(name: "John", url: nil, initials: "JD"),
-                                    PDSReactorInfo(name: "Jane", url: nil, initials: "JS")
-                                ]
-                            ),
-                            commentCount: 5
-                        )
-                        .background(Colors.backgroundCard)
-                        .cornerRadius(CornerRadius.medium)
-                    }
-                }
-                
                 // Post Actions
                 reactionSection(title: "Post Actions", description: "Icon row with counts. Tap like or save to toggle") {
                     PDSPostActions(
                         isLiked: postActionsLiked,
                         likeCount: 128 + (postActionsLiked ? 1 : 0),
                         commentCount: 12,
-                        shareCount: 3,
                         isSaved: postActionsSaved,
                         onLike: { postActionsLiked.toggle() },
                         onComment: {},
-                        onShare: {},
                         onSave: { postActionsSaved.toggle() }
                     )
                     .background(Colors.backgroundCard)
@@ -3673,7 +3636,7 @@ struct ReactionBarDetailView: View {
             .padding(Spacing.mdPlus)
         }
         .background(Colors.backgroundSurface)
-        .navigationTitle("Reaction Bar")
+        .navigationTitle("Post Actions")
         .navigationBarTitleDisplayMode(.large)
     }
     

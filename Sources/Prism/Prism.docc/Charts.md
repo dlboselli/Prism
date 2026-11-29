@@ -2,24 +2,44 @@
 
 A stat card, a sparkline, and bar, line, and donut charts drawn with SwiftUI shapes.
 
+@Metadata {
+    @TitleHeading("Content")
+}
+
 ## Overview
 
+@TabNavigator {
+    @Tab("Preview") {
+        ![Stat cards showing steps and completion, and followers and expenses with trends.](charts-preview)
+    }
+
+    @Tab("Usage") {
+        ```swift
+        PDSStatCard(
+            value: "2,847",
+            label: "Followers",
+            trend: .up(0.12)
+        )
+
+        PDSBarChart(data: [
+            PDSBarChartData(label: "Mon", value: 120),
+            PDSBarChartData(label: "Tue", value: 180),
+            PDSBarChartData(label: "Wed", value: 95)
+        ])
+        .frame(height: 200)
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
+    }
+}
+
 The charts file has five views. Each one takes its data in the initializer and draws it once. They are static: there is no selection, no tooltip, and no value axis. They do not use Swift Charts.
-
-```swift
-PDSStatCard(
-    value: "2,847",
-    label: "Followers",
-    trend: .up(0.12)
-)
-
-PDSBarChart(data: [
-    PDSBarChartData(label: "Mon", value: 120),
-    PDSBarChartData(label: "Tue", value: 180),
-    PDSBarChartData(label: "Wed", value: 95)
-])
-.frame(height: 200)
-```
 
 The sparkline, the vertical bar chart, and the line chart fill the space they are given, so set a height with `frame(height:)`. The donut chart takes its own `size`.
 

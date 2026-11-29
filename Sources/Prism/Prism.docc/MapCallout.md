@@ -2,21 +2,41 @@
 
 A small tappable bubble with a title, an optional subtitle, and a pointer, for use as a map annotation.
 
+@Metadata {
+    @TitleHeading("Maps")
+}
+
 ## Overview
 
-``PDSMapCallout`` is a view you place inside a MapKit `Annotation`. It draws a rounded bubble with a downward pointer under it, so the pointer tip marks the coordinate.
+@TabNavigator {
+    @Tab("Preview") {
+        ![Two map callouts. One has a title and a distance. The other has a title only.](mapcallout-preview)
+    }
 
-```swift
-Map {
-    Annotation("Ferry Building", coordinate: coordinate) {
-        PDSMapCallout(
-            title: "Ferry Building",
-            subtitle: "0.4 mi",
-            onTap: { showPlace() }
-        )
+    @Tab("Usage") {
+        ```swift
+        Map {
+            Annotation("Ferry Building", coordinate: coordinate) {
+                PDSMapCallout(
+                    title: "Ferry Building",
+                    subtitle: "0.4 mi",
+                    onTap: { showPlace() }
+                )
+            }
+        }
+        ```
+    }
+
+    @Tab("Install") {
+        ```swift
+        dependencies: [
+            .package(url: "https://github.com/dlboselli/Prism.git", from: "1.0.0")
+        ]
+        ```
     }
 }
-```
+
+``PDSMapCallout`` is a view you place inside a MapKit `Annotation`. It draws a rounded bubble with a downward pointer under it, so the pointer tip marks the coordinate.
 
 The bubble hugs its text. The title and the subtitle are each limited to one line and truncate when they run out of room.
 
@@ -42,7 +62,7 @@ The callout has no selected or disabled state. It is always a `Button` with the 
 
 **Dynamic Type.** Both text styles are anchored to system text styles and scale with the user's setting. There is no fixed height, so the bubble grows with its text. Each line is limited to one line, so long names truncate sooner at large sizes.
 
-**Appearance.** The bubble and pointer use `Colors.backgroundPopover`, and the text uses `Colors.textPrimary` and `Colors.textSecondary`. All three have light and dark values.
+**Appearance.** The bubble and its pointer are one Liquid Glass shape, which the system adapts to the appearance and to the map behind it. The text uses `Colors.textPrimary` and `Colors.textSecondary`, which have light and dark values.
 
 **Motion.** The callout has no animation.
 
@@ -50,11 +70,10 @@ The callout has no selected or disabled state. It is always a `Button` with the 
 
 ## Tokens used
 
-- Color: `Colors.backgroundPopover`, `Colors.textPrimary`, `Colors.textSecondary`
+- Color: `Colors.textPrimary`, `Colors.textSecondary`
 - Type: `Typography.headline4`, `Typography.caption2`
 - Spacing: `Spacing.sm`, `Spacing.xs`
 - Shape: `CornerRadius.medium`
-- Shadow: `Shadows.raised`
 
 ## Topics
 

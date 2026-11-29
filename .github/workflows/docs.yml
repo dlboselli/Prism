@@ -42,6 +42,9 @@ jobs:
             --output-path site
           echo '<meta http-equiv="refresh" content="0; url=documentation/prism/">' > site/index.html
 
+      - name: Add the site styles and trim the sidebar
+        run: python3 docs-site/postprocess.py site
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
