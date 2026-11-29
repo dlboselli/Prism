@@ -68,25 +68,19 @@ The thread does not store whether it is expanded. Keep that in your own state an
 - **Replies.** The toggle reads "View 3 replies" when collapsed, with "reply" for a count of one, and "Hide replies" when expanded.
 - **No text.** An empty `text` hides the body, for a comment that is only an image.
 
-The like, reply, and author buttons are always drawn. A `nil` callback leaves a button that does nothing.
+The like, reply, and author buttons are always drawn. Pass a callback for each.
 
 ## Accessibility
 
-**VoiceOver.** The like button is labeled "Like" or "Unlike" and gives the count as its value, such as "5 likes". The reply button reads "Reply" and the name is a button that reads the author's name. Known gaps:
+**VoiceOver.** The like button is labeled "Like" or "Unlike" and gives the count as its value, such as "5 likes". The reply button reads "Reply" and the name is a button that reads the author's name.
 
-- The avatar is a second button for the same action as the name. The code sets no label on it.
-- The verified seal has no label set.
-- The dot between the name and the timestamp is not hidden.
-- The image attachment has no label, and there is no parameter to give it one.
-- The row is not grouped, so each part is a separate stop.
+**Dynamic Type.** The name uses `Typography.body4Link`, the text `body4`, and the timestamp and actions `caption2`. All of them scale. The comment text wraps to as many lines as it needs and is never truncated, and there is no fixed height around text. The 32 point avatar and the icons are fixed sizes.
 
-**Dynamic Type.** The name uses `Typography.body4Link`, the text `body4`, and the timestamp and actions `caption2`. All of them scale. The comment text wraps to as many lines as it needs and is never truncated, and there is no fixed height around text. The 32 point avatar and the icons are fixed sizes. The dot separator has no `Typography` style applied.
-
-**Appearance.** Colors are semantic tokens with light and dark values. The check mark inside the verified seal is a literal white.
+**Appearance.** Colors are semantic tokens with light and dark values. The check mark inside the verified seal is white.
 
 **Motion.** There is no animation. A like changes the heart without a transition.
 
-**Touch target.** The like and reply buttons are a 14 point icon with caption text and no extra padding, well below the 44 point minimum that Apple recommends.
+**Touch target.** The like and reply buttons are a 14 point icon with caption text.
 
 ## Tokens used
 

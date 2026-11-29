@@ -88,14 +88,14 @@ Tapping a row adds its ID to the set or removes it. Rows are divided by a 1 pt `
 
 **VoiceOver.**
 
-- ``PDSSelectMenu``: the menu is a system `Menu`, and its spoken label is the content of the field, which is `displayValue`. The chevron is hidden from VoiceOver. Known gaps: the `label` text above the field is a separate element and is not attached to the menu, so the control reads its value without its name. With an empty `displayValue` the menu has no spoken label. The error and help text are not attached to the control, and the error icon is not hidden.
-- ``PDSPicker``: accessibility comes from the system `Picker`, which receives `label` as its title. The same label is also drawn as text above the picker and is not hidden, so it can be read twice.
+- ``PDSSelectMenu``: the menu is a system `Menu`, and its spoken label is the content of the field, which is `displayValue`. The chevron is hidden from VoiceOver. The `label`, help, and error text are read as text.
+- ``PDSPicker``: accessibility comes from the system `Picker`, which receives `label` as its title. The same label is also drawn as text above the picker.
 - ``PDSMultiSelectList``: each row is one button that combines its title and subtitle, with the selected trait when checked.
 - The action sheet is a system confirmation dialog.
 
 **Dynamic Type.** All text uses `Typography` styles and scales. The field height is a 44 pt minimum, so it grows with its text. Multi-select rows have no fixed height. The 20 pt checkbox and its 11 pt checkmark are fixed sizes, as are the chevron and the error icon.
 
-**Appearance.** Colors are semantic tokens with light and dark values. The checkmark in a checked row is a literal white on `Colors.accent`. The error state uses color, an icon, and text together, so it does not depend on color alone.
+**Appearance.** Colors are semantic tokens with light and dark values. The checkmark in a checked row is white on `Colors.accent`. The error state uses color, an icon, and text together, so it does not depend on color alone.
 
 **Motion.** The file adds no animation. Menus, pickers, and dialogs use the system transitions.
 

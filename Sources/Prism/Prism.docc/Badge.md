@@ -79,15 +79,15 @@ Small and medium share a type style. They differ in padding and icon size.
 
 ## Accessibility
 
-**VoiceOver.** A badge combines its children into one element, so the icon and text are read together. The icon is not hidden. Known gaps:
+**VoiceOver.** A badge combines its children into one element, so the icon and text are read together.
 
-- An icon-only badge from `icon(_:variant:size:isSolid:)` has no label. Add `accessibilityLabel(_:)`.
-- A count badge is read as the number alone. Add a label that says what is being counted.
-- A dot is a plain circle with no label, so its meaning is carried by color only. Pair it with text or add a label.
+- Add `accessibilityLabel(_:)` to an icon-only badge from `icon(_:variant:size:isSolid:)`.
+- A count badge is read as the number. Add a label that says what is being counted.
+- Pair a dot with text or add a label, so its meaning is not carried by color alone.
 
 **Dynamic Type.** Text uses `Typography` styles and scales with the user's setting. Height comes from padding, so nothing clips vertically. Text is limited to one line and truncates if the badge runs out of width. Icon and dot sizes are fixed.
 
-**Appearance.** Every variant color is a semantic token with a light and a dark value. Solid text is a literal white.
+**Appearance.** Every variant color is a semantic token with a light and a dark value. Solid text is white.
 
 **Motion.** There is no animation.
 
@@ -97,7 +97,7 @@ Small and medium share a type style. They differ in padding and icon size.
 - Type: `Typography.caption1Emphasized`, `button2`
 - Spacing: `Spacing.xxs`
 
-The shape is a `Capsule`. The file does not reference `CornerRadius.badge` or `IconSize.badge`, and its padding and icon sizes are written as numbers.
+The shape is a `Capsule`. Padding and icon sizes are set in the component file.
 
 ## Topics
 

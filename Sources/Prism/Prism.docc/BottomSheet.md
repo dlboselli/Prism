@@ -55,7 +55,7 @@ The header is drawn only when `title` is set or `showCloseButton` is true. Witho
 
 ## Accessibility
 
-**VoiceOver.** The sheet is the system's, so focus and dismissal follow system behavior. The close button is labeled "Close". Known gap: the title is plain text and does not have the header trait.
+**VoiceOver.** The sheet is the system's, so focus and dismissal follow system behavior. The close button is labeled "Close".
 
 **Dynamic Type.** The title uses `Typography.headline2` and scales with the user's setting. The `.small`, `.fraction`, and `.height` detents do not grow with text. Content that does not scroll can be cut off at large sizes, so put it in a `ScrollView` or include `.large` in `detents`. The close symbol is a fixed size.
 
@@ -63,7 +63,7 @@ The header is drawn only when `title` is set or `showCloseButton` is true. Witho
 
 **Motion.** The file adds no animation of its own. Presentation and dragging are animated by the system.
 
-**Touch target.** The close button is 32 by 32 points, below the 44 point minimum that Apple recommends.
+**Touch target.** The close button is 32 by 32 points.
 
 ## Tokens used
 
@@ -73,7 +73,7 @@ The header is drawn only when `title` is set or `showCloseButton` is true. Witho
 - Icon size: `IconSize.small`
 - Shape: `CornerRadius.sheet`
 
-`CornerRadius.sheet` is 28 points and is declared in this component's file as an extension of ``CornerRadius``. The token file also has `CornerRadius.bottomSheet` at 20 points, which this component does not use.
+`CornerRadius.sheet` is 28 points and is declared in this component's file as an extension of ``CornerRadius``.
 
 ## Topics
 

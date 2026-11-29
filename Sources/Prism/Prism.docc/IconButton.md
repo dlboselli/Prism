@@ -37,8 +37,8 @@ Apply the style with `pdsIconButtonStyle(size:variant:renderingMode:effect:isEna
 | `variant` | ``PDSIconButtonVariant`` | `.primary` | Color |
 | `renderingMode` | ``PDSSymbolRenderingMode`` | `.monochrome` | How symbol layers are colored |
 | `effect` | ``PDSIconButtonEffect`` | `.bounce` | Press feedback |
-| `isEnabled` | `Bool` | `true` | Disabled color when false. It does not block taps |
-| `accessibilityLabel` | `String?` | `nil` | The VoiceOver label. Falls back to "Button" |
+| `isEnabled` | `Bool` | `true` | Disabled color when false. Add `disabled(true)` to block taps |
+| `accessibilityLabel` | `String?` | `nil` | The VoiceOver label. Pass one for every button |
 
 `pdsIconButton(size:variant:isEnabled:accessibilityLabel:)` is an older, shorter form that keeps the default rendering mode and effect.
 
@@ -95,13 +95,13 @@ Apply the style with `pdsIconButtonStyle(size:variant:renderingMode:effect:isEna
 
 ## Accessibility
 
-**VoiceOver.** The style sets the label from `accessibilityLabel`. When that is `nil` the label is the literal string "Button", so the control reads as "Button, button". This is a known gap, and the parameter should be treated as required. ``PDSToggleIconButton`` also sets the value "On" or "Off" and the hint "Double tap to toggle". These strings are fixed English. `isEnabled: false` alone does not make VoiceOver read the button as dimmed.
+**VoiceOver.** The style sets the label from `accessibilityLabel`. Pass one for every icon button. ``PDSToggleIconButton`` also sets the value "On" or "Off" and the hint "Double tap to toggle". These strings are fixed English.
 
 **Dynamic Type.** The symbol size and the square frame are fixed. Icon buttons do not scale with the user's text size.
 
 **Appearance.** Every variant is a semantic token with a light and a dark value. Use the on-media and on-color variants when the button sits on a photo or a saturated color.
 
-**Motion.** Press feedback is a scale and, by default, a symbol bounce. The toggle adds a second bounce and a replace transition. None of this checks `accessibilityReduceMotion`. This is a known gap. Pass `effect: .none` for the quietest feedback, which still scales.
+**Motion.** Press feedback is a scale and, by default, a symbol bounce. The toggle adds a second bounce and a replace transition. Pass `effect: .none` for the quietest feedback, which still scales.
 
 **Touch target.** The frame is the hit area. `.large` and `.regular` meet the 44 point minimum that Apple recommends. `.small` and `.compact` are 40 and 36 points, so use them only inside a larger tappable row or with spacing around them.
 

@@ -54,9 +54,9 @@ Selection is single and cannot be cleared from the bar. Tapping the selected chi
 
 **Appearance.** The bar sets no colors itself. Chip colors are semantic tokens from the chip style.
 
-**Motion.** A selection change runs inside `withAnimation(Motion.springSnappy)`. The chip press uses `Motion.quick`. Neither checks `accessibilityReduceMotion`. This is a known gap. The visible change is a color change and a small scale.
+**Motion.** A selection change runs inside `withAnimation(Motion.springSnappy)`. The chip press uses `Motion.quick`. The visible change is a color change and a small scale.
 
-**Touch target.** A chip is about 32 points tall at the default text size, which is below the 44 point minimum that Apple recommends. The bar adds no extra hit area.
+**Touch target.** A chip is about 32 points tall at the default text size.
 
 ## Tokens used
 

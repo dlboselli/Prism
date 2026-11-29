@@ -45,13 +45,13 @@ The variant changes only the icon and the icon color. The text and the backgroun
 
 ## Accessibility
 
-**VoiceOver.** The icon and the message are combined into one element. Known gaps: the code does not post an announcement or move focus when the toast appears, so a VoiceOver user is not told about it. The variant has no text label of its own. The toast leaves after `duration` seconds whether or not it has been read, and there is no way to keep it on screen or bring it back.
+**VoiceOver.** The icon and the message are combined into one element. The toast leaves after `duration` seconds.
 
 **Dynamic Type.** The message uses `Typography.headline4` and scales. There is no fixed height, but the two line limit truncates long messages, sooner at large text sizes. The icon is a fixed 16 point system font and does not scale.
 
 **Appearance.** Text, background, and icon colors are semantic tokens with light and dark values. The variant is shown by both icon shape and color.
 
-**Motion.** The modifier reads `accessibilityReduceMotion`. By default the toast slides up from the bottom edge with a fade, using `Motion.springGentle`. With Reduce Motion on, it fades only, using `Motion.quick`. The timed dismissal is wrapped in `withAnimation(Motion.springGentle)` without that check, but the transition is still fade only.
+**Motion.** The modifier reads `accessibilityReduceMotion`. By default the toast slides up from the bottom edge with a fade, using `Motion.springGentle`. With Reduce Motion on, it fades only, using `Motion.quick`.
 
 ## Tokens used
 

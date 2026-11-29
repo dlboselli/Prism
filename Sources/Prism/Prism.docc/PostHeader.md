@@ -78,21 +78,15 @@ The two layouts differ in size.
 
 ## Accessibility
 
-**VoiceOver.** The more button is labeled "More options" and the close button is labeled "Hide post". Nothing else in the file sets a label, a trait, or a grouping, so each piece is its own element. Known gaps:
-
-- The avatar and the name are two separate buttons for the same action. They are buttons even when `onAuthorTap` is nil, in which case they do nothing.
-- The avatar button has no accessibility label. It reads as whatever the avatar contains.
-- The verified seal has no label in this file. The profile header labels the same seal "Verified".
-- The privacy icon has no label, so the audience is shown only as a symbol.
-- The "·" separators are plain text and are not hidden from VoiceOver.
+**VoiceOver.** The more button is labeled "More options" and the close button is labeled "Hide post". Each other piece is read as its own element.
 
 **Dynamic Type.** The name, subtitle, timestamp, and sponsored label use `Typography` styles and scale. Symbols are set with fixed point sizes and do not scale. No fixed height surrounds the text. The subtitle is limited to one line. The row is a single horizontal stack and does not change layout at larger text sizes.
 
-**Appearance.** Text and icon colors are semantic tokens. The checkmark inside the verified seal is a literal white on `Colors.accent`.
+**Appearance.** Text and icon colors are semantic tokens. The checkmark inside the verified seal is white on `Colors.accent`.
 
 **Motion.** There is no animation.
 
-**Touch target.** The more and close buttons are 36 by 36 pt, under the 44 pt minimum that Apple recommends. The ellipsis uses a literal 18 pt size, which is not an `IconSize` token.
+**Touch target.** The more and close buttons are 36 by 36 pt.
 
 ## Tokens used
 

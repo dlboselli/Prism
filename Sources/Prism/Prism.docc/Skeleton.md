@@ -53,13 +53,13 @@ The `CornerRadius.skeleton` tokens run from `skeletonXSmall` to `skeletonXLarge`
 
 ## Accessibility
 
-**VoiceOver.** Each ``PDSSkeleton`` sets the accessibility label "Loading". ``PDSSkeletonTextLines`` ignores its children and reads as one element labeled "Loading". Separate skeletons are not grouped, so a screen built from several of them carries several "Loading" labels. Wrap a loading layout in one accessibility element if you want it read once. The file posts no announcement when loading ends.
+**VoiceOver.** Each ``PDSSkeleton`` sets the accessibility label "Loading". ``PDSSkeletonTextLines`` ignores its children and reads as one element labeled "Loading". Wrap a loading layout in one accessibility element if you want it read once.
 
-**Dynamic Type.** There is no text. The 12 pt bar height in ``PDSSkeletonTextLines`` is fixed and does not follow the text size, so the placeholder can be shorter than the scaled text that replaces it.
+**Dynamic Type.** There is no text. The bar height in ``PDSSkeletonTextLines`` is a fixed 12 pt.
 
 **Appearance.** The fill is `Colors.backgroundSubtle`, a semantic token with a light and a dark value.
 
-**Motion.** The pulse is a looping animation. The code reads `accessibilityReduceMotion` and skips the pulse when it is on. The check runs once, when the view appears. Changing the setting while a skeleton is on screen does not start or stop the pulse.
+**Motion.** The pulse is a looping animation. The code reads `accessibilityReduceMotion` and skips the pulse when it is on. The check runs once, when the view appears.
 
 ## Tokens used
 

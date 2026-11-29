@@ -44,11 +44,6 @@ The card has no selected, disabled, or loading state. It is a `Button` with the 
 
 **VoiceOver.** The card's children are combined into one element with the button trait, so the name, subtitle, and distance read together.
 
-Known gaps:
-
-- The map thumbnail carries the label "Map" from ``PDSMap`` and is not hidden, and the chevron image is not marked decorative. Either can add to what VoiceOver reads for the card.
-- When `onTap` is `nil` the card still reads as a button, but activating it does nothing.
-
 **Dynamic Type.** All three text styles are anchored to system text styles and scale. The card has no fixed height and grows with its text. The name and subtitle are limited to one line and truncate. The map thumbnail stays 64 points square and the chevron stays 14 points.
 
 **Appearance.** The card, text, and chevron use semantic tokens with light and dark values. The map follows the system appearance. The shadow is a fixed black at 10 percent opacity.

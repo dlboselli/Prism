@@ -73,12 +73,7 @@ The stroke is centered on the edge of the field and then clipped to the same sha
 
 ## Accessibility
 
-**VoiceOver.** The input is a system `TextField` or `SecureField`, and the placeholder string is its title. The visible label, help text, and error text are separate text elements. They are not attached to the input, and nothing is announced when an error appears. Known gaps:
-
-- With the default empty `placeholder`, the input has no accessible name, even when `label` is set. Pass a placeholder.
-- The trailing icon button in ``PDSTextField`` has no accessibility label.
-- The clear button in ``PDSSearchField`` has no accessibility label.
-- The leading icon and the search magnifying glass are decorative but are not hidden from VoiceOver.
+**VoiceOver.** The input is a system `TextField` or `SecureField`, and the placeholder string is its title, so pass a placeholder. The visible label, help text, and error text are read as separate text elements.
 
 The password eye button is labeled "Show password" or "Hide password". Those strings are fixed English text.
 

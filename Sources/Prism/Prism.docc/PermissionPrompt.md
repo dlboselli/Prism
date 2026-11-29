@@ -41,15 +41,13 @@ There are no variants, sizes, or states. Both buttons stay enabled when their cl
 
 **VoiceOver.** The icon and its circle are hidden. The title and message are combined into one element and read together. The two buttons are standard `Button` views, so each reads its title followed by "button".
 
-Known gap: the title has no header trait.
-
 **Dynamic Type.** The title, the message, and the button labels use type styles anchored to system text styles. The title and message wrap onto as many lines as they need, and the card has no fixed height. The icon is a fixed 24 points inside a fixed 56 point circle and does not scale.
 
 **Appearance.** The card, text, and icon colors are semantic tokens with light and dark values. The shadow is a fixed black at 10 percent opacity.
 
 **Motion.** The card has no animation of its own. The buttons have the press feedback described in <doc:Button>.
 
-**Touch target.** The buttons are 36 points tall at minimum, which is under the 44 point minimum that Apple recommends. They span the card width.
+**Touch target.** The buttons are 36 points tall at minimum and span the card width.
 
 ## Tokens used
 

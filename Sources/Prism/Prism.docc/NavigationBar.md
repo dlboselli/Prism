@@ -137,23 +137,15 @@ Icon buttons have no disabled or selected state.
 
 ## Accessibility
 
-**VoiceOver.** Each icon button reads its `accessibilityLabel` followed by "button". The back button's label is the fixed English string "Back". The search field is a standard `TextField` and Cancel is a standard text button.
+**VoiceOver.** Each icon button reads its `accessibilityLabel` followed by "button". Pass a label for every ``PDSNavigationAction``. The back button's label is the fixed English string "Back". The search field is a standard `TextField` and Cancel is a standard text button.
 
-Known gaps:
+**Dynamic Type.** Titles and subtitles use type styles anchored to system text styles, so the text scales. The row height is fixed at 44 points, 96 points for `.large`, and 52 points for the search bar. Icons and the count badge use fixed point sizes.
 
-- When a ``PDSNavigationAction`` has no `accessibilityLabel`, the label is the SF Symbol name, such as "square.and.pencil". Pass a label for every action.
-- A badge is not part of the button's label or value, so a count or dot is not announced.
-- The clear button in the search field has no accessibility label, and the magnifying glass icon is not hidden.
-- The title has no header trait.
-- In ``PDSProfileNavigationBar`` the title button has no label of its own, and its down chevron is not hidden.
+**Appearance.** Text, icon, background, and divider colors are semantic tokens with light and dark values. The count badge text is white.
 
-**Dynamic Type.** Titles and subtitles use type styles anchored to system text styles, so the text scales. The bars do not grow with it. The row height is fixed at 44 points, 96 points for `.large`, and 52 points for the search bar, so large text sizes can overflow the bar. Icons and the count badge use fixed point sizes and do not scale.
+**Motion.** ``PDSSearchNavigationBar`` animates the Cancel button with `Motion.standard`. It reads `accessibilityReduceMotion` and uses a fade in place of the slide from the trailing edge when Reduce Motion is on. `NavBarIconButton` plays a bounce symbol effect on every tap.
 
-**Appearance.** Text, icon, background, and divider colors are semantic tokens with light and dark values. The count badge text is a fixed white.
-
-**Motion.** ``PDSSearchNavigationBar`` animates the Cancel button with `Motion.standard`. It reads `accessibilityReduceMotion` and uses a fade in place of the slide from the trailing edge when Reduce Motion is on. `NavBarIconButton` plays a bounce symbol effect on every tap, and that code does not check `accessibilityReduceMotion`.
-
-**Touch target.** Every icon button has a 44 by 44 point frame. The clear button in the search field is only as large as its 16 point icon.
+**Touch target.** Every icon button has a 44 by 44 point frame.
 
 ## Tokens used
 

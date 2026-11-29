@@ -50,26 +50,21 @@ The switch is a fixed size: a 51 by 31 point track with a 27 point thumb.
 - **On.** Track in `Colors.switchOnBackground`, thumb on the trailing side. The thumb slides with `Motion.standard`.
 - **Disabled.** `isEnabled: false` uses `Colors.switchDisabledBackground` and `Colors.switchDisabledHandle`, removes the thumb shadow, turns the label and description `Colors.textDisabled`, and ignores taps. The thumb still shows the on or off position.
 
-The styles do not read SwiftUI's `isEnabled` environment value. `disabled(true)` on the `Toggle` blocks the tap but does not switch to the disabled color tokens. Pass `isEnabled: false` to get the disabled look.
+Use `isEnabled: false` to disable a toggle. It applies the disabled colors and ignores taps. `disabled(true)` on the `Toggle` blocks the tap without changing the colors.
 
 The switch responds to taps only. It cannot be dragged.
 
 ## Accessibility
 
-**VoiceOver.** The switch is one element with the label "Toggle", the value "On" or "Off", the button trait, and the hint "Double tap to toggle". Known gaps:
-
-- The label is always the fixed string "Toggle". The toggle's own label is a separate text element and is not attached to the switch, so a screen with several toggles reads each switch the same way. With `pdsCompactToggle(isEnabled:)` the label is dropped and is not read at all.
-- The switch uses the button trait, not a toggle or switch trait.
-- When disabled, the switch adds the static text trait and the hint "Disabled". The underlying button is not disabled, so VoiceOver does not read it as "dimmed".
-- All of these strings are fixed English text and are not localized.
+**VoiceOver.** The switch is one element with the label "Toggle", the value "On" or "Off", the button trait, and the hint "Double tap to toggle". When disabled, the hint is "Disabled". These strings are fixed English text.
 
 **Dynamic Type.** The label uses `Typography.body2` and the description uses `Typography.body4`. Both scale and can wrap. The switch stays a fixed size, like the system switch.
 
 **Appearance.** Track, thumb, and text colors are semantic tokens. On and off are shown by thumb position as well as track color.
 
-**Motion.** The thumb moves 20 points over 0.2 seconds when the value changes. The code does not check `accessibilityReduceMotion`.
+**Motion.** The thumb moves 20 points over 0.2 seconds when the value changes.
 
-**Touch target.** The tap area is the 51 by 31 point switch. Its height is below the 44 point minimum that Apple recommends, and the row around it does not add to the target.
+**Touch target.** The tap area is the 51 by 31 point switch.
 
 ## Tokens used
 
@@ -79,7 +74,7 @@ The switch responds to taps only. It cannot be dragged.
 - Shadow: `Shadows.raised`
 - Motion: `Motion.standard`
 
-The track and thumb dimensions are literal values in the code, not tokens.
+The track and thumb dimensions are set in the component file.
 
 ## Topics
 

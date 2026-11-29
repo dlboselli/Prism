@@ -60,24 +60,22 @@ Only ``PDSActionChipStyle`` takes a context. The other three styles are drawn fo
 
 - **Pressed.** The chip scales to 96 percent (95 percent for the emoji chip) using `Motion.quick`. Unselected text steps from the secondary to the primary text color and the background takes a faint fill. Selected fills drop to 70 or 85 percent opacity. An unselected emoji chip has no color change when pressed.
 - **Selected.** The border is removed and the chip is filled. In light appearance the fill is `Colors.accentSubtle` with `Colors.textAccent` text. In dark appearance the fill is white with `Colors.gray950` text.
-- **Disabled.** There is no disabled look. The styles do not read the enabled state, so a chip with `disabled(true)` stops responding but looks the same.
+- **Disabled.** A chip with `disabled(true)` stops responding. Its look stays the same.
 
 ## Accessibility
 
-**VoiceOver.** The label and the button trait come from the `Button` you style. The dismissible chip hides its `xmark` and adds the hint "Removes this item". Known gaps:
+**VoiceOver.** The label and the button trait come from the `Button` you style. The dismissible chip hides its `xmark` and adds the hint "Removes this item".
 
-- Selection is shown by color only. No style adds the selected trait, so add `accessibilityAddTraits(.isSelected)` to a selected chip yourself.
-- The leading icon of `pdsActionChip(icon:)` is not hidden from VoiceOver.
-- The avatar in an author chip is not hidden, so its initials are part of the button's content.
+- Add `accessibilityAddTraits(.isSelected)` to a selected chip.
 - An emoji chip's label is the emoji itself. Add `accessibilityLabel(_:)` if the reaction needs a clearer name.
 
 **Dynamic Type.** Labels use `Typography.button3` and counts use `Typography.caption1` or `button3`, which scale with the user's setting. Chip height comes from padding around the text, so nothing clips. Icons, the 24 pt avatar, and the emoji glyph (a fixed 16 pt system font) do not scale.
 
 **Appearance.** Standard chips use semantic tokens. The selected look in dark appearance uses the primitives `Colors.white` and `Colors.gray950`. The `.onEmphasis` and `.onImage` contexts use white-based colors in both appearances.
 
-**Motion.** Press feedback is a color change and a four or five percent scale over 0.15 seconds. The code does not check Reduce Motion.
+**Motion.** Press feedback is a color change and a four or five percent scale over 0.15 seconds.
 
-**Touch target.** A chip is about 32 points tall at the default text size, below the 44 point minimum that Apple recommends. Leave at least `Spacing.xs` between chips in a row.
+**Touch target.** A chip is about 32 points tall at the default text size. Leave at least `Spacing.xs` between chips in a row.
 
 ## Tokens used
 

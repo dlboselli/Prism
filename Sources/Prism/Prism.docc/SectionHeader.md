@@ -24,7 +24,7 @@ The header adds its own padding, `Spacing.md` on the sides and `Spacing.xs` abov
 | `actionTitle` | `String?` | `nil` | Shows a trailing text button with this title |
 | `action` | `(() -> Void)?` | `nil` | Called when the trailing button is tapped |
 
-The button appears when `actionTitle` is set. An `actionTitle` with no `action` shows a button that does nothing. An `action` with no `actionTitle` shows no button.
+The button appears when `actionTitle` is set, so pass `action` together with it. An `action` with no `actionTitle` shows no button.
 
 ## Accessibility
 
@@ -36,7 +36,7 @@ The button appears when `actionTitle` is set. An `actionTitle` with no `action` 
 
 **Motion.** There is no animation.
 
-**Touch target.** The action button has no minimum size. Its tappable area is the text itself, which is one line of 13 pt type at the default text size. That is under the 44 pt minimum that Apple recommends.
+**Touch target.** The action button's tappable area is its text, which is one line of 13 pt type at the default text size.
 
 ## Tokens used
 

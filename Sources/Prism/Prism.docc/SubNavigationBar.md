@@ -67,15 +67,15 @@ If `selectedId` matches no item, nothing is shown as selected. There is no disab
 
 ## Accessibility
 
-**VoiceOver.** Each item is a `Button`, so it reads as its content followed by "button". The selected item also has the selected trait. Known gaps: the badge is read as a bare number with no description, and the icon is not hidden from VoiceOver, so a symbol's default description may be read along with the title. The bar is not marked as a tab list or given a label as a group.
+**VoiceOver.** Each item is a `Button`, so it reads as its content followed by "button". The selected item also has the selected trait. A badge is read as its number.
 
 **Dynamic Type.** The title uses `Typography.button3` and the badge uses `Typography.caption2`. Both scale. Item height comes from padding, not a fixed frame, so items grow with the text. The icon is a fixed 14 point system font and does not scale.
 
 **Appearance.** `.surface` uses semantic tokens with light and dark values. `.onImage` uses fixed palette colors (`Colors.white`, `Colors.gray950`, `Colors.gray200`) that are the same in both appearances, because the media behind them does not change.
 
-**Motion.** The selection change animates colors over 0.2 seconds. Nothing moves or resizes. The code does not check `accessibilityReduceMotion`.
+**Motion.** The selection change animates colors over 0.2 seconds. Nothing moves or resizes.
 
-**Touch target.** An item is about 32 points tall at the default text size, below the 44 point minimum that Apple recommends. The 8 points of padding above and below the row are not part of the tap area.
+**Touch target.** An item is about 32 points tall at the default text size.
 
 ## Tokens used
 

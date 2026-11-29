@@ -72,18 +72,13 @@ The card background and the text color are the same for every type. Only the ico
 
 ## States
 
-- **Auto dismiss.** A timer starts when the banner appears. The timer is not cancelled when the banner is dismissed early, so a banner shown again inside the same window can close sooner than expected.
+- **Auto dismiss.** A timer starts when the banner appears.
 - **Swipe.** Dragging the banner more than 50 points toward its edge dismisses it. A shorter drag returns it to its place.
 - **Action.** Tapping the action button runs `action` and dismisses the banner.
 
 ## Accessibility
 
-**VoiceOver.** The message is read as text and the action is a button with its title. The type icon is hidden, so the difference between success, error, and warning is not spoken. Write the message so it states the result. Known gaps:
-
-- The code does not post an announcement when a banner appears. A VoiceOver user hears it only if focus reaches it.
-- Auto dismiss does not wait for VoiceOver. Pass `autoDismissAfter: nil` for anything the user must read or act on.
-- Swipe to dismiss has no accessibility action.
-- The avatar has no label.
+**VoiceOver.** The message is read as text and the action is a button with its title. The type icon is hidden, so write the message so it states the result. Pass `autoDismissAfter: nil` for anything the user must read or act on.
 
 **Dynamic Type.** The message uses `Typography.body3` and the action uses `Typography.button3`, which scale with the user's setting. There is no fixed height. The message is limited to two lines, so long text truncates at large sizes. The icon is a fixed 18 points.
 

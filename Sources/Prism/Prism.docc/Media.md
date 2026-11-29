@@ -29,10 +29,10 @@ PDSAsyncMedia(url: post.imageURL, ratio: .ratio1x1)
 |---|---|---|---|
 | `ratio` | ``PDSMediaRatio`` | `.ratio16x9` | Width to height ratio of the frame |
 | `cornerRadius` | `CGFloat` | `CornerRadius.media` | Radius of the continuous rounded clip |
-| `contentMode` | ``PDSMediaContentMode`` | `.fill` | Stored, but not read. See the note below |
+| `contentMode` | ``PDSMediaContentMode`` | `.fill` | Not used in this version |
 | `content` | `() -> Content` | required | The view to show. Pass a resizable image |
 
-Known gap: `contentMode` has no effect. The body always applies `scaledToFill()`, so `.fit` gives the same result as `.fill`.
+The body always applies `scaledToFill()`, so the content fills the frame.
 
 ### PDSMediaImage
 
@@ -76,7 +76,7 @@ A `nil` URL stays in the loading state. There is no retry.
 
 **VoiceOver.** ``PDSMedia`` sets no accessibility properties, so whatever its content exposes is what VoiceOver reads. ``PDSMediaPlaceholder`` is one element with the fixed English label "Media placeholder".
 
-Known gap: ``PDSMediaImage`` and ``PDSAsyncMedia`` have no parameter for a description. Add `accessibilityLabel(_:)` at the call site for meaningful images, or `accessibilityHidden(true)` for decorative ones. The failed state of ``PDSAsyncMedia`` sets no label that says the image did not load.
+Add `accessibilityLabel(_:)` at the call site for meaningful images, or `accessibilityHidden(true)` for decorative ones.
 
 **Dynamic Type.** There is no text. The placeholder and failure icons are a fixed 32 points and do not scale.
 

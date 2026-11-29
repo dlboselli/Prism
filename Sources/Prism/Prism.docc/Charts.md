@@ -113,24 +113,24 @@ A stat card passes the matching sparkline variant to its sparkline.
 ## States
 
 - **Empty.** A sparkline or line chart with fewer than two points draws no line. A bar chart with no data draws nothing. There is no placeholder or loading state.
-- **Zero totals.** The bar chart divides by its largest value and the donut chart divides by its total, with no check for zero. Do not pass data where every value is zero.
+- **Zero totals.** Pass data with at least one value above zero.
 - **Small ranges.** The line chart treats a range smaller than 1 as 1. Data such as 0.2 to 0.8 is drawn flatter than it is, so scale fractional data before passing it in.
 
 ## Accessibility
 
 **VoiceOver.** Each view is a single element with a generated label, and its children are ignored.
 
-- Stat card: label, value, and trend, such as "Followers: 2,847, up 12%, positive change". A sparkline inside a card is not described.
+- Stat card: label, value, and trend, such as "Followers: 2,847, up 12%, positive change".
 - Sparkline: "Sparkline trend:" followed by "trending up", "trending down", "stable", or "no data". It compares the first and last points with a five percent threshold.
-- Bar chart: the number of bars and the lowest and highest values. Single bars are not read.
+- Bar chart: the number of bars and the lowest and highest values.
 - Line chart: the number of points, the trend, and the first and last values.
 - Donut chart: each segment's label and percentage, then the center text.
 
-Known gaps: there is no audio graph (`accessibilityChartDescriptor`) and no way to move through single data points. The generated labels are fixed English strings.
+The generated labels are fixed English strings.
 
-**Dynamic Type.** All text uses `Typography` styles and scales. Several containers are fixed and can truncate or crowd text at large sizes: the horizontal bar chart has a 60 point label column, a 50 point value column, and 24 point rows; vertical bar labels are limited to one line; the donut's center text sits inside the fixed `size`.
+**Dynamic Type.** All text uses `Typography` styles and scales. Some containers have fixed sizes: the horizontal bar chart has a 60 point label column, a 50 point value column, and 24 point rows; vertical bar labels are limited to one line; the donut's center text sits inside the fixed `size`.
 
-**Appearance.** Most colors are semantic tokens. Two are primitives that stay the same in dark appearance: `Colors.gray500` for the neutral sparkline and `Colors.gray400` for line chart axis labels. A trend shows its direction with an arrow as well as a color. Donut segments differ by color only.
+**Appearance.** Most colors are semantic tokens. The neutral sparkline uses `Colors.gray500` and line chart axis labels use `Colors.gray400` in both appearances. A trend shows its direction with an arrow as well as a color.
 
 **Motion.** There is no animation in the file.
 

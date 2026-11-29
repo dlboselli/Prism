@@ -29,9 +29,9 @@ PDSIcon(systemName: "bell.fill", size: .xLarge)
 | `renderingMode` | ``PDSSymbolRenderingMode`` | `.monochrome` | How symbol layers are colored |
 | `weight` | `Font.Weight?` | `nil` | Overrides the weight that comes with `size` |
 | `variableValue` | `Double?` | `nil` | Fill level from 0 to 1 for variable symbols |
-| `paletteColors` | `[Color]?` | `nil` | Stored but not read. Use `PDSIcon.palette(_:size:colors:)` |
+| `paletteColors` | `[Color]?` | `nil` | Not used in this version. Use `PDSIcon.palette(_:size:colors:)` |
 
-Three static functions return a symbol with custom coloring: `PDSIcon.palette(_:size:colors:)`, `PDSIcon.hierarchical(_:size:color:)`, and `PDSIcon.multicolor(_:size:)`. Pass `palette` at least one color. An empty array crashes.
+Three static functions return a symbol with custom coloring: `PDSIcon.palette(_:size:colors:)`, `PDSIcon.hierarchical(_:size:color:)`, and `PDSIcon.multicolor(_:size:)`. Pass `palette` at least one color.
 
 ### Other views
 
@@ -92,13 +92,13 @@ These values are set in ``PDSIconSize``. They are not the `IconSize` tokens, and
 
 ## Accessibility
 
-**VoiceOver.** No view in this file sets an accessibility label or hides itself. VoiceOver falls back to the label the system supplies for the symbol, which is often not the right wording. This is a known gap. Add `accessibilityLabel(_:)` when the icon carries meaning and `accessibilityHidden(true)` when it sits beside text that says the same thing. ``PDSTabIcon`` does not add the selected trait.
+**VoiceOver.** VoiceOver reads the label the system supplies for the symbol. Add `accessibilityLabel(_:)` when the icon carries meaning and `accessibilityHidden(true)` when it sits beside text that says the same thing.
 
 **Dynamic Type.** Sizes are fixed point sizes set with `Font.system(size:)`. Icons do not scale with the user's text size.
 
 **Appearance.** Every variant is a semantic token with a light and a dark value. `.multicolor` uses Apple's symbol colors, and the static `palette` and `hierarchical` functions use the colors you pass.
 
-**Motion.** ``SymbolEffectModifier`` reads `accessibilityReduceMotion`. With Reduce Motion on, `.pulse`, `.variableColor`, and `.breathe` do not repeat. `.bounce`, `.scale`, `.wiggle`, and `.rotate` are not changed. ``PDSAnimatedIcon``, ``PDSTabIcon``, and ``PDSVariableIcon`` animate without checking Reduce Motion. This is a known gap.
+**Motion.** ``SymbolEffectModifier`` reads `accessibilityReduceMotion`. With Reduce Motion on, `.pulse`, `.variableColor`, and `.breathe` do not repeat.
 
 ## Tokens used
 

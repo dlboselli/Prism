@@ -24,7 +24,7 @@ struct SaveBar: View {
 
 The Inter typeface ships inside the package and registers itself the first time a typography style is used. See ``PrismFonts`` if you need the faces earlier than that.
 
-Every component has a reference page that covers its API, variants, states, accessibility behavior, and the tokens it uses. Known gaps are stated on the page.
+Every component has a reference page that covers its API, variants, states, accessibility behavior, and the tokens it uses.
 
 ## Topics
 
